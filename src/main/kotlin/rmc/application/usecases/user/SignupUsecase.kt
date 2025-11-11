@@ -9,7 +9,7 @@ import rmc.presentation.dto.user.CreateUser
 
 class SignupUsecase(
     private val userRepository: UserRepositoryInterface,
-    private val existingUserValidator: ExistingUserValidator
+    private val existingUserValidator: ExistingUserValidator,
 ) {
     operator fun invoke(userRequest: CreateUser): UserEntity {
         existingUserValidator(userRequest.email)
