@@ -30,6 +30,7 @@ import rmc.domain.repositories.RentalTripRepositoryInterface
 import rmc.domain.repositories.UserRepositoryInterface
 import rmc.domain.validations.ExistingCarAdvertisementValidator
 import rmc.domain.validations.ExistingCarValidator
+import rmc.domain.validations.user.ExistingUserValidator
 import rmc.infrastructure.auth.JwtTokenGenerator
 import rmc.infrastructure.repositories.AddressRepository
 import rmc.infrastructure.repositories.AdvertisementRepository
@@ -67,9 +68,10 @@ fun Application.configureRouting() {
 
     val existingCarValidator = ExistingCarValidator(carRepository)
     val existingCarAdvertisementValidator = ExistingCarAdvertisementValidator(advertisementRepository)
+    val existingUserValidator = ExistingUserValidator(userRepository)
 
     val userLoginUsecase = LoginUsecase(userRepository)
-    val userSignupUsecase = SignupUsecase(userRepository)
+    val userSignupUsecase = SignupUsecase(userRepository, existingUserValidator)
     val createCarUsecase = CreateCarUsecase(carRepository, userRepository, existingCarValidator, carImageRepository)
     val updateCarUsecase = UpdateCarUsecase(carRepository, existingCarValidator, userRepository, carImageRepository)
     val getCarUsecase = GetCarUsecase(carRepository, carImageRepository)
