@@ -4,10 +4,11 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import org.mindrot.jbcrypt.BCrypt
-import rmc.application.exceptions.UserAlreadyExistsException
 import rmc.domain.entities.UserEntity
 import rmc.domain.entities.UserType
+import rmc.domain.exceptions.UserAlreadyExistsException
 import rmc.domain.repositories.UserRepositoryInterface
+import rmc.domain.validations.user.ExistingUserValidator
 import rmc.presentation.dto.address.CreateAddress
 import rmc.presentation.dto.user.CreateUser
 import kotlin.test.BeforeTest
@@ -17,12 +18,14 @@ import kotlin.test.assertFailsWith
 
 class SignupUsecaseTest {
     private lateinit var userRepository: UserRepositoryInterface
+    private lateinit var existingUserValidator: ExistingUserValidator
     private lateinit var signupUsecase: SignupUsecase
 
     @BeforeTest
     fun setUp() {
         userRepository = mockk()
-        signupUsecase = SignupUsecase(userRepository)
+        existingUserValidator = ExistingUserValidator(userRepository) // <-- echte implementatie
+        signupUsecase = SignupUsecase(userRepository, existingUserValidator)
     }
 
     @Test
