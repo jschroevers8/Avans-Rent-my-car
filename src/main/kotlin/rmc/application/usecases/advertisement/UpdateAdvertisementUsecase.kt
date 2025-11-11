@@ -10,10 +10,10 @@ class UpdateAdvertisementUsecase(
     private val advertisementRepository: AdvertisementRepositoryInterface,
 ) {
     operator fun invoke(advertisementRequest: UpdateAdvertisement): AdvertisementEntity {
-        val advId = advertisementRequest.carId
+        val advertisementId = advertisementRequest.advertisementId
         val foundAdvertisement =
-            advertisementRepository.findOneByCarId(advId)
-                ?: throw AdvertisementNotFoundException("Advertisement with id $advId not found")
+            advertisementRepository.findById(advertisementId)
+                ?: throw AdvertisementNotFoundException("Advertisement with id $advertisementId not found")
 
         return advertisementRepository.save(createAdvertisementEntity(advertisementRequest, foundAdvertisement))
     }
