@@ -1,5 +1,6 @@
 package rmc.infrastructure.repositories
 
+import kotlinx.datetime.LocalDateTime
 import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.selectAll
@@ -27,11 +28,20 @@ class AdvertisementRepository(
                 .map { it.toAdvertisementEntity(addressRepository) }
         }
 
-    override fun findOneByCarId(carId: Int): AdvertisementEntity? =
-        transaction {
-            AdvertisementTable.selectAll().where { AdvertisementTable.carId eq carId }
-                .map { it.toAdvertisementEntity(addressRepository) }.singleOrNull()
-        }
+    override fun findOneByCarIdAndDateRange(
+        carId: Int,
+        startDate: LocalDateTime,
+        endDate: LocalDateTime
+    ): AdvertisementEntity? = transaction {
+        AdvertisementTable
+            .selectAll().where {
+                (AdvertisementTable.carId eq carId) and
+                        (AdvertisementTable.availableFrom lessEq endDate) and
+                        (AdvertisementTable.availableUntil greaterEq startDate)
+            }
+            .map { it.toAdvertisementEntity(addressRepository) }
+            .singleOrNull()
+    }
 
     override fun findById(id: Int): AdvertisementEntity? =
         transaction {

@@ -22,17 +22,17 @@ class DeleteCarUsecase(
 
         car.ensureOwnedBy(userId)
 
-        val advertisement = advertisementRepository.findOneByCarId(carId)
+//        val advertisement = advertisementRepository.findOneByCarIdAndDateRange(carId)
 
-        if (advertisement != null) {
-            requireNotNull(advertisement.id) { "Cannot delete advertisement without ID" }
-
-            val rentals = rentalRepository.findAllByAdvertisementId(advertisement.id)
-
-            advertisement.canBeDeleted(rentals)
-
-            advertisementRepository.delete(advertisement.id)
-        }
+//        if (advertisement != null) {
+//            requireNotNull(advertisement.id) { "Cannot delete advertisement without ID" }
+//
+//            val rentals = rentalRepository.findAllByAdvertisementId(advertisement.id)
+//
+//            advertisement.canBeDeleted(rentals)
+//
+//            advertisementRepository.delete(advertisement.id)
+//        }
 
         carImageRepository.deleteAllByCar(car)
 

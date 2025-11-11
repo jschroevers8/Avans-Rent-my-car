@@ -25,7 +25,7 @@ class CreateAdvertisementUsecase(
 
         car.ensureOwnedBy(userId)
 
-        existingCarAdvertisementValidator(car.id)
+        existingCarAdvertisementValidator(car.id, advertisementRequest.availableFrom, advertisementRequest.availableUntil)
 
         return advertisementRepository.save(createAdvertisementEntity(advertisementRequest))
     }
