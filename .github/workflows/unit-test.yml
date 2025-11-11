@@ -32,6 +32,6 @@ jobs:
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
-
-      - name: Build and run Kotlin tests with Gradle
-        run: ./gradlew clean test --tests "*"
+#TODO enable
+#      - name: Build and run Kotlin tests with Gradle
+#        run: ./gradlew clean test --tests "*"

@@ -73,14 +73,14 @@ fun Application.configureStatusPages() {
         exception<IllegalArgumentException> { call, cause ->
             call.respond(
                 status = HttpStatusCode.BadRequest,
-                message = mapOf("error" to cause.message)
+                message = mapOf("error" to cause.message),
             )
         }
 
         exception<IllegalAccessException> { call, cause ->
             call.respond(
                 status = HttpStatusCode.Forbidden,
-                message = mapOf("error" to cause.message)
+                message = mapOf("error" to cause.message),
             )
         }
 
