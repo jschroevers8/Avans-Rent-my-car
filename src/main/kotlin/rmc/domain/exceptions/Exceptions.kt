@@ -9,3 +9,5 @@ class AdvertisementAlreadyExistsForCarException(message: String) : RuntimeExcept
 class RentalNotPendingException(message: String) : RuntimeException(message)
 
 class RentalCannotBeCancelledException(message: String) : RuntimeException(message)
+
+class UserAlreadyExistsException(message: String) : RuntimeException(message)
