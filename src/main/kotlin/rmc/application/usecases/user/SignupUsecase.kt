@@ -1,20 +1,18 @@
 package rmc.application.usecases.user
 
-import io.ktor.client.request.request
 import org.mindrot.jbcrypt.BCrypt
-import rmc.application.exceptions.UserAlreadyExistsException
 import rmc.domain.entities.AddressEntity
 import rmc.domain.entities.UserEntity
 import rmc.domain.repositories.UserRepositoryInterface
+import rmc.domain.validations.user.ExistingUserValidator
 import rmc.presentation.dto.user.CreateUser
 
 class SignupUsecase(
     private val userRepository: UserRepositoryInterface,
+    private val existingUserValidator: ExistingUserValidator
 ) {
     operator fun invoke(userRequest: CreateUser): UserEntity {
-        if (userRepository.findByEmail(userRequest.email) != null) {
-            throw UserAlreadyExistsException("User with email ${userRequest.email} already exists")
-        }
+        existingUserValidator(userRequest.email)
 
         return userRepository.save(createUserEntity(userRequest))
     }

@@ -66,6 +66,24 @@ fun Application.configureStatusPages() {
             call.respond(HttpStatusCode.Conflict, mapOf("error" to cause.message))
         }
 
+        exception<UserAlreadyExistsException> { call, cause ->
+            call.respond(HttpStatusCode.Conflict, mapOf("error" to cause.message))
+        }
+
+        exception<IllegalArgumentException> { call, cause ->
+            call.respond(
+                status = HttpStatusCode.BadRequest,
+                message = mapOf("error" to cause.message)
+            )
+        }
+
+        exception<IllegalAccessException> { call, cause ->
+            call.respond(
+                status = HttpStatusCode.Forbidden,
+                message = mapOf("error" to cause.message)
+            )
+        }
+
         exception<Throwable> { call, cause ->
             cause.printStackTrace()
             call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "Internal server error"))
