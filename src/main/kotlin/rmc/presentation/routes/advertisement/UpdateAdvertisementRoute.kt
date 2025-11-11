@@ -19,7 +19,7 @@ fun Route.updateAdvertisementRoute(updateAdvertisementUsecase: UpdateAdvertiseme
                     ?: return@put call.respond(HttpStatusCode.BadRequest, "Invalid or missing id parameter")
 
             val advertisementRequest = call.receive<UpdateAdvertisement>()
-            val requestWithId = advertisementRequest.copy(carId = advertisementId)
+            val requestWithId = advertisementRequest.copy(advertisementId = advertisementId)
 
             val updatedAdvertisement = updateAdvertisementUsecase(requestWithId)
             call.respond(HttpStatusCode.OK, updatedAdvertisement.toResponse())
