@@ -1,5 +1,8 @@
 package rmc.infrastructure.plugins
 
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.cio.CIO
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.server.application.*
 import io.ktor.server.auth.authenticate
 import io.ktor.server.routing.routing
@@ -13,6 +16,7 @@ import rmc.application.usecases.car.CreateCarUsecase
 import rmc.application.usecases.car.DeleteCarUsecase
 import rmc.application.usecases.car.GetCarUsecase
 import rmc.application.usecases.car.GetPersonalCarsUsecase
+import rmc.application.usecases.car.RecommendCarUsecase
 import rmc.application.usecases.car.UpdateCarUsecase
 import rmc.application.usecases.rental.ApproveRentalUsecase
 import rmc.application.usecases.rental.CancelRentalUsecase
@@ -30,7 +34,9 @@ import rmc.domain.repositories.RentalTripRepositoryInterface
 import rmc.domain.repositories.UserRepositoryInterface
 import rmc.domain.validations.ExistingCarAdvertisementValidator
 import rmc.domain.validations.ExistingCarValidator
+import rmc.domain.validations.user.ExistingUserValidator
 import rmc.infrastructure.auth.JwtTokenGenerator
+import rmc.infrastructure.ollama.OllamaClient
 import rmc.infrastructure.repositories.AddressRepository
 import rmc.infrastructure.repositories.AdvertisementRepository
 import rmc.infrastructure.repositories.CarImageRepository
@@ -47,6 +53,7 @@ import rmc.presentation.routes.car.createCarRoute
 import rmc.presentation.routes.car.deleteCarRoute
 import rmc.presentation.routes.car.getCarRoute
 import rmc.presentation.routes.car.getPersonalCarsRoute
+import rmc.presentation.routes.car.recommendCarRoute
 import rmc.presentation.routes.car.updateCarRoute
 import rmc.presentation.routes.rental.approveRentalRoute
 import rmc.presentation.routes.rental.cancelRentalRoute
@@ -67,9 +74,20 @@ fun Application.configureRouting() {
 
     val existingCarValidator = ExistingCarValidator(carRepository)
     val existingCarAdvertisementValidator = ExistingCarAdvertisementValidator(advertisementRepository)
+    val existingUserValidator = ExistingUserValidator(userRepository)
+
+
+    val client = HttpClient(CIO) {
+        install(HttpTimeout) {
+            requestTimeoutMillis = 120_000  // 120 seconden
+            connectTimeoutMillis = 30_000
+            socketTimeoutMillis = 120_000
+        }
+    }
+    val ollama = OllamaClient(client)
 
     val userLoginUsecase = LoginUsecase(userRepository)
-    val userSignupUsecase = SignupUsecase(userRepository)
+    val userSignupUsecase = SignupUsecase(userRepository, existingUserValidator)
     val createCarUsecase = CreateCarUsecase(carRepository, userRepository, existingCarValidator, carImageRepository)
     val updateCarUsecase = UpdateCarUsecase(carRepository, existingCarValidator, userRepository, carImageRepository)
     val getCarUsecase = GetCarUsecase(carRepository, carImageRepository)
@@ -85,6 +103,7 @@ fun Application.configureRouting() {
     val approveRentalUsecase = ApproveRentalUsecase(rentalRepository)
     val deleteAdvertisementUsecase = DeleteAdvertisementUsecase(advertisementRepository, carRepository, rentalRepository)
     val updateAdvertisementUsecase = UpdateAdvertisementUsecase(advertisementRepository)
+    val recommendCarUsecase = RecommendCarUsecase(carRepository, ollama)
 
     val jwtSecret = environment.config.property("jwt.secret").getString()
     val jwtAudience = environment.config.property("jwt.audience").getString()
@@ -104,6 +123,7 @@ fun Application.configureRouting() {
             updateCarRoute(updateCarUsecase)
             getCarRoute(getCarUsecase)
             getPersonalCarsRoute(getPersonalCarsUsecase)
+            recommendCarRoute(recommendCarUsecase)
             deleteCarRoute(deleteCarUsecase)
             createAdvertisementRoute(createAdvertisementUsecase)
             rentAdvertisementRoute(rentAdvertisementUsecase)
