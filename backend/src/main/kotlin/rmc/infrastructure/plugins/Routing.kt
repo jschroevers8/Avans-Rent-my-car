@@ -1,5 +1,9 @@
 package rmc.infrastructure.plugins
 
+import io.github.cdimascio.dotenv.dotenv
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.cio.CIO
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.server.application.*
 import io.ktor.server.auth.authenticate
 import io.ktor.server.routing.routing
@@ -13,6 +17,7 @@ import rmc.application.usecases.car.CreateCarUsecase
 import rmc.application.usecases.car.DeleteCarUsecase
 import rmc.application.usecases.car.GetCarUsecase
 import rmc.application.usecases.car.GetPersonalCarsUsecase
+import rmc.application.usecases.car.RecommendCarUsecase
 import rmc.application.usecases.car.UpdateCarUsecase
 import rmc.application.usecases.rental.ApproveRentalUsecase
 import rmc.application.usecases.rental.CancelRentalUsecase
@@ -32,6 +37,7 @@ import rmc.domain.validations.ExistingCarAdvertisementValidator
 import rmc.domain.validations.ExistingCarValidator
 import rmc.domain.validations.user.ExistingUserValidator
 import rmc.infrastructure.auth.JwtTokenGenerator
+import rmc.infrastructure.ollama.client.OllamaClient
 import rmc.infrastructure.repositories.AddressRepository
 import rmc.infrastructure.repositories.AdvertisementRepository
 import rmc.infrastructure.repositories.CarImageRepository
@@ -48,6 +54,7 @@ import rmc.presentation.routes.car.createCarRoute
 import rmc.presentation.routes.car.deleteCarRoute
 import rmc.presentation.routes.car.getCarRoute
 import rmc.presentation.routes.car.getPersonalCarsRoute
+import rmc.presentation.routes.car.recommendCarRoute
 import rmc.presentation.routes.car.updateCarRoute
 import rmc.presentation.routes.rental.approveRentalRoute
 import rmc.presentation.routes.rental.cancelRentalRoute
@@ -58,6 +65,12 @@ import rmc.presentation.routes.user.userLoginRoute
 import rmc.presentation.routes.user.userSignupRoute
 
 fun Application.configureRouting() {
+    val dotenv =
+        dotenv {
+            directory = "/Users/djamo/IdeaProjects/Avans-Rent-my-car/backend"
+            filename = ".env"
+        }
+
     val addressRepository: AddressRepositoryInterface = AddressRepository()
     val userRepository: UserRepositoryInterface = UserRepository(addressRepository)
     val carRepository: CarRepositoryInterface = CarRepository()
@@ -69,6 +82,20 @@ fun Application.configureRouting() {
     val existingCarValidator = ExistingCarValidator(carRepository)
     val existingCarAdvertisementValidator = ExistingCarAdvertisementValidator(advertisementRepository)
     val existingUserValidator = ExistingUserValidator(userRepository)
+
+    val client =
+        HttpClient(CIO) {
+            install(HttpTimeout) {
+                requestTimeoutMillis = 120_000 // 120 seconden
+                connectTimeoutMillis = 30_000
+                socketTimeoutMillis = 120_000
+            }
+        }
+
+    val ollamaModel = dotenv["OLLAMA_MODEL"]
+    val ollamaUrl = dotenv["OLLAMA_URL"]
+
+    val ollama = OllamaClient(client, ollamaModel, ollamaUrl)
 
     val userLoginUsecase = LoginUsecase(userRepository)
     val userSignupUsecase = SignupUsecase(userRepository, existingUserValidator)
@@ -87,6 +114,7 @@ fun Application.configureRouting() {
     val approveRentalUsecase = ApproveRentalUsecase(rentalRepository)
     val deleteAdvertisementUsecase = DeleteAdvertisementUsecase(advertisementRepository, carRepository, rentalRepository)
     val updateAdvertisementUsecase = UpdateAdvertisementUsecase(advertisementRepository)
+    val recommendCarUsecase = RecommendCarUsecase(carRepository, ollama)
 
     val jwtSecret = environment.config.property("jwt.secret").getString()
     val jwtAudience = environment.config.property("jwt.audience").getString()
@@ -106,6 +134,7 @@ fun Application.configureRouting() {
             updateCarRoute(updateCarUsecase)
             getCarRoute(getCarUsecase)
             getPersonalCarsRoute(getPersonalCarsUsecase)
+            recommendCarRoute(recommendCarUsecase)
             deleteCarRoute(deleteCarUsecase)
             createAdvertisementRoute(createAdvertisementUsecase)
             rentAdvertisementRoute(rentAdvertisementUsecase)

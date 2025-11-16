@@ -10,13 +10,14 @@ class RecommendCarUsecase(
     suspend operator fun invoke(userMessage: String): String {
         val cars = carRepository.getAll()
 
-        val context = buildString {
-            appendLine("Je bent een autoadviseur. Hier is de lijst met beschikbare auto's:")
-            cars.forEach {
-                appendLine("- ${it.brand} ${it.model}, brandstof: ${it.fuelType}. kilometerstand: ${it.mileage}")
+        val context =
+            buildString {
+                appendLine("Je bent een autoadviseur. Hier is de lijst met beschikbare auto's:")
+                cars.forEach {
+                    appendLine("- ${it.brand} ${it.model}, brandstof: ${it.fuelType}. kilometerstand: ${it.mileage}")
+                }
+                appendLine("Gebruik deze informatie om advies te geven op basis van de vraag.")
             }
-            appendLine("Gebruik deze informatie om advies te geven op basis van de vraag.")
-        }
 
         return ollamaClient.ask(context, userMessage)
     }

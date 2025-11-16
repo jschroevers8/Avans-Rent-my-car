@@ -16,14 +16,17 @@ data class LoginRequest(val email: String, val password: String)
 data class LoginResponse(val token: String? = null, val error: String? = null)
 
 object ApiClient {
-
-    private val client = HttpClient(CIO) {
-        install(ContentNegotiation) {
-            json()
+    private val client =
+        HttpClient(CIO) {
+            install(ContentNegotiation) {
+                json()
+            }
         }
-    }
 
-    suspend fun login(username: String, password: String): LoginResponse {
+    suspend fun login(
+        username: String,
+        password: String,
+    ): LoginResponse {
         return try {
             client.post("http://localhost:8080/login") {
                 contentType(ContentType.Application.Json)
