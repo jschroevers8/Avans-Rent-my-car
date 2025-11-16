@@ -20,10 +20,10 @@ class UpdateAdvertisementUsecaseTest {
 
     @Test
     fun `should update advertisement successfully`() {
-        val carId = 1
+        val advertisementId = 10
         val existingAdvertisement =
             AdvertisementEntity(
-                carId = carId,
+                carId = 1,
                 address = AddressEntity(28, "OldCity", "OldStreet", 1, null, "1234AB"),
                 availableFrom = LocalDateTime(2025, 10, 25, 12, 0),
                 availableUntil = LocalDateTime(2025, 10, 25, 12, 0),
@@ -32,7 +32,7 @@ class UpdateAdvertisementUsecaseTest {
 
         val updateRequest =
             UpdateAdvertisement(
-                carId = carId,
+                advertisementId = advertisementId,
                 address =
                     CreateAddress(
                         city = "NewCity",
@@ -42,13 +42,13 @@ class UpdateAdvertisementUsecaseTest {
                         postalCode = "5678CD",
                     ),
                 availableFrom = LocalDateTime(2025, 10, 25, 12, 0),
-                availableUntil = LocalDateTime(2025, 10, 25, 12, 0),
+                availableUntil = LocalDateTime(2025, 10, 26, 12, 0),
                 price = 12000.0,
             )
 
         val updatedAdvertisement =
             AdvertisementEntity(
-                carId = carId,
+                carId = existingAdvertisement.carId,
                 address =
                     AddressEntity(
                         city = "NewCity",
@@ -57,27 +57,27 @@ class UpdateAdvertisementUsecaseTest {
                         subHouseNumber = "A",
                         postalCode = "5678CD",
                     ),
-                availableFrom = LocalDateTime(2025, 10, 25, 12, 0),
-                availableUntil = LocalDateTime(2025, 10, 25, 12, 0),
-                price = 12000.0,
+                availableFrom = updateRequest.availableFrom,
+                availableUntil = updateRequest.availableUntil,
+                price = updateRequest.price,
             )
 
-        every { advertisementRepository.findOneByCarId(carId) } returns existingAdvertisement
+        every { advertisementRepository.findById(advertisementId) } returns existingAdvertisement
         every { advertisementRepository.save(any()) } returns updatedAdvertisement
 
         val result = usecase(updateRequest)
 
         assertEquals(updatedAdvertisement, result)
-        verify { advertisementRepository.findOneByCarId(carId) }
+        verify { advertisementRepository.findById(advertisementId) }
         verify { advertisementRepository.save(any()) }
     }
 
     @Test
     fun `should throw AdvertisementNotFoundException when advertisement does not exist`() {
-        val carId = 1
+        val advertisementId = 99
         val updateRequest =
             UpdateAdvertisement(
-                carId = carId,
+                advertisementId = advertisementId,
                 address =
                     CreateAddress(
                         city = "NewCity",
@@ -87,14 +87,16 @@ class UpdateAdvertisementUsecaseTest {
                         postalCode = "5678CD",
                     ),
                 availableFrom = LocalDateTime(2025, 10, 25, 12, 0),
-                availableUntil = LocalDateTime(2025, 10, 25, 12, 0),
+                availableUntil = LocalDateTime(2025, 10, 26, 12, 0),
                 price = 12000.0,
             )
 
-        every { advertisementRepository.findOneByCarId(carId) } returns null
+        every { advertisementRepository.findById(advertisementId) } returns null
 
         assertFailsWith<AdvertisementNotFoundException> {
             usecase(updateRequest)
         }
+
+        verify { advertisementRepository.findById(advertisementId) }
     }
 }

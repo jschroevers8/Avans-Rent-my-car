@@ -7,7 +7,10 @@ import org.jetbrains.exposed.sql.transactions.transaction
 import rmc.infrastructure.tables.*
 
 fun initDatabase() {
-    val dotenv = dotenv()
+    val dotenv = dotenv {
+        directory = "/Users/djamo/IdeaProjects/Avans-Rent-my-car/backend"
+        filename = ".env"
+    }
 
     val useLocaleDatabase = dotenv["USE_LOCALE_DATABASE"]?.toBoolean() ?: false
 
