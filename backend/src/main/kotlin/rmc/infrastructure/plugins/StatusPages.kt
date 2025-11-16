@@ -7,6 +7,9 @@ import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.response.respond
 import rmc.application.exceptions.*
 import rmc.domain.exceptions.*
+import rmc.infrastructure.ollama.exceptions.OllamaModelNotAvailableException
+import rmc.infrastructure.ollama.exceptions.OllamaNotAvailableException
+import rmc.infrastructure.ollama.exceptions.OllamaUrlNotAvailableException
 
 fun Application.configureStatusPages() {
     install(StatusPages) {
@@ -68,6 +71,18 @@ fun Application.configureStatusPages() {
 
         exception<UserAlreadyExistsException> { call, cause ->
             call.respond(HttpStatusCode.Conflict, mapOf("error" to cause.message))
+        }
+
+        exception<OllamaModelNotAvailableException> { call, cause ->
+            call.respond(HttpStatusCode.BadRequest, mapOf("error" to cause.message))
+        }
+
+        exception<OllamaUrlNotAvailableException> { call, cause ->
+            call.respond(HttpStatusCode.BadRequest, mapOf("error" to cause.message))
+        }
+
+        exception<OllamaNotAvailableException> { call, cause ->
+            call.respond(HttpStatusCode.BadRequest, mapOf("error" to cause.message))
         }
 
         exception<IllegalArgumentException> { call, cause ->

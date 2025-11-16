@@ -8,3 +8,11 @@ GET http://localhost:8080/personal/cars
 Accept: application/json
 Authorization: Bearer {{ token.token }}
 
+### Recommend car
+POST http://localhost:8080/car/recommend
+Content-Type: application/json
+Authorization: Bearer {{ token.token }}
+
+{
+  "message": "Ik wil een auto met meer dan 100.000 kilometer op de teller. Welke auto's kan heb je voor me?"
+}

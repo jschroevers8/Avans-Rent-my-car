@@ -17,7 +17,7 @@ import kotlinx.coroutines.withContext
 import rmc.data.ApiClient
 
 @Composable
-fun LoginScreen(onLoginSuccess: (String) -> Unit) {
+fun loginScreen(onLoginSuccess: (String) -> Unit) {
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
@@ -26,16 +26,18 @@ fun LoginScreen(onLoginSuccess: (String) -> Unit) {
     val scope = rememberCoroutineScope()
 
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xFFEDEDED)),
-        contentAlignment = Alignment.Center
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(Color(0xFFEDEDED)),
+        contentAlignment = Alignment.Center,
     ) {
         Column(
-            modifier = Modifier
-                .padding(32.dp)
-                .fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            modifier =
+                Modifier
+                    .padding(32.dp)
+                    .fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text("Inloggen", style = MaterialTheme.typography.headlineMedium)
             Spacer(modifier = Modifier.height(16.dp))
@@ -44,7 +46,7 @@ fun LoginScreen(onLoginSuccess: (String) -> Unit) {
                 value = username,
                 onValueChange = { username = it },
                 label = { Text("Gebruikersnaam") },
-                singleLine = true
+                singleLine = true,
             )
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -54,7 +56,7 @@ fun LoginScreen(onLoginSuccess: (String) -> Unit) {
                 label = { Text("Wachtwoord") },
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                singleLine = true
+                singleLine = true,
             )
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -69,9 +71,10 @@ fun LoginScreen(onLoginSuccess: (String) -> Unit) {
                     error = null
 
                     scope.launch {
-                        val response = withContext(Dispatchers.IO) {
-                            ApiClient.login(username, password)
-                        }
+                        val response =
+                            withContext(Dispatchers.IO) {
+                                ApiClient.login(username, password)
+                            }
 
                         if (response.token != null) {
                             onLoginSuccess(response.token)
@@ -82,7 +85,7 @@ fun LoginScreen(onLoginSuccess: (String) -> Unit) {
                         isLoading = false
                     }
                 },
-                enabled = !isLoading
+                enabled = !isLoading,
             ) {
                 Text(if (isLoading) "Inloggen..." else "Inloggen")
             }
