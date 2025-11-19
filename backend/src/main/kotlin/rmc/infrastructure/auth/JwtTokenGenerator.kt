@@ -10,12 +10,12 @@ class JwtTokenGenerator(
     private val jwtAudience: String,
     private val jwtDomain: String,
 ) : TokenGeneratorInterface {
-    override fun generate(userId: Int): String {
-        return JWT.create()
+    override fun generate(userId: Int): String =
+        JWT
+            .create()
             .withAudience(jwtAudience)
             .withIssuer(jwtDomain)
             .withClaim("userId", userId)
             .withExpiresAt(Date(System.currentTimeMillis() + 24 * 60 * 60000))
             .sign(Algorithm.HMAC256(jwtSecret))
-    }
 }

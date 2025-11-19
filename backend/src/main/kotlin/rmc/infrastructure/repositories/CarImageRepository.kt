@@ -12,10 +12,12 @@ import rmc.domain.repositories.CarImageRepositoryInterface
 import rmc.infrastructure.mappers.toCarImageEntity
 import rmc.infrastructure.tables.CarImageTable
 
-class CarImageRepository() : CarImageRepositoryInterface {
+class CarImageRepository : CarImageRepositoryInterface {
     override fun findByCarId(carId: Int): List<CarImageEntity> =
         transaction {
-            CarImageTable.selectAll().where { CarImageTable.carId eq carId }
+            CarImageTable
+                .selectAll()
+                .where { CarImageTable.carId eq carId }
                 .map { it.toCarImageEntity() }
         }
 

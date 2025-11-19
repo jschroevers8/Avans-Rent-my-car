@@ -26,7 +26,8 @@ fun Application.configureSecurity() {
             validate { credential ->
                 val userId = credential.payload.getClaim("userId").asInt()
                 if (userId != null) {
-                    io.ktor.server.auth.UserIdPrincipal(userId.toString())
+                    io.ktor.server.auth
+                        .UserIdPrincipal(userId.toString())
                 } else {
                     null
                 }

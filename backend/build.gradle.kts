@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.ktor)
+    alias(libs.plugins.ktlint)
     kotlin("plugin.serialization")
     id("application")
 }
@@ -8,31 +9,29 @@ plugins {
 group = "rmc"
 version = "0.0.1"
 
-val exposedVersion = "0.51.1"
-val ktorVersion = "3.3.1"
+val exposedVersion = "0.61.0"
+val ktorVersion = "3.3.2"
 
 application {
     mainClass = "io.ktor.server.netty.EngineMain"
 }
 
 dependencies {
-    // Ktor
+    // Backend
     implementation("io.ktor:ktor-server-config-yaml:$ktorVersion")
     implementation("io.ktor:ktor-server-core-jvm:$ktorVersion")
     implementation("io.ktor:ktor-server-netty:$ktorVersion")
-
-    // Logging
-    implementation("ch.qos.logback:logback-classic:1.4.14")
-
-    // Ktor server
     implementation("io.ktor:ktor-server-core:$ktorVersion")
     implementation("io.ktor:ktor-server-netty:$ktorVersion")
     implementation("io.ktor:ktor-server-auth:$ktorVersion")
     implementation("io.ktor:ktor-server-auth-jwt:$ktorVersion")
     implementation("io.ktor:ktor-server-status-pages:$ktorVersion")
     implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
-    implementation("io.ktor:ktor-server-content-negotiation:2.3.4")
+    implementation("io.ktor:ktor-server-content-negotiation:$ktorVersion")
     implementation("io.ktor:ktor-client-cio:$ktorVersion")
+
+    // Logging
+    implementation("ch.qos.logback:logback-classic:1.5.21")
 
     // Database
     implementation("org.jetbrains.exposed:exposed-core:$exposedVersion")
@@ -40,14 +39,14 @@ dependencies {
     implementation("org.jetbrains.exposed:exposed-jdbc:$exposedVersion")
     implementation("org.jetbrains.exposed:exposed-kotlin-datetime:$exposedVersion")
     implementation("mysql:mysql-connector-java:8.0.33")
-    implementation("com.h2database:h2:2.3.232")
+    implementation("com.h2database:h2:2.4.240")
 
     // Utilities
-    implementation("io.github.cdimascio:dotenv-kotlin:6.4.1")
+    implementation("io.github.cdimascio:dotenv-kotlin:6.5.1")
     implementation("org.mindrot:jbcrypt:0.4")
 
     // Testing
-    testImplementation(libs.ktor.server.test.host)
-    testImplementation(libs.kotlin.test.junit)
-    testImplementation("io.mockk:mockk:1.13.5")
+    testImplementation("io.ktor:ktor-server-test-host:3.3.2")
+    testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.2.21")
+    testImplementation("io.mockk:mockk:1.14.6")
 }

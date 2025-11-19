@@ -11,7 +11,9 @@ import rmc.infrastructure.tables.AddressTable
 class AddressRepository : AddressRepositoryInterface {
     override fun findById(id: Int): AddressEntity? =
         transaction {
-            AddressTable.selectAll().where { AddressTable.id eq id }
+            AddressTable
+                .selectAll()
+                .where { AddressTable.id eq id }
                 .map { it.toAddressEntity() }
                 .singleOrNull()
         }

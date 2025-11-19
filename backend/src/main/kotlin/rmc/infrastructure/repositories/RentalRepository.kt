@@ -12,14 +12,18 @@ import rmc.infrastructure.tables.RentalTable
 class RentalRepository : RentalRepositoryInterface {
     override fun findById(id: Int): RentalEntity? =
         transaction {
-            RentalTable.selectAll().where { RentalTable.id eq id }
+            RentalTable
+                .selectAll()
+                .where { RentalTable.id eq id }
                 .map { it.toRentalEntity() }
                 .singleOrNull()
         }
 
     override fun findAllByAdvertisementId(advertisementId: Int): List<RentalEntity> =
         transaction {
-            RentalTable.selectAll().where { RentalTable.advertisementId eq advertisementId }
+            RentalTable
+                .selectAll()
+                .where { RentalTable.advertisementId eq advertisementId }
                 .map { it.toRentalEntity() }
         }
 
