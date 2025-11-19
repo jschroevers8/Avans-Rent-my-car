@@ -1,19 +1,19 @@
-rootProject.name = "Avans-Rent-my-car"
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+}
 
 dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
     }
-
-    pluginManagement {
-        repositories {
-            gradlePluginPortal()
-            google() // This handles plugin *artifacts*
-            mavenCentral()
-        }
-    }
 }
 
+rootProject.name = "Avans-Rent-my-car"
+
 include("backend")
-include(":frontend")
+include("frontend")

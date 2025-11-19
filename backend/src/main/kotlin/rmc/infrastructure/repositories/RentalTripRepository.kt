@@ -37,7 +37,9 @@ class RentalTripRepository : RentalTripRepositoryInterface {
 
     override fun findByRentalId(rentalId: Int): List<RentalTripEntity> =
         transaction {
-            RentalTripTable.selectAll().where { RentalTripTable.rentalId eq rentalId }
+            RentalTripTable
+                .selectAll()
+                .where { RentalTripTable.rentalId eq rentalId }
                 .map { it.toRentalTripEntity() }
         }
 }

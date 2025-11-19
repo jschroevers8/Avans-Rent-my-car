@@ -23,20 +23,27 @@ class AdvertisementRepository(
                     .where { RentalTable.rentalStatus eq RentalStatus.ACTIVE }
 
             AdvertisementTable
-                .selectAll().where { AdvertisementTable.id notInSubQuery activeRentalAds }
+                .selectAll()
+                .where { AdvertisementTable.id notInSubQuery activeRentalAds }
                 .map { it.toAdvertisementEntity(addressRepository) }
         }
 
     override fun findOneByCarId(carId: Int): AdvertisementEntity? =
         transaction {
-            AdvertisementTable.selectAll().where { AdvertisementTable.carId eq carId }
-                .map { it.toAdvertisementEntity(addressRepository) }.singleOrNull()
+            AdvertisementTable
+                .selectAll()
+                .where { AdvertisementTable.carId eq carId }
+                .map { it.toAdvertisementEntity(addressRepository) }
+                .singleOrNull()
         }
 
     override fun findById(id: Int): AdvertisementEntity? =
         transaction {
-            AdvertisementTable.selectAll().where { AdvertisementTable.id eq id }
-                .map { it.toAdvertisementEntity(addressRepository) }.singleOrNull()
+            AdvertisementTable
+                .selectAll()
+                .where { AdvertisementTable.id eq id }
+                .map { it.toAdvertisementEntity(addressRepository) }
+                .singleOrNull()
         }
 
     override fun save(advertisement: AdvertisementEntity): AdvertisementEntity =

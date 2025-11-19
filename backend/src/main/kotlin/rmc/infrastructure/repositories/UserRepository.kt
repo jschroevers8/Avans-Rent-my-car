@@ -14,13 +14,18 @@ class UserRepository(
 ) : UserRepositoryInterface {
     override fun findById(id: Int): UserEntity? =
         transaction {
-            UserTable.selectAll().where { UserTable.id eq id }
-                .map { it.toUserEntity(addressRepository) }.singleOrNull()
+            UserTable
+                .selectAll()
+                .where { UserTable.id eq id }
+                .map { it.toUserEntity(addressRepository) }
+                .singleOrNull()
         }
 
     override fun findByEmail(email: String): UserEntity? =
         transaction {
-            UserTable.selectAll().where { UserTable.email eq email }
+            UserTable
+                .selectAll()
+                .where { UserTable.email eq email }
                 .map { it.toUserEntity(addressRepository) }
                 .singleOrNull()
         }

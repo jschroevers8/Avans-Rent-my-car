@@ -11,23 +11,29 @@ import rmc.domain.repositories.CarRepositoryInterface
 import rmc.infrastructure.mappers.toCarEntity
 import rmc.infrastructure.tables.CarTable
 
-class CarRepository() : CarRepositoryInterface {
+class CarRepository : CarRepositoryInterface {
     override fun getAllCarsByUserId(userId: Int): List<CarEntity> =
         transaction {
-            CarTable.selectAll().where { CarTable.userId eq userId }
+            CarTable
+                .selectAll()
+                .where { CarTable.userId eq userId }
                 .map { it.toCarEntity() }
         }
 
     override fun findById(id: Int): CarEntity? =
         transaction {
-            CarTable.selectAll().where { CarTable.id eq id }
+            CarTable
+                .selectAll()
+                .where { CarTable.id eq id }
                 .map { it.toCarEntity() }
                 .singleOrNull()
         }
 
     override fun findByLicensePlate(licensePlate: String): CarEntity? =
         transaction {
-            CarTable.selectAll().where { CarTable.licensePlate eq licensePlate }
+            CarTable
+                .selectAll()
+                .where { CarTable.licensePlate eq licensePlate }
                 .map { it.toCarEntity() }
                 .singleOrNull()
         }
