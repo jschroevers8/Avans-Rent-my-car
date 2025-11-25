@@ -4,9 +4,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.*
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -17,13 +18,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import rmc.frontend.R
 
-
 @Composable
-fun SignupScreen(viewModel: SignupViewModel = viewModel()) {
+fun SignupScreen(navController: NavController, viewModel: SignupViewModel = viewModel()) {
     val state = viewModel.uiState
 
     Column(
@@ -200,11 +201,11 @@ fun SignupScreen(viewModel: SignupViewModel = viewModel()) {
         // ---------- TERMS OF SERVICE ----------
         val annotatedTerms = buildAnnotatedString {
             append("By clicking continue, you agree to our ")
-            pushStyle(SpanStyle(color = Color(0xFFD32F2F))) // rood
+            pushStyle(SpanStyle(color = Color(0xFFD32F2F)))
             append("Terms of Service")
             pop()
             append(" and ")
-            pushStyle(SpanStyle(color = Color(0xFFD32F2F))) // rood
+            pushStyle(SpanStyle(color = Color(0xFFD32F2F)))
             append("Privacy Policy")
             pop()
         }
@@ -223,15 +224,34 @@ fun SignupScreen(viewModel: SignupViewModel = viewModel()) {
         // ---------- SIGN IN LINK ----------
         val annotatedSignIn = buildAnnotatedString {
             append("Already have an account? ")
+            val start = length
+            val clickableText = "Login now!"
             pushStyle(SpanStyle(color = Color(0xFFD32F2F), fontWeight = FontWeight.Bold))
-            append("Login now!")
+            append(clickableText)
             pop()
+            addStringAnnotation(
+                tag = "LOGIN",
+                annotation = "login",
+                start = start,
+                end = start + clickableText.length
+            )
         }
-        Text(
-            annotatedSignIn,
-            color = Color.White,
-            fontSize = 15.sp,
-            textAlign = TextAlign.Center,
+
+        ClickableText(
+            text = annotatedSignIn,
+            style = androidx.compose.ui.text.TextStyle(
+                color = Color.White,
+                fontSize = 15.sp,
+                textAlign = TextAlign.Center
+            ),
+            onClick = { offset ->
+                annotatedSignIn.getStringAnnotations(tag = "LOGIN", start = offset, end = offset)
+                    .firstOrNull()?.let {
+                        navController.navigate("login_screen") {
+                            popUpTo("signup_screen") { inclusive = true }
+                        }
+                    }
+            },
             modifier = Modifier.fillMaxWidth()
         )
     }

@@ -5,9 +5,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.*
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -15,15 +16,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.style.TextAlign
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import rmc.frontend.R
 
 @Composable
-fun LoginScreen(viewModel: LoginViewModel = viewModel()) {
+fun LoginScreen(navController: NavController, viewModel: LoginViewModel = viewModel()) {
     val state = viewModel.uiState
 
     Column(
@@ -40,30 +42,28 @@ fun LoginScreen(viewModel: LoginViewModel = viewModel()) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Spacer(modifier = Modifier.height(80.dp)) // witruimte boven de images
+            Spacer(modifier = Modifier.height(80.dp))
 
             Image(
                 painter = painterResource(id = R.drawable.logo),
                 contentDescription = "RMC Logo",
                 modifier = Modifier
-                    .height(120.dp) // hoogte logo
+                    .height(120.dp)
                     .fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(8.dp)) // kleine ruimte tussen de images
+            Spacer(modifier = Modifier.height(8.dp))
 
             Image(
                 painter = painterResource(id = R.drawable.text),
                 contentDescription = "RMC Text",
                 modifier = Modifier
-                    .height(40.dp) // hoogte tekst image
+                    .height(40.dp)
                     .fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(80.dp)) // witruimte boven de images
-
+            Spacer(modifier = Modifier.height(80.dp))
         }
-
 
         // ---------- EMAIL ----------
         TextField(
@@ -151,11 +151,11 @@ fun LoginScreen(viewModel: LoginViewModel = viewModel()) {
         // ---------- TERMS OF SERVICE ----------
         val annotatedTerms = buildAnnotatedString {
             append("By clicking continue, you agree to our ")
-            pushStyle(SpanStyle(color = Color(0xFFD32F2F))) // rood
+            pushStyle(SpanStyle(color = Color(0xFFD32F2F)))
             append("Terms of Service")
             pop()
             append(" and ")
-            pushStyle(SpanStyle(color = Color(0xFFD32F2F))) // rood
+            pushStyle(SpanStyle(color = Color(0xFFD32F2F)))
             append("Privacy Policy")
             pop()
         }
@@ -171,18 +171,35 @@ fun LoginScreen(viewModel: LoginViewModel = viewModel()) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-
         // ---------- SIGN UP ----------
         val annotatedSignUp = buildAnnotatedString {
             append("Don't have an account yet? ")
+            val start = length
+            val clickableText = "Sign up now!"
             pushStyle(SpanStyle(color = Color(0xFFD32F2F), fontWeight = FontWeight.Bold))
-            append("Sign up now!")
+            append(clickableText)
             pop()
+            addStringAnnotation(
+                tag = "SIGN_UP",
+                annotation = "signup",
+                start = start,
+                end = start + clickableText.length
+            )
         }
-        Text(
-            annotatedSignUp,
-            color = Color.White,
-            fontSize = 15.sp
+
+        ClickableText(
+            text = annotatedSignUp,
+            style = androidx.compose.ui.text.TextStyle(
+                color = Color.White,
+                fontSize = 15.sp
+            ),
+            onClick = { offset ->
+                annotatedSignUp.getStringAnnotations(tag = "SIGN_UP", start = offset, end = offset)
+                    .firstOrNull()?.let {
+                        // Navigeren naar SignupScreen
+                        navController.navigate("signup_screen")
+                    }
+            }
         )
     }
 }
