@@ -12,46 +12,68 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
+import rmc.frontend.data.remote.address.CreateAddress
+import rmc.frontend.data.remote.user.CreateUser
+import rmc.frontend.data.remote.user.UserType
+import rmc.frontend.repositories.UserRepository
 
-class SignupViewModel : ViewModel() {
+class SignupViewModel(
+    private val repository: UserRepository = UserRepository()
+) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(SignupUiState())
     var uiState by mutableStateOf(SignupUiState())
         private set
-    // ---------- FIELD UPDATES ----------
+
     fun onNameChanged(name: String) {
-        _uiState.update { it.copy(name = name) }
+        uiState = uiState.copy(name = name)
     }
 
     fun onPhoneNumberChanged(phone: String) {
-        _uiState.update { it.copy(phoneNumber = phone) }
+        uiState = uiState.copy(phoneNumber = phone)
     }
 
     fun onEmailChanged(email: String) {
-        _uiState.update { it.copy(email = email) }
+        uiState = uiState.copy(email = email)
     }
 
     fun onPasswordChanged(password: String) {
-        _uiState.update { it.copy(password = password) }
+        uiState = uiState.copy(password = password)
     }
 
-    // ---------- SIGNUP ACTION ----------
     fun signup() {
-        _uiState.update { it.copy(loading = true, error = null) }
-
         viewModelScope.launch {
-            delay(2000) // Simuleer backend call
-
-            val current = _uiState.value
-            if (current.name.isBlank() || current.phoneNumber.isBlank() ||
-                current.email.isBlank() || current.password.isBlank()
+            if (uiState.name.isBlank() || uiState.phoneNumber.isBlank() ||
+                uiState.email.isBlank() || uiState.password.isBlank()
             ) {
-                _uiState.update { it.copy(loading = false, error = "Please fill in all fields") }
+                uiState = uiState.copy(error = "Please fill in all fields")
                 return@launch
             }
 
-            // Hier zou je echte signup logica aanroepen (API/repository)
-            _uiState.update { it.copy(loading = false, error = null) }
+            uiState = uiState.copy(loading = true, error = null)
+
+            try {
+                val user = CreateUser(
+                    userType = UserType.CUSTOMER,
+                    address = CreateAddress(
+                        city = "City",
+                        street = "Street",
+                        houseNumber = 1,
+                        subHouseNumber = null,
+                        postalCode = "1234AB"
+                    ),
+                    email = uiState.email,
+                    password = uiState.password,
+                    firstName = uiState.name,
+                    lastName = "",
+                    phone = uiState.phoneNumber,
+                    userPoints = 0
+                )
+
+                val response = repository.signupUser(user)
+                uiState = uiState.copy(loading = false, error = null)
+            } catch (e: Exception) {
+                uiState = uiState.copy(loading = false, error = "Signup failed: ${e.message}")
+            }
         }
     }
 }

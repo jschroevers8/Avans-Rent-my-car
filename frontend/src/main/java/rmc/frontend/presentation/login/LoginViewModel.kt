@@ -5,8 +5,12 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import rmc.frontend.repositories.AdvertisementRepository
+import rmc.frontend.repositories.UserRepository
 
-class LoginViewModel : ViewModel() {
+class LoginViewModel(
+    private val userRepository: UserRepository = UserRepository()
+) : ViewModel() {
 
     var uiState by mutableStateOf(LoginUiState())
         private set
@@ -28,9 +32,19 @@ class LoginViewModel : ViewModel() {
 
             uiState = uiState.copy(loading = true, error = null)
 
-            delay(1000)
+            try {
+                val response = userRepository.loginUser(uiState.email, uiState.password)
 
-            uiState = uiState.copy(loading = false)
+                uiState = if (response.error != null) {
+                    uiState.copy(loading = false, error = response.error)
+                } else {
+                    uiState.copy(loading = false)
+                }
+
+            } catch (e: Exception) {
+                uiState = uiState.copy(loading = false, error = "Something went wrong")
+            }
         }
     }
+
 }
