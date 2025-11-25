@@ -16,6 +16,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import rmc.frontend.presentation.advertisement.components.BannerCar
+import rmc.frontend.presentation.advertisement.components.CarCard
+import rmc.frontend.presentation.advertisement.components.CategoriesRow
+import rmc.frontend.presentation.advertisement.components.FilterChip
+import rmc.frontend.ui.cars.CarsViewModel
 
 @Composable
 fun CarsScreen(viewModel: CarsViewModel = viewModel()) {

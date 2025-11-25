@@ -1,0 +1,18 @@
+package rmc.frontend.repositories
+
+import io.ktor.client.call.body
+import io.ktor.client.request.get
+import rmc.frontend.data.remote.KtorApi
+import rmc.frontend.data.remote.advertisement.AdvertisementResponse
+
+class AdvertisementRepository(
+    private val api: KtorApi = KtorApi.instance
+) {
+
+    private val baseUrl = "http://10.0.2.2:8080"
+
+    suspend fun getAllAdvertisements(): List<AdvertisementResponse> {
+        return api.client.get("$baseUrl/advertisement/all")
+            .body()
+    }
+}
