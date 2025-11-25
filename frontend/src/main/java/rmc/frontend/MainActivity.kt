@@ -3,9 +3,7 @@ package rmc.frontend
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import rmc.frontend.presentation.advertisement.CarsScreen
 import rmc.frontend.presentation.login.LoginScreen
-import rmc.frontend.presentation.signup.SignupScreen
 
 
 //class MainActivity : ComponentActivity() {
