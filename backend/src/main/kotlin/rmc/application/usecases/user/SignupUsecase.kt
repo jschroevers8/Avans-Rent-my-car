@@ -5,6 +5,9 @@ import rmc.domain.entities.AddressEntity
 import rmc.domain.entities.UserEntity
 import rmc.domain.repositories.UserRepositoryInterface
 import rmc.domain.validations.user.ExistingUserValidator
+import rmc.domain.valueobjects.user.Email
+import rmc.domain.valueobjects.user.Password
+import rmc.domain.valueobjects.user.PhoneNumber
 import rmc.presentation.dto.user.CreateUser
 
 class SignupUsecase(
@@ -30,11 +33,11 @@ class SignupUsecase(
                         postalCode = postalCode,
                     )
                 },
-            email = request.email,
-            password = BCrypt.hashpw(request.password, BCrypt.gensalt()),
+            email = Email(request.email),
+            password = Password.create(request.password),
             firstName = request.firstName,
             lastName = request.lastName,
-            phone = request.phone,
+            phone = PhoneNumber(request.phone),
             userPoints = request.userPoints,
         )
 }

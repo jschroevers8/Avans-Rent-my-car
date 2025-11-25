@@ -6,7 +6,7 @@ import rmc.presentation.dto.address.AddressResponse
 
 @Serializable
 data class UserResponse(
-    val id: Int,
+    val id: String,
     val userType: UserType,
     val address: AddressResponse,
     val email: String,

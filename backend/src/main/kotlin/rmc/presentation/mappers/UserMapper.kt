@@ -5,13 +5,13 @@ import rmc.presentation.dto.user.UserResponse
 
 fun UserEntity.toResponse() =
     UserResponse(
-        id = id ?: 0,
+        id = id.toString(),
         userType = userType,
         address = address.toResponse(),
-        email = email,
-        password = password,
+        email = email.toString(),
+        password = password.value,
         firstName = firstName,
         lastName = lastName,
-        phone = phone,
+        phone = phone.toString(),
         userPoints = userPoints,
     )
