@@ -1,5 +1,5 @@
-<img src="src/main/resources/images/rmc-logo.png" alt="Home scherm" width="400">
-<img src="src/main/resources/images/rmc-text-logo.png" alt="Auto overzicht" width="400">
+<img src="frontend/src/main/res/images/rmc-logo.png" alt="Home scherm" width="400">
+<img src="frontend/src/main/res/images/rmc-text-logo.png" alt="Auto overzicht" width="400">
 
 
 
