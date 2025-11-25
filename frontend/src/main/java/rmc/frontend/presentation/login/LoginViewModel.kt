@@ -8,7 +8,7 @@ import kotlinx.coroutines.launch
 
 class LoginViewModel : ViewModel() {
 
-    var uiState by mutableStateOf(SignupUiState())
+    var uiState by mutableStateOf(LoginUiState())
         private set
 
     fun onEmailChanged(email: String) {

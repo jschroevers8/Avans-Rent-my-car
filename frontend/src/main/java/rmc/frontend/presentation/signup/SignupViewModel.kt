@@ -1,5 +1,10 @@
 package rmc.frontend.presentation.signup
 
+import LoginUiState
+import SignupUiState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,8 +16,8 @@ import kotlinx.coroutines.delay
 class SignupViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(SignupUiState())
-    val uiState: StateFlow<SignupUiState> = _uiState
-
+    var uiState by mutableStateOf(SignupUiState())
+        private set
     // ---------- FIELD UPDATES ----------
     fun onNameChanged(name: String) {
         _uiState.update { it.copy(name = name) }
