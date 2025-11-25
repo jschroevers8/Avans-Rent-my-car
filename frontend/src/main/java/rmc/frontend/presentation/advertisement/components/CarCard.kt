@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.advertisement
+package rmc.frontend.presentation.advertisement.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import rmc.frontend.data.advertisement.dto.AdvertisementResponse
+import rmc.frontend.data.remote.advertisement.AdvertisementResponse
 
 @Composable
 fun CarCard(ad: AdvertisementResponse) {

@@ -1,4 +1,4 @@
-package rmc.frontend.ui.theme
+package rmc.frontend.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 

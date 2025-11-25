@@ -1,4 +1,4 @@
-package rmc.frontend.ui.theme
+package rmc.frontend.presentation.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
