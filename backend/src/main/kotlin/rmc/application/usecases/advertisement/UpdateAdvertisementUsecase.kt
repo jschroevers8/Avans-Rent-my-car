@@ -4,6 +4,7 @@ import rmc.application.exceptions.AdvertisementNotFoundException
 import rmc.domain.entities.AddressEntity
 import rmc.domain.entities.AdvertisementEntity
 import rmc.domain.repositories.AdvertisementRepositoryInterface
+import rmc.domain.valueobjects.address.PostalCode
 import rmc.presentation.dto.advertisement.UpdateAdvertisement
 
 class UpdateAdvertisementUsecase(
@@ -30,7 +31,7 @@ class UpdateAdvertisementUsecase(
                     street = street,
                     houseNumber = houseNumber,
                     subHouseNumber = subHouseNumber,
-                    postalCode = postalCode,
+                    postalCode = PostalCode(postalCode),
                 )
             },
         availableFrom = request.availableFrom,

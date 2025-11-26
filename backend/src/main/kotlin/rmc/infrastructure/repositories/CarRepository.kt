@@ -8,7 +8,11 @@ import org.jetbrains.exposed.sql.transactions.transaction
 import org.jetbrains.exposed.sql.update
 import rmc.domain.entities.CarEntity
 import rmc.domain.repositories.CarRepositoryInterface
+import rmc.domain.valueobjects.car.CarId
 import rmc.infrastructure.mappers.toCarEntity
+import rmc.infrastructure.tables.CarImageTable
+import rmc.infrastructure.tables.CarImageTable.image
+import rmc.infrastructure.tables.CarImageTable.weight
 import rmc.infrastructure.tables.CarTable
 
 class CarRepository : CarRepositoryInterface {
@@ -38,39 +42,48 @@ class CarRepository : CarRepositoryInterface {
                 .singleOrNull()
         }
 
-    override fun save(car: CarEntity): CarEntity =
-        transaction {
+    override fun save(car: CarEntity): CarEntity = transaction {
+        val carId =
             if (car.id == null) {
-                val id =
-                    CarTable.insert {
-                        it[fuelType] = car.fuelType
-                        it[CarTable.userId] = car.userId
-                        it[bodyType] = car.bodyType
-                        it[brand] = car.brand
-                        it[model] = car.model
-                        it[modelYear] = car.modelYear
-                        it[licensePlate] = car.licensePlate
-                        it[mileage] = car.mileage
-                        it[createdStamp] = car.createdStamp
-                    } get CarTable.id
+                CarTable.insert {
+                    it[fuelType] = car.fuelType
+                    it[userId] = car.userId
+                    it[bodyType] = car.bodyType
+                    it[brand] = car.brand
+                    it[model] = car.model
+                    it[modelYear] = car.modelYear.value
+                    it[licensePlate] = car.licensePlate.value
+                    it[mileage] = car.mileage
+                    it[createdStamp] = car.createdStamp
+                } get CarTable.id
+            } else {
+                CarTable.update({ CarTable.id eq car.id.value }) {
+                    it[fuelType] = car.fuelType
+                    it[userId] = car.userId
+                    it[bodyType] = car.bodyType
+                    it[brand] = car.brand
+                    it[model] = car.model
+                    it[modelYear] = car.modelYear.value
+                    it[licensePlate] = car.licensePlate.value
+                    it[mileage] = car.mileage
+                    it[createdStamp] = car.createdStamp
+                }
 
-                return@transaction car.copy(id = id)
+                car.id.value
             }
 
-            CarTable.update({ CarTable.id eq car.id }) {
-                it[fuelType] = car.fuelType
-                it[CarTable.userId] = userId
-                it[bodyType] = car.bodyType
-                it[brand] = car.brand
-                it[model] = car.model
-                it[modelYear] = car.modelYear
-                it[licensePlate] = car.licensePlate
-                it[mileage] = car.mileage
-                it[createdStamp] = car.createdStamp
-            }
+        CarImageTable.deleteWhere { CarImageTable.carId eq carId }
 
-            car
+        car.carImages.forEach { img ->
+            CarImageTable.insert {
+                it[CarImageTable.carId] = carId
+                it[image] = img.image
+                it[weight] = img.weight
+            }
         }
+
+        car.copy(id = CarId(carId))
+    }
 
     override fun delete(id: Int): Boolean =
         transaction {

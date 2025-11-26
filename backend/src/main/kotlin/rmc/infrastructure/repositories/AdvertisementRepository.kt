@@ -8,6 +8,7 @@ import rmc.domain.entities.AdvertisementEntity
 import rmc.domain.entities.RentalStatus
 import rmc.domain.repositories.AddressRepositoryInterface
 import rmc.domain.repositories.AdvertisementRepositoryInterface
+import rmc.domain.valueobjects.car.CarId
 import rmc.infrastructure.mappers.toAdvertisementEntity
 import rmc.infrastructure.tables.AdvertisementTable
 import rmc.infrastructure.tables.RentalTable
@@ -28,11 +29,11 @@ class AdvertisementRepository(
                 .map { it.toAdvertisementEntity(addressRepository) }
         }
 
-    override fun findOneByCarId(carId: Int): AdvertisementEntity? =
+    override fun findOneByCarId(carId: CarId): AdvertisementEntity? =
         transaction {
             AdvertisementTable
                 .selectAll()
-                .where { AdvertisementTable.carId eq carId }
+//                .where { AdvertisementTable.carId eq carId.toString() }
                 .map { it.toAdvertisementEntity(addressRepository) }
                 .singleOrNull()
         }

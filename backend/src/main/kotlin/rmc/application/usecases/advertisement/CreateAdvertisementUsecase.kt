@@ -6,6 +6,7 @@ import rmc.domain.entities.AdvertisementEntity
 import rmc.domain.repositories.AdvertisementRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.validations.ExistingCarAdvertisementValidator
+import rmc.domain.valueobjects.address.PostalCode
 import rmc.presentation.dto.advertisement.CreateAdvertisement
 
 class CreateAdvertisementUsecase(
@@ -40,7 +41,7 @@ class CreateAdvertisementUsecase(
                         street = street,
                         houseNumber = houseNumber,
                         subHouseNumber = subHouseNumber,
-                        postalCode = postalCode,
+                        postalCode = PostalCode(postalCode),
                     )
                 },
             availableFrom = request.availableFrom,

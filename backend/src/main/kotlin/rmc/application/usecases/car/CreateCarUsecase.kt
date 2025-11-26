@@ -3,27 +3,25 @@ package rmc.application.usecases.car
 import rmc.application.exceptions.UserNotFoundException
 import rmc.domain.entities.CarEntity
 import rmc.domain.entities.CarImageEntity
-import rmc.domain.repositories.CarImageRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.repositories.UserRepositoryInterface
 import rmc.domain.validations.ExistingCarValidator
+import rmc.domain.valueobjects.car.LicensePlate
+import rmc.domain.valueobjects.car.ModelYear
 import rmc.presentation.dto.car.CreateCar
 import rmc.presentation.dto.image.CreateCarImage
-import kotlin.collections.mapIndexed
 
 class CreateCarUsecase(
     private val carRepository: CarRepositoryInterface,
     private val userRepository: UserRepositoryInterface,
     private val existingCarValidator: ExistingCarValidator,
-    private val carImageRepository: CarImageRepositoryInterface,
 ) {
     operator fun invoke(
         carRequest: CreateCar,
         userId: Int,
     ): CarEntity {
-        val user =
-            userRepository.findById(userId)
-                ?: throw UserNotFoundException("User with id $userId not found")
+        val user = userRepository.findById(userId)
+            ?: throw UserNotFoundException("User with id $userId not found")
 
         user.ensureCustomer()
 
@@ -31,7 +29,9 @@ class CreateCarUsecase(
 
         val carEntity = createCarEntity(carRequest, userId)
 
-        return saveCarWithImages(carRepository.save(carEntity), carRequest.carImages)
+        addImagesToCar(carEntity, carRequest.carImages)
+
+        return carRepository.save(carEntity)
     }
 
     private fun createCarEntity(
@@ -44,31 +44,23 @@ class CreateCarUsecase(
             bodyType = request.bodyType,
             brand = request.brand,
             model = request.model,
-            modelYear = request.modelYear,
-            licensePlate = request.licensePlate,
+            modelYear = ModelYear(request.modelYear),
+            licensePlate = LicensePlate(request.licensePlate),
             mileage = request.mileage,
             createdStamp = request.createdStamp,
         )
 
-    private fun saveCarWithImages(
+    private fun addImagesToCar(
         car: CarEntity,
         imagesRequest: List<CreateCarImage>,
-    ): CarEntity {
-        requireNotNull(car.id) { "Cannot create car images without car ID" }
-
-        val images =
-            imagesRequest.mapIndexed { index, imageRequest ->
-                carImageRepository.save(
-                    CarImageEntity(
-                        image = imageRequest.image,
-                        weight = index + 1,
-                        carId = car.id,
-                    ),
+    ) {
+        imagesRequest.forEachIndexed { index, imageRequest ->
+            car.addImage(
+                CarImageEntity(
+                    image = imageRequest.image,
+                    weight = index + 1,
                 )
-            }
-
-        car.setImages(images)
-
-        return car
+            )
+        }
     }
 }

@@ -9,7 +9,7 @@ value class PhoneNumber(val value: String) {
 
     companion object {
         private fun isValid(phone: String): Boolean {
-            val regex = "^\\+[1-9][0-9]{7,14}$"
+            val regex = "^(?:\\+31|0)6\\d{8}$"
             return Regex(regex).matches(phone)
         }
     }
