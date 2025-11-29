@@ -1,10 +1,10 @@
 package rmc.application.usecases.user
 
-import org.mindrot.jbcrypt.BCrypt
 import rmc.domain.entities.AddressEntity
 import rmc.domain.entities.UserEntity
 import rmc.domain.repositories.UserRepositoryInterface
 import rmc.domain.validations.user.ExistingUserValidator
+import rmc.domain.valueobjects.address.PostalCode
 import rmc.domain.valueobjects.user.Email
 import rmc.domain.valueobjects.user.Password
 import rmc.domain.valueobjects.user.PhoneNumber
@@ -30,7 +30,7 @@ class SignupUsecase(
                         street = street,
                         houseNumber = houseNumber,
                         subHouseNumber = subHouseNumber,
-                        postalCode = postalCode,
+                        postalCode = PostalCode(postalCode),
                     )
                 },
             email = Email(request.email),

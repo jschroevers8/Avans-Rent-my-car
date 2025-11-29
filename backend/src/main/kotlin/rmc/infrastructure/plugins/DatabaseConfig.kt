@@ -9,7 +9,7 @@ import rmc.infrastructure.tables.*
 fun initDatabase() {
     val dotenv =
         dotenv {
-            directory = "/Users/djamo/IdeaProjects/Avans-Rent-my-car/backend"
+            directory = "backend"
             filename = ".env"
         }
 
@@ -31,6 +31,7 @@ fun initDatabase() {
         )
     }
 
+    // TODO fix dit
     transaction {
         SchemaUtils.createMissingTablesAndColumns(
             CarTable,

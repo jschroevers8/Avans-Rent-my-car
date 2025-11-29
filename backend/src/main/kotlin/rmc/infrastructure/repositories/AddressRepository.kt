@@ -27,7 +27,7 @@ class AddressRepository : AddressRepositoryInterface {
                         it[street] = address.street
                         it[houseNumber] = address.houseNumber
                         it[subHouseNumber] = address.subHouseNumber
-                        it[postalCode] = address.postalCode
+                        it[postalCode] = address.postalCode.value
                     } get AddressTable.id
 
                 return@transaction address.copy(id = id)
@@ -38,7 +38,7 @@ class AddressRepository : AddressRepositoryInterface {
                 it[street] = address.street
                 it[houseNumber] = address.houseNumber
                 it[subHouseNumber] = address.subHouseNumber
-                it[postalCode] = address.postalCode
+                it[postalCode] = address.postalCode.value
             }
 
             address

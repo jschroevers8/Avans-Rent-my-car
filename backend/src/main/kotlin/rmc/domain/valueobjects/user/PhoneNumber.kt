@@ -1,8 +1,9 @@
 package rmc.domain.valueobjects.user
 
 @JvmInline
-value class PhoneNumber(val value: String) {
-
+value class PhoneNumber(
+    val value: String,
+) {
     init {
         require(isValid(value)) { "Invalid phone number: $value, +31612345678 is valid" }
     }

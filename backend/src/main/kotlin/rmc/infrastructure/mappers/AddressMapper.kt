@@ -2,6 +2,7 @@ package rmc.infrastructure.mappers
 
 import org.jetbrains.exposed.sql.ResultRow
 import rmc.domain.entities.AddressEntity
+import rmc.domain.valueobjects.address.PostalCode
 import rmc.infrastructure.tables.AddressTable
 
 fun ResultRow.toAddressEntity() =
@@ -11,5 +12,5 @@ fun ResultRow.toAddressEntity() =
         street = this[AddressTable.street],
         houseNumber = this[AddressTable.houseNumber],
         subHouseNumber = this[AddressTable.subHouseNumber],
-        postalCode = this[AddressTable.postalCode],
+        postalCode = PostalCode(this[AddressTable.postalCode]),
     )

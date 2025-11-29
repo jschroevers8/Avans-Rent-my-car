@@ -1,5 +1,7 @@
 package rmc.application.exceptions
 
+// TODO waar het valueobject id toevoegen
+// misshcien custom vailation services maken??
 class InvalidCredentialsException(
     message: String,
 ) : RuntimeException(message)

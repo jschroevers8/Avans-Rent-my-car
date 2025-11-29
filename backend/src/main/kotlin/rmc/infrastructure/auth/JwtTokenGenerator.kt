@@ -16,7 +16,7 @@ class JwtTokenGenerator(
             .create()
             .withAudience(jwtAudience)
             .withIssuer(jwtDomain)
-            .withClaim("userId", userId.toString())
+            .withClaim("userId", userId.value)
             .withExpiresAt(Date(System.currentTimeMillis() + 24 * 60 * 60000))
             .sign(Algorithm.HMAC256(jwtSecret))
 }

@@ -5,11 +5,13 @@ import rmc.domain.exceptions.UnauthorizedCarAccessException
 import rmc.domain.valueobjects.car.CarId
 import rmc.domain.valueobjects.car.LicensePlate
 import rmc.domain.valueobjects.car.ModelYear
+import rmc.domain.valueobjects.user.Owner
+import rmc.domain.valueobjects.user.UserId
 
 data class CarEntity(
     val id: CarId? = null,
     val fuelType: FuelType,
-    val userId: Int,
+    val owner: Owner,
     val bodyType: BodyType,
     val brand: String,
     val model: String,
@@ -17,31 +19,15 @@ data class CarEntity(
     val licensePlate: LicensePlate,
     val mileage: String,
     val createdStamp: LocalDateTime,
-    private val _carImages: MutableList<CarImageEntity> = mutableListOf()
+    var carImages: MutableList<CarImageEntity> = mutableListOf(),
 ) {
-    val carImages: List<CarImageEntity>
-        get() = _carImages.toList()
-
     fun addImage(image: CarImageEntity) {
-        _carImages.add(image)
+        carImages.add(image)
     }
 
-    fun removeImage(imageId: Int) {
-        _carImages.removeIf { it.id == imageId }
-    }
-
-    fun reorderImages(images: List<CarImageEntity>) {
-        _carImages.clear()
-        _carImages.addAll(images)
-    }
-
-    fun setImages(carImages: List<CarImageEntity>) {
-        this.carImages = carImages
-    }
-
-    fun ensureOwnedBy(userId: Int) {
-        if (this.userId != userId) {
-            throw UnauthorizedCarAccessException("User $userId is not the owner of car $id")
+    fun ensureOwnedBy(user: UserId) {
+        if (!owner.isOwner(user)) {
+            throw UnauthorizedCarAccessException("User ${user.value} is not the owner of car ${id?.value!!}")
         }
     }
 }

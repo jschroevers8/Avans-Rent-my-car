@@ -10,5 +10,5 @@ fun AddressEntity.toResponse() =
         street = street,
         houseNumber = houseNumber,
         subHouseNumber = subHouseNumber,
-        postalCode = postalCode,
+        postalCode = postalCode.value,
     )

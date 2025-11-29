@@ -13,11 +13,11 @@ import rmc.infrastructure.tables.UserTable
 class UserRepository(
     private val addressRepository: AddressRepositoryInterface,
 ) : UserRepositoryInterface {
-    override fun findById(id: Int): UserEntity? =
+    override fun findById(id: UserId): UserEntity? =
         transaction {
             UserTable
                 .selectAll()
-                .where { UserTable.id eq id }
+                .where { UserTable.id eq id.value }
                 .map { it.toUserEntity(addressRepository) }
                 .singleOrNull()
         }

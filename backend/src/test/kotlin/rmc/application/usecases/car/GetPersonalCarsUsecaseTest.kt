@@ -3,7 +3,6 @@ package rmc.application.usecases.car
 import io.mockk.*
 import kotlinx.datetime.LocalDateTime
 import rmc.domain.entities.*
-import rmc.domain.repositories.CarImageRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
 import kotlin.test.BeforeTest
 import kotlin.test.Test

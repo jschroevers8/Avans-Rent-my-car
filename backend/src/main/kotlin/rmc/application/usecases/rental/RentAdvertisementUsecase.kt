@@ -6,6 +6,7 @@ import rmc.domain.entities.RentalEntity
 import rmc.domain.repositories.AdvertisementRepositoryInterface
 import rmc.domain.repositories.RentalRepositoryInterface
 import rmc.domain.repositories.UserRepositoryInterface
+import rmc.domain.valueobjects.user.UserId
 import rmc.presentation.dto.rental.RentAdvertisement
 
 class RentAdvertisementUsecase(
@@ -17,7 +18,7 @@ class RentAdvertisementUsecase(
         request: RentAdvertisement,
         userId: Int,
     ): RentalEntity {
-        userRepository.findById(userId)
+        userRepository.findById(UserId(userId))
             ?: throw UserNotFoundException("User with id $userId not found")
 
         val advertisementId = request.advertisementId

@@ -28,7 +28,6 @@ import rmc.application.usecases.user.LoginUsecase
 import rmc.application.usecases.user.SignupUsecase
 import rmc.domain.repositories.AddressRepositoryInterface
 import rmc.domain.repositories.AdvertisementRepositoryInterface
-import rmc.domain.repositories.CarImageRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.repositories.RentalRepositoryInterface
 import rmc.domain.repositories.RentalTripRepositoryInterface
@@ -40,7 +39,6 @@ import rmc.infrastructure.auth.JwtTokenGenerator
 import rmc.infrastructure.ollama.client.OllamaClient
 import rmc.infrastructure.repositories.AddressRepository
 import rmc.infrastructure.repositories.AdvertisementRepository
-import rmc.infrastructure.repositories.CarImageRepository
 import rmc.infrastructure.repositories.CarRepository
 import rmc.infrastructure.repositories.RentalRepository
 import rmc.infrastructure.repositories.RentalTripRepository
@@ -67,15 +65,14 @@ import rmc.presentation.routes.user.userSignupRoute
 fun Application.configureRouting() {
     val dotenv =
         dotenv {
-            directory = "/Users/djamo/IdeaProjects/Avans-Rent-my-car/backend"
+            directory = "backend"
             filename = ".env"
         }
 
     val addressRepository: AddressRepositoryInterface = AddressRepository()
     val userRepository: UserRepositoryInterface = UserRepository(addressRepository)
     val carRepository: CarRepositoryInterface = CarRepository()
-    val advertisementRepository: AdvertisementRepositoryInterface = AdvertisementRepository(addressRepository)
-    val carImageRepository: CarImageRepositoryInterface = CarImageRepository()
+    val advertisementRepository: AdvertisementRepositoryInterface = AdvertisementRepository(addressRepository, carRepository)
     val rentalRepository: RentalRepositoryInterface = RentalRepository()
     val rentalTripRepository: RentalTripRepositoryInterface = RentalTripRepository()
 
@@ -99,11 +96,11 @@ fun Application.configureRouting() {
 
     val userLoginUsecase = LoginUsecase(userRepository)
     val userSignupUsecase = SignupUsecase(userRepository, existingUserValidator)
-    val createCarUsecase = CreateCarUsecase(carRepository, userRepository, existingCarValidator, carImageRepository)
-    val updateCarUsecase = UpdateCarUsecase(carRepository, existingCarValidator, userRepository, carImageRepository)
-    val getCarUsecase = GetCarUsecase(carRepository, carImageRepository)
-    val getPersonalCarsUsecase = GetPersonalCarsUsecase(carRepository, carImageRepository)
-    val deleteCarUsecase = DeleteCarUsecase(carRepository, carImageRepository, advertisementRepository, rentalRepository)
+    val createCarUsecase = CreateCarUsecase(carRepository, userRepository, existingCarValidator)
+    val updateCarUsecase = UpdateCarUsecase(carRepository, existingCarValidator, userRepository)
+    val getCarUsecase = GetCarUsecase(carRepository)
+    val getPersonalCarsUsecase = GetPersonalCarsUsecase(carRepository)
+    val deleteCarUsecase = DeleteCarUsecase(carRepository, advertisementRepository, rentalRepository)
     val createAdvertisementUsecase = CreateAdvertisementUsecase(carRepository, advertisementRepository, existingCarAdvertisementValidator)
     val getAdvertisementUsecase = GetAdvertisementUsecase(advertisementRepository)
     val getAvailableAdvertisementsUsecase = GetAvailableAdvertisementsUsecase(advertisementRepository)

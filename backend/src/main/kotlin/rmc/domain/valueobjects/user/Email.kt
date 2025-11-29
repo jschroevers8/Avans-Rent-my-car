@@ -1,8 +1,9 @@
 package rmc.domain.valueobjects.user
 
 @JvmInline
-value class Email(val value: String) {
-
+value class Email(
+    val value: String,
+) {
     init {
         require(isValid(value)) { "Invalid email address: $value" }
     }

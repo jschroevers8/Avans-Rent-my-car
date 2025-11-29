@@ -1,10 +1,10 @@
 ### Create a new car
 POST http://localhost:8080/advertisement/create
 Content-Type: application/json
-Authorization: Bearer {{ token.token }}
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJteUF1ZGllbmNlIiwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3QvIiwidXNlcklkIjo0LCJleHAiOjE3NjQ0OTkwNDV9.7mhb8kLZbcb5DZBWTFP3KF6JkXIAkzoEp9XIMC2G3Ro
 
 {
-  "carId": 5,
+  "carId": 2,
   "address": {
     "street": "1234 Main Street",
     "city": "Amsterdam",

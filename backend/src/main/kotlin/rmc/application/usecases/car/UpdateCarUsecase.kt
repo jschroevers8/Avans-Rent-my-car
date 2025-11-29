@@ -4,10 +4,13 @@ import rmc.application.exceptions.CarNotFoundException
 import rmc.application.exceptions.UserNotFoundException
 import rmc.domain.entities.CarEntity
 import rmc.domain.entities.CarImageEntity
-import rmc.domain.repositories.CarImageRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.repositories.UserRepositoryInterface
 import rmc.domain.validations.ExistingCarValidator
+import rmc.domain.valueobjects.car.CarId
+import rmc.domain.valueobjects.car.LicensePlate
+import rmc.domain.valueobjects.car.ModelYear
+import rmc.domain.valueobjects.user.UserId
 import rmc.presentation.dto.car.UpdateCar
 import rmc.presentation.dto.image.CreateCarImage
 
@@ -15,32 +18,31 @@ class UpdateCarUsecase(
     private val carRepository: CarRepositoryInterface,
     private val existingCarValidator: ExistingCarValidator,
     private val userRepository: UserRepositoryInterface,
-    private val carImageRepository: CarImageRepositoryInterface,
 ) {
     operator fun invoke(
         carRequest: UpdateCar,
         userId: Int,
     ): CarEntity {
         val user =
-            userRepository.findById(userId)
+            userRepository.findById(UserId(userId))
                 ?: throw UserNotFoundException("User with id $userId not found")
 
         user.ensureCustomer()
 
         val existingCar =
-            carRepository.findById(carRequest.id!!)
+            carRepository.findById(CarId(carRequest.id!!))
                 ?: throw CarNotFoundException("Car with id ${carRequest.id} not found")
 
-        existingCar.ensureOwnedBy(userId)
-        if (existingCar.licensePlate != carRequest.licensePlate) {
+        existingCar.ensureOwnedBy(UserId(userId))
+        if (existingCar.licensePlate != LicensePlate(carRequest.licensePlate)) {
             existingCarValidator(carRequest.licensePlate)
         }
 
         val carEntity = createCarEntity(existingCar, carRequest)
 
-        val car = carRepository.save(carEntity)
+        addImagesToCar(carEntity, carRequest.carImages)
 
-        return saveCarWithImages(car, carRequest.carImages)
+        return carRepository.save(carEntity)
     }
 
     private fun createCarEntity(
@@ -52,32 +54,22 @@ class UpdateCarUsecase(
             bodyType = request.bodyType,
             brand = request.brand,
             model = request.model,
-            modelYear = request.modelYear,
-            licensePlate = request.licensePlate,
+            modelYear = ModelYear(request.modelYear),
+            licensePlate = LicensePlate(request.licensePlate),
             mileage = request.mileage,
         )
 
-    private fun saveCarWithImages(
+    private fun addImagesToCar(
         car: CarEntity,
         imagesRequest: List<CreateCarImage>,
-    ): CarEntity {
-        requireNotNull(car.id) { "Cannot create car images without car ID" }
-
-        carImageRepository.deleteAllByCar(car)
-
-        val images =
-            imagesRequest.mapIndexed { index, imageRequest ->
-                carImageRepository.save(
-                    CarImageEntity(
-                        image = imageRequest.image,
-                        weight = index + 1,
-                        carId = car.id,
-                    ),
-                )
-            }
-
-        car.setImages(images)
-
-        return car
+    ) {
+        imagesRequest.forEachIndexed { index, imageRequest ->
+            car.addImage(
+                CarImageEntity(
+                    image = imageRequest.image,
+                    weight = index + 1,
+                ),
+            )
+        }
     }
 }
