@@ -5,6 +5,7 @@ import rmc.domain.entities.CarEntity
 import rmc.domain.valueobjects.car.CarId
 import rmc.domain.valueobjects.car.LicensePlate
 import rmc.domain.valueobjects.car.ModelYear
+import rmc.domain.valueobjects.user.Owner
 import rmc.domain.valueobjects.user.UserId
 import rmc.infrastructure.tables.CarTable
 
@@ -12,7 +13,7 @@ fun ResultRow.toCarEntity() =
     CarEntity(
         id = CarId(this[CarTable.id]),
         fuelType = this[CarTable.fuelType],
-        userId = UserId(this[CarTable.userId]),
+        owner = Owner(UserId(this[CarTable.userId])),
         bodyType = this[CarTable.bodyType],
         brand = this[CarTable.brand],
         model = this[CarTable.model],

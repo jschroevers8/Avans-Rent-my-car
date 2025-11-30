@@ -67,7 +67,7 @@ class CarRepository : CarRepositoryInterface {
                 if (car.id == null) {
                     CarTable.insert {
                         it[fuelType] = car.fuelType
-                        it[userId] = car.userId.value
+                        it[userId] = car.owner.userId.value
                         it[bodyType] = car.bodyType
                         it[brand] = car.brand
                         it[model] = car.model
@@ -79,7 +79,7 @@ class CarRepository : CarRepositoryInterface {
                 } else {
                     CarTable.update({ CarTable.id eq car.id.value }) {
                         it[fuelType] = car.fuelType
-                        it[userId] = car.userId.value
+                        it[userId] = car.owner.userId.value
                         it[bodyType] = car.bodyType
                         it[brand] = car.brand
                         it[model] = car.model

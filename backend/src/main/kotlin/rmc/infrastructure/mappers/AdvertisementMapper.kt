@@ -4,6 +4,7 @@ import org.jetbrains.exposed.sql.ResultRow
 import rmc.domain.entities.AdvertisementEntity
 import rmc.domain.repositories.AddressRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
+import rmc.domain.valueobjects.address.AddressId
 import rmc.domain.valueobjects.car.CarId
 import rmc.infrastructure.tables.AdvertisementTable
 
@@ -12,7 +13,7 @@ fun ResultRow.toAdvertisementEntity(
     carRepository: CarRepositoryInterface,
 ): AdvertisementEntity {
     val addressId = this[AdvertisementTable.addressId]
-    val address = addressId.let { addressRepository.findById(it)!! }
+    val address = addressId.let { addressRepository.findById(AddressId(addressId))!! }
 
     val carId = CarId(this[AdvertisementTable.carId])
     val car = carRepository.findById(carId)!!

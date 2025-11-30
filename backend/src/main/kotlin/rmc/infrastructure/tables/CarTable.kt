@@ -16,5 +16,6 @@ object CarTable : Table("car") {
     val licensePlate = varchar("license_plate", 20).uniqueIndex()
     val mileage = varchar("mileage", 50)
     val createdStamp = datetime("created_stamp")
+    val active = bool("active")
     override val primaryKey = PrimaryKey(id)
 }

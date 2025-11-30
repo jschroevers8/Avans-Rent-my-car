@@ -19,3 +19,30 @@ Content-Type: application/json
   }
 }
 
+### Create a new user without address
+POST http://localhost:8080/signup
+Content-Type: application/json
+
+{
+  "email": "John@doe5.com",
+  "userType": "CUSTOMER",
+  "password": "Test123456!",
+  "firstName": "John",
+  "lastName": "Doe",
+  "phone": "+31612345678",
+  "userPoints": 0,
+}
+
+### Create address for user
+POST http://localhost:8080/user/address/create
+Content-Type: application/json
+
+{
+  "street": "123 Main Street",
+  "city": "Amsterdam",
+  "postalCode": "1011AA",
+  "houseNumber": 0,
+  "subHouseNumber": "test"
+}
+
+

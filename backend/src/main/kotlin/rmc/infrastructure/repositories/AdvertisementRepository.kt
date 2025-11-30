@@ -75,7 +75,7 @@ class AdvertisementRepository(
                 val id =
                     AdvertisementTable.insert {
                         it[carId] = advertisement.car.id?.value!!
-                        it[AdvertisementTable.addressId] = addressId
+                        it[AdvertisementTable.addressId] = addressId.value
                         it[availableFrom] = advertisement.availableFrom
                         it[availableUntil] = advertisement.availableUntil
                         it[price] = advertisement.price
@@ -86,7 +86,7 @@ class AdvertisementRepository(
 
             AdvertisementTable.update({ AdvertisementTable.id eq advertisement.id }) {
                 it[carId] = advertisement.car.id?.value!!
-                it[AdvertisementTable.addressId] = addressId
+                it[AdvertisementTable.addressId] = addressId.value
                 it[availableFrom] = advertisement.availableFrom
                 it[availableUntil] = advertisement.availableUntil
                 it[price] = advertisement.price

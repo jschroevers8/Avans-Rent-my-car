@@ -7,7 +7,7 @@ fun UserEntity.toResponse() =
     UserResponse(
         id = id.toString(),
         userType = userType,
-        address = address.toResponse(),
+        addresses = addresses.map { it.toResponse() },
         email = email.toString(),
         password = password.value,
         firstName = firstName,

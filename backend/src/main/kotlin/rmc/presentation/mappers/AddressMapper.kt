@@ -5,7 +5,7 @@ import rmc.presentation.dto.address.AddressResponse
 
 fun AddressEntity.toResponse() =
     AddressResponse(
-        id = id ?: 0,
+        id = id?.value!!,
         city = city,
         street = street,
         houseNumber = houseNumber,

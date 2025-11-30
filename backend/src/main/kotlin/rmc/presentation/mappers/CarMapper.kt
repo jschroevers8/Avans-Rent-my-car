@@ -7,7 +7,7 @@ fun CarEntity.toResponse() =
     CarResponse(
         id = id?.value,
         fuelType = fuelType,
-        userId = userId.value,
+        userId = owner.userId.value,
         bodyType = bodyType,
         brand = brand,
         model = model,

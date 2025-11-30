@@ -1,10 +1,8 @@
 package rmc.application.usecases.user
 
-import rmc.domain.entities.AddressEntity
 import rmc.domain.entities.UserEntity
 import rmc.domain.repositories.UserRepositoryInterface
 import rmc.domain.validations.user.ExistingUserValidator
-import rmc.domain.valueobjects.address.PostalCode
 import rmc.domain.valueobjects.user.Email
 import rmc.domain.valueobjects.user.Password
 import rmc.domain.valueobjects.user.PhoneNumber
@@ -20,19 +18,9 @@ class SignupUsecase(
         return userRepository.save(createUserEntity(userRequest))
     }
 
-    private fun createUserEntity(request: CreateUser) =
+    private fun createUserEntity(request: CreateUser): UserEntity =
         UserEntity(
             userType = request.userType,
-            address =
-                with(request.address) {
-                    AddressEntity(
-                        city = city,
-                        street = street,
-                        houseNumber = houseNumber,
-                        subHouseNumber = subHouseNumber,
-                        postalCode = PostalCode(postalCode),
-                    )
-                },
             email = Email(request.email),
             password = Password.create(request.password),
             firstName = request.firstName,

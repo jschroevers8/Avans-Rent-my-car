@@ -8,7 +8,7 @@ import rmc.presentation.dto.address.AddressResponse
 data class UserResponse(
     val id: String,
     val userType: UserType,
-    val address: AddressResponse,
+    val addresses: List<AddressResponse>,
     val email: String,
     val password: String,
     val firstName: String,

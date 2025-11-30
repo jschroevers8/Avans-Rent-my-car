@@ -8,13 +8,13 @@ import rmc.domain.valueobjects.user.UserId
 data class UserEntity(
     val id: UserId? = null,
     val userType: UserType,
-    val address: AddressEntity,
     val email: Email,
     val password: Password,
     val firstName: String,
     val lastName: String,
     val phone: PhoneNumber,
     val userPoints: Int,
+    val addresses: List<AddressEntity> = emptyList(),
 ) {
     fun ensureCustomer() {
         if (this.userType != UserType.CUSTOMER) {
