@@ -23,8 +23,8 @@ class DeleteAdvertisementUsecase(
         requireNotNull(advertisement.id) { "Cannot delete advertisement without ID" }
 
         val car =
-            carRepository.findById(advertisement.car.id!!)
-                ?: throw CarNotFoundException("Cannot find car with id ${advertisement.car.id.value}")
+            carRepository.findById(advertisement.car)
+                ?: throw CarNotFoundException("Cannot find car with id ${advertisement.car.value}")
 
         car.ensureOwnedBy(UserId(userId))
 

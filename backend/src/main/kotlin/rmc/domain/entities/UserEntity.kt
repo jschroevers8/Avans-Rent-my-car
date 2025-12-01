@@ -7,7 +7,7 @@ import rmc.domain.valueobjects.user.UserId
 
 data class UserEntity(
     val id: UserId? = null,
-    val userType: UserType,
+    var userType: UserType,
     val email: Email,
     val password: Password,
     val firstName: String,
@@ -20,5 +20,15 @@ data class UserEntity(
         if (this.userType != UserType.CUSTOMER) {
             throw IllegalAccessException("Only customers can add a car")
         }
+    }
+
+    fun ensureIsAdmin() {
+        if (userType != UserType.ADMIN) {
+            throw IllegalArgumentException("Not an admin")
+        }
+    }
+
+    fun promoteToRenter() {
+        userType = UserType.RENTER
     }
 }

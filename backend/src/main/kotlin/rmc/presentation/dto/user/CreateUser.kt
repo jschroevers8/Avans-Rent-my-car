@@ -6,8 +6,6 @@ import rmc.presentation.dto.address.CreateAddress
 
 @Serializable
 data class CreateUser(
-    val userType: UserType,
-    val address: CreateAddress? = null,
     val email: String,
     val password: String,
     val firstName: String,

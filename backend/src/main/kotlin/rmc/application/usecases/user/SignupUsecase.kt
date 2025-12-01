@@ -1,6 +1,7 @@
 package rmc.application.usecases.user
 
 import rmc.domain.entities.UserEntity
+import rmc.domain.entities.UserType
 import rmc.domain.repositories.UserRepositoryInterface
 import rmc.domain.validations.user.ExistingUserValidator
 import rmc.domain.valueobjects.user.Email
@@ -20,7 +21,7 @@ class SignupUsecase(
 
     private fun createUserEntity(request: CreateUser): UserEntity =
         UserEntity(
-            userType = request.userType,
+            userType = UserType.CUSTOMER,
             email = Email(request.email),
             password = Password.create(request.password),
             firstName = request.firstName,

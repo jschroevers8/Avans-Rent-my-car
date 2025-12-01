@@ -3,6 +3,6 @@ POST http://localhost:8080/login
 Content-Type: application/json
 
 {
-  "email": "John@doe5.com",
+  "email": "john@Doe6.com",
   "password": "Test123456!"
 }

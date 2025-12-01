@@ -76,6 +76,7 @@ fun Application.configureRouting() {
             filename = ".env"
         }
 
+    //TODO voeg alles toe
     val addressRepository: AddressRepositoryInterface = AddressRepository()
     val userRepository: UserRepositoryInterface = UserRepository()
     val carRepository: CarRepositoryInterface = CarRepository()

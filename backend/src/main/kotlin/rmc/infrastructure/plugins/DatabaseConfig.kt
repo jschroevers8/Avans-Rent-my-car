@@ -3,7 +3,14 @@ package rmc.infrastructure.plugins
 import io.github.cdimascio.dotenv.dotenv
 import org.jetbrains.exposed.sql.Database
 import org.jetbrains.exposed.sql.SchemaUtils
+import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
+import org.jetbrains.exposed.sql.insert
+import org.jetbrains.exposed.sql.selectAll
 import org.jetbrains.exposed.sql.transactions.transaction
+import rmc.domain.entities.UserType
+import rmc.domain.valueobjects.user.Email
+import rmc.domain.valueobjects.user.Password
+import rmc.domain.valueobjects.user.PhoneNumber
 import rmc.infrastructure.tables.*
 
 fun initDatabase() {
@@ -31,7 +38,7 @@ fun initDatabase() {
         )
     }
 
-    // TODO fix dit
+    // TODO fix dit en toevoegen
     transaction {
         SchemaUtils.createMissingTablesAndColumns(
             CarTable,
@@ -41,6 +48,31 @@ fun initDatabase() {
             CarImageTable,
             RentalTable,
             RentalTripTable,
+            UserAddressTable,
         )
+    }
+
+    createDefaultAdminIfMissing()
+}
+
+fun createDefaultAdminIfMissing() {
+    transaction {
+        val adminExists = UserTable
+            .selectAll()
+            .where{ UserTable.userType eq UserType.ADMIN }
+            .limit(1)
+            .any()
+
+        if (!adminExists) {
+            UserTable.insert {
+                it[userType] = UserType.ADMIN
+                it[email] = Email("admin@admin.com").value
+                it[password] = Password.create("Admin123!").value
+                it[firstName] = "System"
+                it[lastName] = "Administrator"
+                it[phone] = PhoneNumber("+31612345678").value
+                it[userPoints] = 0
+            }
+        }
     }
 }

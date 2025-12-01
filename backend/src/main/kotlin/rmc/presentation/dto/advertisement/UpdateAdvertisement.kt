@@ -7,7 +7,7 @@ import rmc.presentation.dto.address.CreateAddress
 @Serializable
 data class UpdateAdvertisement(
     val advertisementId: Int,
-    val address: CreateAddress,
+    val addressId: Int,
     val availableFrom: LocalDateTime,
     val availableUntil: LocalDateTime,
     val price: Double,

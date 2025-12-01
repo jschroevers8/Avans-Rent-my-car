@@ -1,35 +1,21 @@
 package rmc.domain.factories
 
 import kotlinx.datetime.LocalDateTime
-import rmc.domain.entities.AddressEntity
 import rmc.domain.entities.AdvertisementEntity
-import rmc.domain.entities.CarEntity
-import rmc.domain.valueobjects.address.PostalCode
+import rmc.domain.valueobjects.address.AddressId
+import rmc.domain.valueobjects.car.CarId
 
 class AdvertisementFactory {
     fun create(
-        car: CarEntity,
-        city: String,
-        street: String,
-        houseNumber: Int,
-        subHouseNumber: String?,
-        postalCode: String,
+        carId: CarId,
+        addressId: AddressId,
         availableFrom: LocalDateTime,
         availableUntil: LocalDateTime,
         price: Double,
     ): AdvertisementEntity {
-        val address =
-            AddressEntity(
-                city = city,
-                street = street,
-                houseNumber = houseNumber,
-                subHouseNumber = subHouseNumber,
-                postalCode = PostalCode(postalCode),
-            )
-
         return AdvertisementEntity(
-            car = car,
-            address = address,
+            car = carId,
+            address = addressId,
             availableFrom = availableFrom,
             availableUntil = availableUntil,
             price = price,

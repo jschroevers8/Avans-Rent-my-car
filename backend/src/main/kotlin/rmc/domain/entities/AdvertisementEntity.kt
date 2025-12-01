@@ -1,17 +1,19 @@
 package rmc.domain.entities
 
 import kotlinx.datetime.LocalDateTime
+import rmc.domain.valueobjects.address.AddressId
+import rmc.domain.valueobjects.car.CarId
 
 data class AdvertisementEntity(
     val id: Int? = null,
-    val car: CarEntity,
-    var address: AddressEntity,
+    val car: CarId,
+    var address: AddressId,
     var availableFrom: LocalDateTime,
     var availableUntil: LocalDateTime,
     var price: Double,
 ) {
     fun update(
-        newAddress: AddressEntity,
+        newAddress: AddressId,
         newAvailableFrom: LocalDateTime,
         newAvailableUntil: LocalDateTime,
         newPrice: Double,

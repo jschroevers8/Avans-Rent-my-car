@@ -1,17 +1,21 @@
 package rmc.application.usecases.advertisement
 
+import io.ktor.server.plugins.NotFoundException
 import rmc.application.exceptions.CarNotFoundException
 import rmc.domain.entities.AdvertisementEntity
 import rmc.domain.factories.AdvertisementFactory
+import rmc.domain.repositories.AddressRepositoryInterface
 import rmc.domain.repositories.AdvertisementRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.validations.advertisement.AdvertisementAvailabilityValidator
+import rmc.domain.valueobjects.address.AddressId
 import rmc.domain.valueobjects.car.CarId
 import rmc.domain.valueobjects.user.UserId
 import rmc.presentation.dto.advertisement.CreateAdvertisement
 
 class CreateAdvertisementUsecase(
     private val carRepository: CarRepositoryInterface,
+    private val addressRepository: AddressRepositoryInterface,
     private val advertisementRepository: AdvertisementRepositoryInterface,
     private val advertisementAvailabilityValidator: AdvertisementAvailabilityValidator,
     private val advertisementFactory: AdvertisementFactory,
@@ -26,6 +30,9 @@ class CreateAdvertisementUsecase(
 
         car.ensureOwnedBy(UserId(userId))
 
+        val address = addressRepository.findById(AddressId(request.addressId))
+            ?: throw NotFoundException("Address with id ${request.addressId} not found")
+
         advertisementAvailabilityValidator.validate(
             car.id!!,
             request.availableFrom,
@@ -34,12 +41,8 @@ class CreateAdvertisementUsecase(
 
         val advertisement =
             advertisementFactory.create(
-                car = car,
-                city = request.address.city,
-                street = request.address.street,
-                houseNumber = request.address.houseNumber,
-                subHouseNumber = request.address.subHouseNumber,
-                postalCode = request.address.postalCode,
+                carId = car.id,
+                addressId = address.id!!,
                 availableFrom = request.availableFrom,
                 availableUntil = request.availableUntil,
                 price = request.price,
