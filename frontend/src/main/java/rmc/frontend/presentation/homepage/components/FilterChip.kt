@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.advertisement.components
+package rmc.frontend.presentation.homepage.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

@@ -1,17 +1,12 @@
 package rmc.frontend.presentation.signup
 
-import LoginUiState
 import SignupUiState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.delay
 import rmc.frontend.data.remote.address.CreateAddress
 import rmc.frontend.data.remote.user.CreateUser
 import rmc.frontend.data.remote.user.UserType
