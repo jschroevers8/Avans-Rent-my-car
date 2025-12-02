@@ -6,6 +6,7 @@ import rmc.domain.entities.RenterRequestEntity
 import rmc.domain.entities.RenterRequestStatus
 import rmc.domain.repositories.RenterRequestRepositoryInterface
 import rmc.domain.valueobjects.user.UserId
+import rmc.infrastructure.hydrators.hydrateRenterRequestEntity
 import rmc.infrastructure.tables.RenterRequestTable
 
 class RenterRequestRepository : RenterRequestRepositoryInterface {
@@ -20,14 +21,14 @@ class RenterRequestRepository : RenterRequestRepositoryInterface {
             if (existing == null) {
                 RenterRequestTable.insert {
                     it[userId] = request.userId.value
-                    it[status] = request.status.name
+                    it[status] = request.status
                 }
 
                 return@transaction request.copy()
             }
 
             RenterRequestTable.update({ RenterRequestTable.userId eq request.userId.value }) { row ->
-                row[status] = request.status.name
+                row[status] = request.status
             }
 
             request
@@ -39,11 +40,14 @@ class RenterRequestRepository : RenterRequestRepositoryInterface {
                 .selectAll()
                 .where { RenterRequestTable.userId eq userId.value }
                 .singleOrNull()
-                ?.let { row ->
-                    RenterRequestEntity(
-                        userId = UserId(row[RenterRequestTable.userId]),
-                        status = RenterRequestStatus.valueOf(row[RenterRequestTable.status]),
-                    )
-                }
+                ?.hydrateRenterRequestEntity()
+        }
+
+    override fun getAllOpen(): List<RenterRequestEntity> =
+        transaction {
+            return@transaction RenterRequestTable
+                .selectAll()
+                .where { RenterRequestTable.status eq RenterRequestStatus.PENDING }
+                .map { it.hydrateRenterRequestEntity() }
         }
 }

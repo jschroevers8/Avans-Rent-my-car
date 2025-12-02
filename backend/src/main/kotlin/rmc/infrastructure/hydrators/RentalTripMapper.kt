@@ -1,11 +1,11 @@
-package rmc.infrastructure.mappers
+package rmc.infrastructure.hydrators
 
 import org.jetbrains.exposed.sql.ResultRow
 import rmc.domain.entities.RentalTripEntity
 import rmc.domain.valueobjects.rental.RentalId
 import rmc.infrastructure.tables.RentalTripTable
 
-fun ResultRow.toRentalTripEntity() =
+fun ResultRow.hydrateRentalTripEntity() =
     RentalTripEntity(
         id = this[RentalTripTable.id],
         rentalId = RentalId(this[RentalTripTable.rentalId]),

@@ -26,6 +26,7 @@ import rmc.application.usecases.rental.RentAdvertisementUsecase
 import rmc.application.usecases.rentaltrip.RegisterRentalTripUsecase
 import rmc.application.usecases.user.ApproveRenterRightsUsecase
 import rmc.application.usecases.user.CreateUserAddressUsecase
+import rmc.application.usecases.user.GetAllOpenRenterRequestsUsecase
 import rmc.application.usecases.user.GetUserUsecase
 import rmc.application.usecases.user.LoginUsecase
 import rmc.application.usecases.user.RequestRenterRightsUsecase
@@ -46,6 +47,7 @@ import rmc.domain.repositories.RenterRequestRepositoryInterface
 import rmc.domain.repositories.UserRepositoryInterface
 import rmc.domain.validations.advertisement.AdvertisementAvailabilityValidator
 import rmc.domain.validations.car.ExistingCarValidator
+import rmc.domain.validations.rental.RentalAvailabilityValidator
 import rmc.domain.validations.user.ExistingUserValidator
 import rmc.infrastructure.auth.JwtTokenGenerator
 import rmc.infrastructure.ollama.client.OllamaClient
@@ -74,6 +76,7 @@ import rmc.presentation.routes.rental.rentAdvertisementRoute
 import rmc.presentation.routes.rentaltrip.registerRentalTripRoute
 import rmc.presentation.routes.user.approveRenterRoute
 import rmc.presentation.routes.user.createUserAddressRoute
+import rmc.presentation.routes.user.getAllOpenRenterRequestsRoute
 import rmc.presentation.routes.user.getUserRoute
 import rmc.presentation.routes.user.requestRenterRoute
 import rmc.presentation.routes.user.userLoginRoute
@@ -97,6 +100,7 @@ fun Application.configureRouting() {
     val existingCarValidator = ExistingCarValidator(carRepository)
     val existingUserValidator = ExistingUserValidator(userRepository)
     val advertisementAvailabilityValidator = AdvertisementAvailabilityValidator(advertisementRepository)
+    val rentalAvailabilityValidator = RentalAvailabilityValidator(rentalRepository)
 
     val advertisementFactory = AdvertisementFactory()
     val carFactory = CarFactory()
@@ -137,7 +141,8 @@ fun Application.configureRouting() {
         )
     val getAdvertisementUsecase = GetAdvertisementUsecase(advertisementRepository, carRepository, addressRepository)
     val getAvailableAdvertisementsUsecase = GetAvailableAdvertisementsUsecase(advertisementRepository, carRepository, addressRepository)
-    val rentAdvertisementUsecase = RentAdvertisementUsecase(rentalRepository, userRepository, advertisementRepository, rentalFactory)
+    val rentAdvertisementUsecase =
+        RentAdvertisementUsecase(rentalRepository, userRepository, advertisementRepository, rentalAvailabilityValidator, rentalFactory)
     val registerRentalTripUsecase = RegisterRentalTripUsecase(rentalTripRepository, rentalRepository, rentalTripFactory)
     val getRentalUsecase = GetRentalUsecase(rentalRepository, rentalTripRepository)
     val cancelRentalUsecase = CancelRentalUsecase(rentalRepository)
@@ -150,6 +155,7 @@ fun Application.configureRouting() {
     val getUserUsecase = GetUserUsecase(userRepository)
     val requestRenterRightsUsecase = RequestRenterRightsUsecase(renterRequestRepository, userRepository, renterRequestFactory)
     val approveRenterRightsUsecase = ApproveRenterRightsUsecase(renterRequestRepository, userRepository)
+    val getAllOpenRenterRequestsUsecase = GetAllOpenRenterRequestsUsecase(renterRequestRepository, userRepository)
 
     val jwtSecret = environment.config.property("jwt.secret").getString()
     val jwtAudience = environment.config.property("jwt.audience").getString()
@@ -183,6 +189,7 @@ fun Application.configureRouting() {
             getUserRoute(getUserUsecase)
             requestRenterRoute(requestRenterRightsUsecase)
             approveRenterRoute(approveRenterRightsUsecase)
+            getAllOpenRenterRequestsRoute(getAllOpenRenterRequestsUsecase)
         }
     }
 }

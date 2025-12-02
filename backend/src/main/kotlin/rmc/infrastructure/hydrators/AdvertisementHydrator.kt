@@ -1,4 +1,4 @@
-package rmc.infrastructure.mappers
+package rmc.infrastructure.hydrators
 
 import org.jetbrains.exposed.sql.ResultRow
 import rmc.domain.entities.AdvertisementEntity

@@ -7,7 +7,7 @@ object AdvertisementTable : Table("advertisement") {
     val id = integer("id").autoIncrement()
     val carId = integer("car_id").references(CarTable.id)
     val addressId = integer("address_id").references(AddressTable.id)
-    val availableFrom = datetime("available_form")
+    val availableFrom = datetime("available_from")
     val availableUntil = datetime("available_until")
     val price = double("price")
     override val primaryKey = PrimaryKey(id)

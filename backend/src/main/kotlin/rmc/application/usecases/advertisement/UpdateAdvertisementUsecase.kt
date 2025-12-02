@@ -1,5 +1,6 @@
 package rmc.application.usecases.advertisement
 
+import io.netty.channel.unix.NativeInetAddress.address
 import rmc.application.exceptions.AddressNotFoundException
 import rmc.application.exceptions.AdvertisementNotFoundException
 import rmc.domain.entities.AdvertisementEntity
@@ -20,19 +21,20 @@ class UpdateAdvertisementUsecase(
             advertisementRepository.findById(AdvertisementId(request.advertisementId))
                 ?: throw AdvertisementNotFoundException("Advertisement with id ${request.advertisementId} not found")
 
+        val address =
+            addressRepository.findById(AddressId(request.addressId))
+                ?: throw AddressNotFoundException("Address with id ${request.addressId} not found")
+
         advertisementAvailabilityValidator.validate(
             carId = advertisement.car,
+            addressId = address.id!!,
             from = request.availableFrom,
             until = request.availableUntil,
             excludeAdvertisementId = advertisement.id,
         )
 
-        val address =
-            addressRepository.findById(AddressId(request.addressId))
-                ?: throw AddressNotFoundException("Address with id ${request.addressId} not found")
-
         advertisement.update(
-            newAddress = address.id!!,
+            newAddress = address.id,
             newAvailableFrom = request.availableFrom,
             newAvailableUntil = request.availableUntil,
             newPrice = request.price,

@@ -16,7 +16,7 @@ class ApproveRenterRightsUsecase(
     ) {
         val admin =
             userRepository.findById(UserId(adminId))
-                ?: throw UserNotFoundException("Admin with id $userId not found")
+                ?: throw UserNotFoundException("Admin with id $adminId not found")
 
         admin.ensureIsAdmin()
 

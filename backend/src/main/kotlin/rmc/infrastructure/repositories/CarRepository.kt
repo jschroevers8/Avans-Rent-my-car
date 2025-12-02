@@ -11,7 +11,7 @@ import rmc.domain.entities.CarImageEntity
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.valueobjects.car.CarId
 import rmc.domain.valueobjects.user.UserId
-import rmc.infrastructure.mappers.hydrateCarEntity
+import rmc.infrastructure.hydrators.hydrateCarEntity
 import rmc.infrastructure.tables.CarImageTable
 import rmc.infrastructure.tables.CarTable
 

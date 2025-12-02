@@ -36,6 +36,7 @@ class CreateAdvertisementUsecase(
 
         advertisementAvailabilityValidator.validate(
             car.id!!,
+            address.id!!,
             request.availableFrom,
             request.availableUntil,
         )

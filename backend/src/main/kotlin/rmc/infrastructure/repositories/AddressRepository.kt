@@ -7,7 +7,7 @@ import rmc.domain.entities.AddressEntity
 import rmc.domain.repositories.AddressRepositoryInterface
 import rmc.domain.valueobjects.address.AddressId
 import rmc.domain.valueobjects.user.UserId
-import rmc.infrastructure.mappers.hydrateAddressEntity
+import rmc.infrastructure.hydrators.hydrateAddressEntity
 import rmc.infrastructure.tables.AddressTable
 import rmc.infrastructure.tables.UserAddressTable
 

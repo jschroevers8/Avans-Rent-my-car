@@ -1,12 +1,11 @@
 package rmc.infrastructure.repositories
 
 import org.jetbrains.exposed.sql.*
-import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.transactions.transaction
 import rmc.domain.entities.RentalTripEntity
 import rmc.domain.repositories.RentalTripRepositoryInterface
 import rmc.domain.valueobjects.rental.RentalId
-import rmc.infrastructure.mappers.toRentalTripEntity
+import rmc.infrastructure.hydrators.hydrateRentalTripEntity
 import rmc.infrastructure.tables.RentalTripTable
 
 class RentalTripRepository : RentalTripRepositoryInterface {
@@ -41,6 +40,6 @@ class RentalTripRepository : RentalTripRepositoryInterface {
             RentalTripTable
                 .selectAll()
                 .where { RentalTripTable.rentalId eq rentalId.value }
-                .map { it.toRentalTripEntity() }
+                .map { it.hydrateRentalTripEntity() }
         }
 }
