@@ -8,7 +8,7 @@ import rmc.domain.valueobjects.user.PhoneNumber
 import rmc.domain.valueobjects.user.UserId
 import rmc.infrastructure.tables.UserTable
 
-fun ResultRow.toUserEntity(): UserEntity =
+fun ResultRow.hydrateUserEntity(): UserEntity =
     UserEntity(
         id = UserId(this[UserTable.id]),
         userType = this[UserTable.userType],

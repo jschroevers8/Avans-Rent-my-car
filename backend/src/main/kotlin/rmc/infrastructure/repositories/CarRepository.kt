@@ -10,17 +10,18 @@ import rmc.domain.entities.CarEntity
 import rmc.domain.entities.CarImageEntity
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.valueobjects.car.CarId
-import rmc.infrastructure.mappers.toCarEntity
+import rmc.domain.valueobjects.user.UserId
+import rmc.infrastructure.mappers.hydrateCarEntity
 import rmc.infrastructure.tables.CarImageTable
 import rmc.infrastructure.tables.CarTable
 
 class CarRepository : CarRepositoryInterface {
-    override fun getAllCarsByUserId(userId: Int): List<CarEntity> =
+    override fun getAllCarsByUserId(userId: UserId): List<CarEntity> =
         transaction {
             CarTable
                 .selectAll()
-                .where { CarTable.userId eq userId }
-                .map { it.toCarEntity() }
+                .where { CarTable.userId eq userId.value }
+                .map { it.hydrateCarEntity() }
         }
 
     override fun findById(id: CarId): CarEntity? =
@@ -32,7 +33,7 @@ class CarRepository : CarRepositoryInterface {
                     .singleOrNull()
                     ?: return@transaction null
 
-            val car = carRow.toCarEntity()
+            val car = carRow.hydrateCarEntity()
 
             val images =
                 CarImageTable
@@ -57,7 +58,7 @@ class CarRepository : CarRepositoryInterface {
             CarTable
                 .selectAll()
                 .where { CarTable.licensePlate eq licensePlate }
-                .map { it.toCarEntity() }
+                .map { it.hydrateCarEntity() }
                 .singleOrNull()
         }
 
@@ -114,6 +115,6 @@ class CarRepository : CarRepositoryInterface {
 
     override fun getAll(): List<CarEntity> =
         transaction {
-            CarTable.selectAll().map { it.toCarEntity() }
+            CarTable.selectAll().map { it.hydrateCarEntity() }
         }
 }

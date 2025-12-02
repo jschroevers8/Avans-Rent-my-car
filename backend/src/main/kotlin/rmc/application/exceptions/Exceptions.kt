@@ -1,7 +1,5 @@
 package rmc.application.exceptions
 
-// TODO waar het valueobject id toevoegen
-// misshcien custom vailation services maken??
 class InvalidCredentialsException(
     message: String,
 ) : RuntimeException(message)
@@ -31,5 +29,17 @@ class AdvertisementHasActiveRentalException(
 ) : RuntimeException(message)
 
 class RentalNotFoundException(
+    message: String,
+) : RuntimeException(message)
+
+class AddressNotFoundException(
+    message: String,
+) : RuntimeException(message)
+
+class RenterRequestNotFoundException(
+    message: String,
+) : RuntimeException(message)
+
+class OnlyCustomersCanRequestException(
     message: String,
 ) : RuntimeException(message)

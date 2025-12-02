@@ -10,6 +10,5 @@ object AdvertisementTable : Table("advertisement") {
     val availableFrom = datetime("available_form")
     val availableUntil = datetime("available_until")
     val price = double("price")
-    val active = bool("active")
     override val primaryKey = PrimaryKey(id)
 }

@@ -1,5 +1,6 @@
 package rmc.application.usecases.user
 
+import rmc.application.exceptions.UserNotFoundException
 import rmc.domain.entities.AddressEntity
 import rmc.domain.factories.AddressFactory
 import rmc.domain.repositories.AddressRepositoryInterface
@@ -18,7 +19,7 @@ class CreateUserAddressUsecase(
     ): AddressEntity {
         val user =
             userRepository.findById(UserId(userId))
-                ?: throw IllegalArgumentException("User not found")
+                ?: throw UserNotFoundException("User with id $userId not found")
 
         val address =
             addressFactory.create(

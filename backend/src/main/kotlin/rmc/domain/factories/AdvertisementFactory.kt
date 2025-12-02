@@ -12,13 +12,12 @@ class AdvertisementFactory {
         availableFrom: LocalDateTime,
         availableUntil: LocalDateTime,
         price: Double,
-    ): AdvertisementEntity {
-        return AdvertisementEntity(
+    ): AdvertisementEntity =
+        AdvertisementEntity(
             car = carId,
             address = addressId,
             availableFrom = availableFrom,
             availableUntil = availableUntil,
             price = price,
         )
-    }
 }

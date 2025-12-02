@@ -9,7 +9,7 @@ import rmc.domain.valueobjects.user.Owner
 import rmc.domain.valueobjects.user.UserId
 import rmc.infrastructure.tables.CarTable
 
-fun ResultRow.toCarEntity() =
+fun ResultRow.hydrateCarEntity() =
     CarEntity(
         id = CarId(this[CarTable.id]),
         fuelType = this[CarTable.fuelType],

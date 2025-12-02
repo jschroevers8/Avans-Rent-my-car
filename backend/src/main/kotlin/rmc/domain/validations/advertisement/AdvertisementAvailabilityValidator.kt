@@ -1,7 +1,9 @@
 package rmc.domain.validations.advertisement
 
 import kotlinx.datetime.LocalDateTime
+import rmc.domain.exceptions.AdvertisementAlreadyExistsForPeriodException
 import rmc.domain.repositories.AdvertisementRepositoryInterface
+import rmc.domain.valueobjects.advertisement.AdvertisementId
 import rmc.domain.valueobjects.car.CarId
 
 class AdvertisementAvailabilityValidator(
@@ -11,12 +13,12 @@ class AdvertisementAvailabilityValidator(
         carId: CarId,
         from: LocalDateTime,
         until: LocalDateTime,
-        excludeAdvertisementId: Int? = null,
+        excludeAdvertisementId: AdvertisementId? = null,
     ) {
+        // TODO fix dit
         val overlappingAd = advertisementRepository.findOverlapping(carId, from, until, excludeAdvertisementId)
         if (overlappingAd != null) {
-            // TODO make custom exception
-            throw IllegalArgumentException("Car already has an advertisement in this period")
+            throw AdvertisementAlreadyExistsForPeriodException("Car already has an advertisement in this period")
         }
     }
 }

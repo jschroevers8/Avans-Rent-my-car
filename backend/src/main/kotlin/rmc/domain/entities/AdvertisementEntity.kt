@@ -2,10 +2,11 @@ package rmc.domain.entities
 
 import kotlinx.datetime.LocalDateTime
 import rmc.domain.valueobjects.address.AddressId
+import rmc.domain.valueobjects.advertisement.AdvertisementId
 import rmc.domain.valueobjects.car.CarId
 
 data class AdvertisementEntity(
-    val id: Int? = null,
+    val id: AdvertisementId? = null,
     val car: CarId,
     var address: AddressId,
     var availableFrom: LocalDateTime,

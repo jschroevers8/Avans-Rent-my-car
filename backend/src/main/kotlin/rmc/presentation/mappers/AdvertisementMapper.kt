@@ -5,9 +5,9 @@ import rmc.presentation.dto.advertisement.AdvertisementResponse
 
 fun AdvertisementEntity.toResponse() =
     AdvertisementResponse(
-        id = id,
-        car = car.toResponse(),
-        address = address.toResponse(),
+        id = id?.value,
+        car = car.value,
+        address = address.value,
         availableFrom = availableFrom,
         availableUntil = availableUntil,
         price = price,

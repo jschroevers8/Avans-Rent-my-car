@@ -6,7 +6,7 @@ import rmc.domain.entities.CarEntity
 import rmc.domain.entities.CarImageEntity
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.repositories.UserRepositoryInterface
-import rmc.domain.validations.ExistingCarValidator
+import rmc.domain.validations.car.ExistingCarValidator
 import rmc.domain.valueobjects.car.CarId
 import rmc.domain.valueobjects.car.LicensePlate
 import rmc.domain.valueobjects.car.ModelYear
@@ -19,6 +19,7 @@ class UpdateCarUsecase(
     private val existingCarValidator: ExistingCarValidator,
     private val userRepository: UserRepositoryInterface,
 ) {
+    // TODO zet update in entity
     operator fun invoke(
         carRequest: UpdateCar,
         userId: Int,
@@ -27,7 +28,7 @@ class UpdateCarUsecase(
             userRepository.findById(UserId(userId))
                 ?: throw UserNotFoundException("User with id $userId not found")
 
-        user.ensureCustomer()
+        user.ensureRenter()
 
         val existingCar =
             carRepository.findById(CarId(carRequest.id!!))

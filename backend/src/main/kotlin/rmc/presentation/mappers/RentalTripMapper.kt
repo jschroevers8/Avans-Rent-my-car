@@ -6,7 +6,7 @@ import rmc.presentation.dto.rentaltrip.RentalTripResponse
 fun RentalTripEntity.toResponse() =
     RentalTripResponse(
         id = id,
-        rentalId = rentalId,
+        rentalId = rentalId.value,
         startMileage = startMileage,
         endMileage = endMileage,
         startDate = startDate,

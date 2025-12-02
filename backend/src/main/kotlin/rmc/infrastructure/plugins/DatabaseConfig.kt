@@ -38,7 +38,6 @@ fun initDatabase() {
         )
     }
 
-    // TODO fix dit en toevoegen
     transaction {
         SchemaUtils.createMissingTablesAndColumns(
             CarTable,
@@ -49,6 +48,7 @@ fun initDatabase() {
             RentalTable,
             RentalTripTable,
             UserAddressTable,
+            RenterRequestTable,
         )
     }
 
@@ -57,11 +57,12 @@ fun initDatabase() {
 
 fun createDefaultAdminIfMissing() {
     transaction {
-        val adminExists = UserTable
-            .selectAll()
-            .where{ UserTable.userType eq UserType.ADMIN }
-            .limit(1)
-            .any()
+        val adminExists =
+            UserTable
+                .selectAll()
+                .where { UserTable.userType eq UserType.ADMIN }
+                .limit(1)
+                .any()
 
         if (!adminExists) {
             UserTable.insert {

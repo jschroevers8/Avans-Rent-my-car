@@ -1,8 +1,6 @@
 package rmc.presentation.dto.user
 
 import kotlinx.serialization.Serializable
-import rmc.domain.entities.UserType
-import rmc.presentation.dto.address.CreateAddress
 
 @Serializable
 data class CreateUser(
@@ -11,5 +9,4 @@ data class CreateUser(
     val firstName: String,
     val lastName: String,
     val phone: String,
-    val userPoints: Int,
 )

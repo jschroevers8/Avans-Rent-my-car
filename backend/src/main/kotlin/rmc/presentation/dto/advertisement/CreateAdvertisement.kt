@@ -2,7 +2,6 @@ package rmc.presentation.dto.advertisement
 
 import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.Serializable
-import rmc.presentation.dto.address.CreateAddress
 
 @Serializable
 data class CreateAdvertisement(

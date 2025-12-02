@@ -1,4 +1,0 @@
-### Delete car
-DELETE http://localhost:8080/car/delete/3
-Accept: application/json
-Authorization: Bearer {{ token.token }}

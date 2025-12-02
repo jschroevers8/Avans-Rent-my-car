@@ -5,6 +5,7 @@ import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.transactions.transaction
 import rmc.domain.entities.RentalTripEntity
 import rmc.domain.repositories.RentalTripRepositoryInterface
+import rmc.domain.valueobjects.rental.RentalId
 import rmc.infrastructure.mappers.toRentalTripEntity
 import rmc.infrastructure.tables.RentalTripTable
 
@@ -14,7 +15,7 @@ class RentalTripRepository : RentalTripRepositoryInterface {
             if (rentalTrip.id == null) {
                 val id =
                     RentalTripTable.insert {
-                        it[rentalId] = rentalTrip.rentalId
+                        it[rentalId] = rentalTrip.rentalId.value
                         it[startMileage] = rentalTrip.startMileage
                         it[endMileage] = rentalTrip.endMileage
                         it[startDate] = rentalTrip.startDate
@@ -25,7 +26,7 @@ class RentalTripRepository : RentalTripRepositoryInterface {
             }
 
             RentalTripTable.update({ RentalTripTable.id eq rentalTrip.id }) {
-                it[rentalId] = rentalTrip.rentalId
+                it[rentalId] = rentalTrip.rentalId.value
                 it[startMileage] = rentalTrip.startMileage
                 it[endMileage] = rentalTrip.endMileage
                 it[startDate] = rentalTrip.startDate
@@ -35,11 +36,11 @@ class RentalTripRepository : RentalTripRepositoryInterface {
             rentalTrip
         }
 
-    override fun findByRentalId(rentalId: Int): List<RentalTripEntity> =
+    override fun findByRentalId(rentalId: RentalId): List<RentalTripEntity> =
         transaction {
             RentalTripTable
                 .selectAll()
-                .where { RentalTripTable.rentalId eq rentalId }
+                .where { RentalTripTable.rentalId eq rentalId.value }
                 .map { it.toRentalTripEntity() }
         }
 }

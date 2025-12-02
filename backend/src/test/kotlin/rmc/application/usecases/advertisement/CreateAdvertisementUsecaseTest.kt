@@ -12,7 +12,6 @@ import rmc.domain.entities.CarEntity
 import rmc.domain.entities.FuelType
 import rmc.domain.repositories.AdvertisementRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
-import rmc.domain.validations.ExistingCarAdvertisementValidator
 import rmc.presentation.dto.address.CreateAddress
 import rmc.presentation.dto.advertisement.CreateAdvertisement
 import kotlin.test.Test

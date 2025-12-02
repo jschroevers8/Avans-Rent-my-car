@@ -5,7 +5,7 @@ import io.mockk.mockk
 import kotlinx.datetime.LocalDateTime
 import rmc.domain.entities.AddressEntity
 import rmc.domain.entities.AdvertisementEntity
-import rmc.domain.exceptions.AdvertisementAlreadyExistsForCarException
+import rmc.domain.exceptions.AdvertisementAlreadyExistsForPeriodException
 import rmc.domain.repositories.AdvertisementRepositoryInterface
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
@@ -46,7 +46,7 @@ class ExistingCarAdvertisementValidatorTest {
 
         val validator = ExistingCarAdvertisementValidator(repository)
 
-        assertFailsWith<AdvertisementAlreadyExistsForCarException> {
+        assertFailsWith<AdvertisementAlreadyExistsForPeriodException> {
             validator.invoke(42)
         }
     }

@@ -7,7 +7,7 @@ import rmc.domain.entities.AddressEntity
 import rmc.domain.repositories.AddressRepositoryInterface
 import rmc.domain.valueobjects.address.AddressId
 import rmc.domain.valueobjects.user.UserId
-import rmc.infrastructure.mappers.toAddressEntity
+import rmc.infrastructure.mappers.hydrateAddressEntity
 import rmc.infrastructure.tables.AddressTable
 import rmc.infrastructure.tables.UserAddressTable
 
@@ -17,7 +17,7 @@ class AddressRepository : AddressRepositoryInterface {
             AddressTable
                 .selectAll()
                 .where { AddressTable.id eq id.value }
-                .map { it.toAddressEntity() }
+                .map { it.hydrateAddressEntity() }
                 .singleOrNull()
         }
 

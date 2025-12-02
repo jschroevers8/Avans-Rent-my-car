@@ -12,7 +12,7 @@ import rmc.domain.valueobjects.user.Email
 import rmc.domain.valueobjects.user.Password
 import rmc.domain.valueobjects.user.PhoneNumber
 import rmc.domain.valueobjects.user.UserId
-import rmc.infrastructure.mappers.toUserEntity
+import rmc.infrastructure.mappers.hydrateUserEntity
 import rmc.infrastructure.tables.AddressTable
 import rmc.infrastructure.tables.UserAddressTable
 import rmc.infrastructure.tables.UserTable
@@ -60,7 +60,7 @@ class UserRepository : UserRepositoryInterface {
             UserTable
                 .selectAll()
                 .where { UserTable.id eq id.value }
-                .map { it.toUserEntity() }
+                .map { it.hydrateUserEntity() }
                 .singleOrNull()
         }
 
@@ -69,7 +69,7 @@ class UserRepository : UserRepositoryInterface {
             UserTable
                 .selectAll()
                 .where { UserTable.email eq email }
-                .map { it.toUserEntity() }
+                .map { it.hydrateUserEntity() }
                 .singleOrNull()
         }
 

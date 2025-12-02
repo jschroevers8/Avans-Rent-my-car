@@ -9,16 +9,16 @@ import rmc.domain.valueobjects.user.UserId
 import rmc.infrastructure.tables.RenterRequestTable
 
 class RenterRequestRepository : RenterRequestRepositoryInterface {
-
     override fun save(request: RenterRequestEntity): RenterRequestEntity =
         transaction {
-            val existing = RenterRequestTable
-                .selectAll()
-                .where{ RenterRequestTable.userId eq request.userId.value }
-                .singleOrNull()
+            val existing =
+                RenterRequestTable
+                    .selectAll()
+                    .where { RenterRequestTable.userId eq request.userId.value }
+                    .singleOrNull()
 
             if (existing == null) {
-               RenterRequestTable.insert {
+                RenterRequestTable.insert {
                     it[userId] = request.userId.value
                     it[status] = request.status.name
                 }
@@ -35,13 +35,14 @@ class RenterRequestRepository : RenterRequestRepositoryInterface {
 
     override fun getRequest(userId: UserId): RenterRequestEntity? =
         transaction {
-            return@transaction RenterRequestTable.selectAll()
+            return@transaction RenterRequestTable
+                .selectAll()
                 .where { RenterRequestTable.userId eq userId.value }
                 .singleOrNull()
                 ?.let { row ->
                     RenterRequestEntity(
                         userId = UserId(row[RenterRequestTable.userId]),
-                        status = RenterRequestStatus.valueOf(row[RenterRequestTable.status])
+                        status = RenterRequestStatus.valueOf(row[RenterRequestTable.status]),
                     )
                 }
         }

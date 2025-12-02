@@ -5,7 +5,7 @@ import rmc.domain.entities.CarEntity
 import rmc.domain.factories.CarFactory
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.repositories.UserRepositoryInterface
-import rmc.domain.validations.ExistingCarValidator
+import rmc.domain.validations.car.ExistingCarValidator
 import rmc.domain.valueobjects.user.UserId
 import rmc.presentation.dto.car.CreateCar
 
@@ -23,7 +23,7 @@ class CreateCarUsecase(
             userRepository.findById(UserId(userId))
                 ?: throw UserNotFoundException("User with id $userId not found")
 
-        user.ensureCustomer()
+        user.ensureRenter()
 
         existingCarValidator(request.licensePlate)
 

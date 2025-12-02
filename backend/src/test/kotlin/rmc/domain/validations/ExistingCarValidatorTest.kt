@@ -8,6 +8,7 @@ import rmc.domain.entities.CarEntity
 import rmc.domain.entities.FuelType
 import rmc.domain.exceptions.CarAlreadyExistsException
 import rmc.domain.repositories.CarRepositoryInterface
+import rmc.domain.validations.car.ExistingCarValidator
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue

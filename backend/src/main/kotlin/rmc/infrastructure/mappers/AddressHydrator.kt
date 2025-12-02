@@ -6,7 +6,7 @@ import rmc.domain.valueobjects.address.AddressId
 import rmc.domain.valueobjects.address.PostalCode
 import rmc.infrastructure.tables.AddressTable
 
-fun ResultRow.toAddressEntity() =
+fun ResultRow.hydrateAddressEntity() =
     AddressEntity(
         id = AddressId(this[AddressTable.id]),
         city = this[AddressTable.city],

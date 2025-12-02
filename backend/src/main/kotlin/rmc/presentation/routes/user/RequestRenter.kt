@@ -7,9 +7,7 @@ import io.ktor.server.routing.post
 import rmc.application.usecases.user.RequestRenterRightsUsecase
 import rmc.infrastructure.plugins.userId
 
-fun Route.requestRenterRoute(
-    requestRenterRightsUsecase: RequestRenterRightsUsecase
-) {
+fun Route.requestRenterRoute(requestRenterRightsUsecase: RequestRenterRightsUsecase) {
     post("/user/request-renter") {
         requestRenterRightsUsecase(call.userId)
 

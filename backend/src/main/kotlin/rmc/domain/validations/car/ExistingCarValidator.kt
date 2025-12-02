@@ -1,4 +1,4 @@
-package rmc.domain.validations
+package rmc.domain.validations.car
 
 import rmc.domain.exceptions.CarAlreadyExistsException
 import rmc.domain.repositories.CarRepositoryInterface

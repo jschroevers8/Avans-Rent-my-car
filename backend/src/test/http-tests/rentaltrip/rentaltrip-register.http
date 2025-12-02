@@ -1,0 +1,11 @@
+POST http://localhost:8080/rental/trip/register
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJteUF1ZGllbmNlIiwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3QvIiwidXNlcklkIjoyLCJleHAiOjE3NjQ3ODIxMTl9._0agjK6g1S3LVD27PsjP9-fPZEmzuk1O_CjlJ6YMFt0
+Content-Type: application/json
+
+{
+  "rentalId": 1,
+  "startMileage": 10000,
+  "endMileage": 10250,
+  "startDate": "2025-12-12T09:00:00",
+  "endDate": "2025-12-15T18:00:00"
+}

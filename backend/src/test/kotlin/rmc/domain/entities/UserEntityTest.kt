@@ -56,7 +56,7 @@ class UserEntityTest {
             )
 
         // Should not throw
-        user.ensureCustomer()
+        user.ensureRenter()
     }
 
     @Test
@@ -75,7 +75,7 @@ class UserEntityTest {
 
         val exception =
             assertFailsWith<IllegalAccessException> {
-                user.ensureCustomer()
+                user.ensureRenter()
             }
 
         assertEquals("Only customers can add a car", exception.message)

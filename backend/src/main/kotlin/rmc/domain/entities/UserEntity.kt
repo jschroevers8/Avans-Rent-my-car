@@ -1,5 +1,7 @@
 package rmc.domain.entities
 
+import rmc.domain.exceptions.UnauthorizedOnlyAdminException
+import rmc.domain.exceptions.UnauthorizedOnlyRentersException
 import rmc.domain.valueobjects.user.Email
 import rmc.domain.valueobjects.user.Password
 import rmc.domain.valueobjects.user.PhoneNumber
@@ -16,15 +18,15 @@ data class UserEntity(
     val userPoints: Int,
     val addresses: List<AddressEntity> = emptyList(),
 ) {
-    fun ensureCustomer() {
-        if (this.userType != UserType.CUSTOMER) {
-            throw IllegalAccessException("Only customers can add a car")
+    fun ensureRenter() {
+        if (this.userType != UserType.RENTER) {
+            throw UnauthorizedOnlyRentersException("Only renters can add a car")
         }
     }
 
     fun ensureIsAdmin() {
         if (userType != UserType.ADMIN) {
-            throw IllegalArgumentException("Not an admin")
+            throw UnauthorizedOnlyAdminException("Not an admin")
         }
     }
 

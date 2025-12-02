@@ -1,6 +1,6 @@
 package rmc.application.usecases.advertisement
 
-import io.ktor.server.plugins.NotFoundException
+import rmc.application.exceptions.AddressNotFoundException
 import rmc.application.exceptions.CarNotFoundException
 import rmc.domain.entities.AdvertisementEntity
 import rmc.domain.factories.AdvertisementFactory
@@ -30,8 +30,9 @@ class CreateAdvertisementUsecase(
 
         car.ensureOwnedBy(UserId(userId))
 
-        val address = addressRepository.findById(AddressId(request.addressId))
-            ?: throw NotFoundException("Address with id ${request.addressId} not found")
+        val address =
+            addressRepository.findById(AddressId(request.addressId))
+                ?: throw AddressNotFoundException("Address with id ${request.addressId} not found")
 
         advertisementAvailabilityValidator.validate(
             car.id!!,
