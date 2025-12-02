@@ -3,9 +3,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import rmc.frontend.repositories.AdvertisementRepository
 import rmc.frontend.repositories.UserRepository
 
 class LoginViewModel(

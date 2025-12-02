@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.advertisement
+package rmc.frontend.presentation.homepage
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -16,10 +16,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import rmc.frontend.presentation.advertisement.components.BannerCar
-import rmc.frontend.presentation.advertisement.components.CarCard
-import rmc.frontend.presentation.advertisement.components.CategoriesRow
-import rmc.frontend.presentation.advertisement.components.FilterChip
+import rmc.frontend.presentation.homepage.components.BannerCar
+import rmc.frontend.presentation.homepage.components.CarCard
+import rmc.frontend.presentation.homepage.components.CategoriesRow
+import rmc.frontend.presentation.homepage.components.FilterChip
 import rmc.frontend.ui.cars.CarsViewModel
 
 @Composable
