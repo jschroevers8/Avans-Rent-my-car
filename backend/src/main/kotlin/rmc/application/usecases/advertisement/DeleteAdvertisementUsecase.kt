@@ -5,6 +5,8 @@ import rmc.application.exceptions.CarNotFoundException
 import rmc.domain.repositories.AdvertisementRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.repositories.RentalRepositoryInterface
+import rmc.domain.valueobjects.advertisement.AdvertisementId
+import rmc.domain.valueobjects.user.UserId
 
 class DeleteAdvertisementUsecase(
     private val advertisementRepository: AdvertisementRepositoryInterface,
@@ -16,16 +18,16 @@ class DeleteAdvertisementUsecase(
         userId: Int,
     ) {
         val advertisement =
-            advertisementRepository.findById(advertisementId)
+            advertisementRepository.findById(AdvertisementId(advertisementId))
                 ?: throw AdvertisementNotFoundException("Advertisement with id $advertisementId not found")
 
         requireNotNull(advertisement.id) { "Cannot delete advertisement without ID" }
 
         val car =
-            carRepository.findById(advertisement.carId)
-                ?: throw CarNotFoundException("Cannot find car with id ${advertisement.carId}")
+            carRepository.findById(advertisement.car)
+                ?: throw CarNotFoundException("Cannot find car with id ${advertisement.car.value}")
 
-        car.ensureOwnedBy(userId)
+        car.ensureOwnedBy(UserId(userId))
 
         val rentals = rentalRepository.findAllByAdvertisementId(advertisement.id)
 

@@ -1,0 +1,2 @@
+DELETE http://localhost:8080/advertisement/delete/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJteUF1ZGllbmNlIiwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3QvIiwidXNlcklkIjoyLCJleHAiOjE3NjQ3ODIxMTl9._0agjK6g1S3LVD27PsjP9-fPZEmzuk1O_CjlJ6YMFt0

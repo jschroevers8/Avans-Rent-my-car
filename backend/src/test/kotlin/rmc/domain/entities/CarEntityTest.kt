@@ -85,10 +85,10 @@ class CarEntityTest {
 
         val images =
             listOf(
-                CarImageEntity(carId = 1, image = "img1.png", weight = 1024),
+                CarImageEntity(image = "img1.png", weight = 1024),
             )
 
-        car.setImages(images)
+        car.addImage(images[0])
         assertEquals(images, car.carImages)
     }
 

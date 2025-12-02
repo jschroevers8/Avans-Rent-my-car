@@ -1,0 +1,21 @@
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "email": "johndoe@example.com",
+  "password": "Password123!"
+}
+
+> {% client.global.set("token", response.body.token) %}
+
+### Admin login
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "password": "Admin123!"
+}
+
+
+

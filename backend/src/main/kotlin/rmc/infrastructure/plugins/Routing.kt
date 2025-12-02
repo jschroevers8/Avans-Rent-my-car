@@ -24,26 +24,37 @@ import rmc.application.usecases.rental.CancelRentalUsecase
 import rmc.application.usecases.rental.GetRentalUsecase
 import rmc.application.usecases.rental.RentAdvertisementUsecase
 import rmc.application.usecases.rentaltrip.RegisterRentalTripUsecase
+import rmc.application.usecases.user.ApproveRenterRightsUsecase
+import rmc.application.usecases.user.CreateUserAddressUsecase
+import rmc.application.usecases.user.GetUserUsecase
 import rmc.application.usecases.user.LoginUsecase
+import rmc.application.usecases.user.RequestRenterRightsUsecase
 import rmc.application.usecases.user.SignupUsecase
+import rmc.domain.factories.AddressFactory
+import rmc.domain.factories.AdvertisementFactory
+import rmc.domain.factories.CarFactory
+import rmc.domain.factories.RentalFactory
+import rmc.domain.factories.RentalTripFactory
+import rmc.domain.factories.RenterRequestFactory
+import rmc.domain.factories.UserFactory
 import rmc.domain.repositories.AddressRepositoryInterface
 import rmc.domain.repositories.AdvertisementRepositoryInterface
-import rmc.domain.repositories.CarImageRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
 import rmc.domain.repositories.RentalRepositoryInterface
 import rmc.domain.repositories.RentalTripRepositoryInterface
+import rmc.domain.repositories.RenterRequestRepositoryInterface
 import rmc.domain.repositories.UserRepositoryInterface
-import rmc.domain.validations.ExistingCarAdvertisementValidator
-import rmc.domain.validations.ExistingCarValidator
+import rmc.domain.validations.advertisement.AdvertisementAvailabilityValidator
+import rmc.domain.validations.car.ExistingCarValidator
 import rmc.domain.validations.user.ExistingUserValidator
 import rmc.infrastructure.auth.JwtTokenGenerator
 import rmc.infrastructure.ollama.client.OllamaClient
 import rmc.infrastructure.repositories.AddressRepository
 import rmc.infrastructure.repositories.AdvertisementRepository
-import rmc.infrastructure.repositories.CarImageRepository
 import rmc.infrastructure.repositories.CarRepository
 import rmc.infrastructure.repositories.RentalRepository
 import rmc.infrastructure.repositories.RentalTripRepository
+import rmc.infrastructure.repositories.RenterRequestRepository
 import rmc.infrastructure.repositories.UserRepository
 import rmc.presentation.routes.advertisement.createAdvertisementRoute
 import rmc.presentation.routes.advertisement.deleteAdvertisementRoute
@@ -61,27 +72,39 @@ import rmc.presentation.routes.rental.cancelRentalRoute
 import rmc.presentation.routes.rental.getRentalRoute
 import rmc.presentation.routes.rental.rentAdvertisementRoute
 import rmc.presentation.routes.rentaltrip.registerRentalTripRoute
+import rmc.presentation.routes.user.approveRenterRoute
+import rmc.presentation.routes.user.createUserAddressRoute
+import rmc.presentation.routes.user.getUserRoute
+import rmc.presentation.routes.user.requestRenterRoute
 import rmc.presentation.routes.user.userLoginRoute
 import rmc.presentation.routes.user.userSignupRoute
 
 fun Application.configureRouting() {
     val dotenv =
         dotenv {
-            directory = "/Users/djamo/IdeaProjects/Avans-Rent-my-car/backend"
+            directory = "backend"
             filename = ".env"
         }
 
     val addressRepository: AddressRepositoryInterface = AddressRepository()
-    val userRepository: UserRepositoryInterface = UserRepository(addressRepository)
+    val userRepository: UserRepositoryInterface = UserRepository()
     val carRepository: CarRepositoryInterface = CarRepository()
-    val advertisementRepository: AdvertisementRepositoryInterface = AdvertisementRepository(addressRepository)
-    val carImageRepository: CarImageRepositoryInterface = CarImageRepository()
+    val advertisementRepository: AdvertisementRepositoryInterface = AdvertisementRepository()
     val rentalRepository: RentalRepositoryInterface = RentalRepository()
     val rentalTripRepository: RentalTripRepositoryInterface = RentalTripRepository()
+    val renterRequestRepository: RenterRequestRepositoryInterface = RenterRequestRepository()
 
     val existingCarValidator = ExistingCarValidator(carRepository)
-    val existingCarAdvertisementValidator = ExistingCarAdvertisementValidator(advertisementRepository)
     val existingUserValidator = ExistingUserValidator(userRepository)
+    val advertisementAvailabilityValidator = AdvertisementAvailabilityValidator(advertisementRepository)
+
+    val advertisementFactory = AdvertisementFactory()
+    val carFactory = CarFactory()
+    val addressFactory = AddressFactory()
+    val userFactory = UserFactory()
+    val rentalFactory = RentalFactory()
+    val rentalTripFactory = RentalTripFactory()
+    val renterRequestFactory = RenterRequestFactory()
 
     val client =
         HttpClient(CIO) {
@@ -98,23 +121,35 @@ fun Application.configureRouting() {
     val ollama = OllamaClient(client, ollamaModel, ollamaUrl)
 
     val userLoginUsecase = LoginUsecase(userRepository)
-    val userSignupUsecase = SignupUsecase(userRepository, existingUserValidator)
-    val createCarUsecase = CreateCarUsecase(carRepository, userRepository, existingCarValidator, carImageRepository)
-    val updateCarUsecase = UpdateCarUsecase(carRepository, existingCarValidator, userRepository, carImageRepository)
-    val getCarUsecase = GetCarUsecase(carRepository, carImageRepository)
-    val getPersonalCarsUsecase = GetPersonalCarsUsecase(carRepository, carImageRepository)
-    val deleteCarUsecase = DeleteCarUsecase(carRepository, carImageRepository, advertisementRepository, rentalRepository)
-    val createAdvertisementUsecase = CreateAdvertisementUsecase(carRepository, advertisementRepository, existingCarAdvertisementValidator)
-    val getAdvertisementUsecase = GetAdvertisementUsecase(advertisementRepository)
-    val getAvailableAdvertisementsUsecase = GetAvailableAdvertisementsUsecase(advertisementRepository)
-    val rentAdvertisementUsecase = RentAdvertisementUsecase(rentalRepository, userRepository, advertisementRepository)
-    val registerRentalTripUsecase = RegisterRentalTripUsecase(rentalTripRepository, rentalRepository)
+    val userSignupUsecase = SignupUsecase(userRepository, existingUserValidator, userFactory)
+    val createCarUsecase = CreateCarUsecase(carRepository, userRepository, existingCarValidator, carFactory)
+    val updateCarUsecase = UpdateCarUsecase(carRepository, existingCarValidator, userRepository)
+    val getCarUsecase = GetCarUsecase(carRepository)
+    val getPersonalCarsUsecase = GetPersonalCarsUsecase(carRepository)
+    val deleteCarUsecase = DeleteCarUsecase(carRepository, advertisementRepository, rentalRepository)
+    val createAdvertisementUsecase =
+        CreateAdvertisementUsecase(
+            carRepository,
+            addressRepository,
+            advertisementRepository,
+            advertisementAvailabilityValidator,
+            advertisementFactory,
+        )
+    val getAdvertisementUsecase = GetAdvertisementUsecase(advertisementRepository, carRepository, addressRepository)
+    val getAvailableAdvertisementsUsecase = GetAvailableAdvertisementsUsecase(advertisementRepository, carRepository, addressRepository)
+    val rentAdvertisementUsecase = RentAdvertisementUsecase(rentalRepository, userRepository, advertisementRepository, rentalFactory)
+    val registerRentalTripUsecase = RegisterRentalTripUsecase(rentalTripRepository, rentalRepository, rentalTripFactory)
     val getRentalUsecase = GetRentalUsecase(rentalRepository, rentalTripRepository)
     val cancelRentalUsecase = CancelRentalUsecase(rentalRepository)
     val approveRentalUsecase = ApproveRentalUsecase(rentalRepository)
     val deleteAdvertisementUsecase = DeleteAdvertisementUsecase(advertisementRepository, carRepository, rentalRepository)
-    val updateAdvertisementUsecase = UpdateAdvertisementUsecase(advertisementRepository)
+    val updateAdvertisementUsecase =
+        UpdateAdvertisementUsecase(advertisementRepository, addressRepository, advertisementAvailabilityValidator)
     val recommendCarUsecase = RecommendCarUsecase(carRepository, ollama)
+    val createUserAddressUsecase = CreateUserAddressUsecase(userRepository, addressRepository, addressFactory)
+    val getUserUsecase = GetUserUsecase(userRepository)
+    val requestRenterRightsUsecase = RequestRenterRightsUsecase(renterRequestRepository, userRepository, renterRequestFactory)
+    val approveRenterRightsUsecase = ApproveRenterRightsUsecase(renterRequestRepository, userRepository)
 
     val jwtSecret = environment.config.property("jwt.secret").getString()
     val jwtAudience = environment.config.property("jwt.audience").getString()
@@ -144,6 +179,10 @@ fun Application.configureRouting() {
             approveRentalRoute(approveRentalUsecase)
             deleteAdvertisementRoute(deleteAdvertisementUsecase)
             updateAdvertisementRoute(updateAdvertisementUsecase)
+            createUserAddressRoute(createUserAddressUsecase)
+            getUserRoute(getUserUsecase)
+            requestRenterRoute(requestRenterRightsUsecase)
+            approveRenterRoute(approveRenterRightsUsecase)
         }
     }
 }

@@ -9,7 +9,6 @@ import rmc.domain.entities.BodyType
 import rmc.domain.entities.CarEntity
 import rmc.domain.entities.CarImageEntity
 import rmc.domain.entities.FuelType
-import rmc.domain.repositories.CarImageRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
 import kotlin.test.BeforeTest
 import kotlin.test.Test

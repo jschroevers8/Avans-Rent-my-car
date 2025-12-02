@@ -1,0 +1,7 @@
+POST http://localhost:8080/car/recommend
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "Ik zoek een comfortabele gezinsauto."
+}

@@ -1,8 +1,7 @@
 package rmc.application.usecases.user
 
-import org.mindrot.jbcrypt.BCrypt
-import rmc.domain.entities.AddressEntity
 import rmc.domain.entities.UserEntity
+import rmc.domain.factories.UserFactory
 import rmc.domain.repositories.UserRepositoryInterface
 import rmc.domain.validations.user.ExistingUserValidator
 import rmc.presentation.dto.user.CreateUser
@@ -10,31 +9,20 @@ import rmc.presentation.dto.user.CreateUser
 class SignupUsecase(
     private val userRepository: UserRepositoryInterface,
     private val existingUserValidator: ExistingUserValidator,
+    private val userFactory: UserFactory,
 ) {
     operator fun invoke(userRequest: CreateUser): UserEntity {
         existingUserValidator(userRequest.email)
 
-        return userRepository.save(createUserEntity(userRequest))
-    }
+        val user =
+            userFactory.create(
+                userRequest.email,
+                userRequest.password,
+                userRequest.firstName,
+                userRequest.lastName,
+                userRequest.phone,
+            )
 
-    private fun createUserEntity(request: CreateUser) =
-        UserEntity(
-            userType = request.userType,
-            address =
-                with(request.address) {
-                    AddressEntity(
-                        city = city,
-                        street = street,
-                        houseNumber = houseNumber,
-                        subHouseNumber = subHouseNumber,
-                        postalCode = postalCode,
-                    )
-                },
-            email = request.email,
-            password = BCrypt.hashpw(request.password, BCrypt.gensalt()),
-            firstName = request.firstName,
-            lastName = request.lastName,
-            phone = request.phone,
-            userPoints = request.userPoints,
-        )
+        return userRepository.save(user)
+    }
 }

@@ -1,28 +1,36 @@
 package rmc.domain.entities
 
+import rmc.domain.exceptions.UnauthorizedOnlyAdminException
+import rmc.domain.exceptions.UnauthorizedOnlyRentersException
+import rmc.domain.valueobjects.user.Email
+import rmc.domain.valueobjects.user.Password
+import rmc.domain.valueobjects.user.PhoneNumber
+import rmc.domain.valueobjects.user.UserId
+
 data class UserEntity(
-    val id: Int? = null,
-    val userType: UserType,
-    val address: AddressEntity,
-    val email: String,
-    val password: String,
+    val id: UserId? = null,
+    var userType: UserType,
+    val email: Email,
+    val password: Password,
     val firstName: String,
     val lastName: String,
-    val phone: String,
+    val phone: PhoneNumber,
     val userPoints: Int,
+    val addresses: List<AddressEntity> = emptyList(),
 ) {
-    init {
-        require(isValidEmail(email)) { "Invalid email address: $email" }
-    }
-
-    private fun isValidEmail(email: String): Boolean {
-        val emailRegex = "^[A-Za-z](.*)([@]{1})(.+)(\\.)(.+)"
-        return Regex(emailRegex).matches(email)
-    }
-
-    fun ensureCustomer() {
-        if (this.userType != UserType.CUSTOMER) {
-            throw IllegalAccessException("Only customers can add a car")
+    fun ensureRenter() {
+        if (this.userType != UserType.RENTER) {
+            throw UnauthorizedOnlyRentersException("Only renters can add a car")
         }
+    }
+
+    fun ensureIsAdmin() {
+        if (userType != UserType.ADMIN) {
+            throw UnauthorizedOnlyAdminException("Not an admin")
+        }
+    }
+
+    fun promoteToRenter() {
+        userType = UserType.RENTER
     }
 }

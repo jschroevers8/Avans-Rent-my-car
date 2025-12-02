@@ -1,4 +1,0 @@
-### Get rental by ID
-GET http://localhost:8080/rental/show/6
-Accept: application/json
-Authorization: Bearer {{ token.token }}

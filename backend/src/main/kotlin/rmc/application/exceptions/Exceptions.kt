@@ -31,3 +31,15 @@ class AdvertisementHasActiveRentalException(
 class RentalNotFoundException(
     message: String,
 ) : RuntimeException(message)
+
+class AddressNotFoundException(
+    message: String,
+) : RuntimeException(message)
+
+class RenterRequestNotFoundException(
+    message: String,
+) : RuntimeException(message)
+
+class OnlyCustomersCanRequestException(
+    message: String,
+) : RuntimeException(message)

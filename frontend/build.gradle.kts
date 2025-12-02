@@ -49,6 +49,9 @@ android {
 }
 
 dependencies {
+    //TODO androidx.navigation3 fixen
+    //TODO io.insert-koin
+
     // Frontend
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")

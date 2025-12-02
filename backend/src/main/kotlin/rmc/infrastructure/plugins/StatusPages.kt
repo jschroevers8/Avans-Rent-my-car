@@ -45,7 +45,7 @@ fun Application.configureStatusPages() {
             call.respond(HttpStatusCode.Conflict, mapOf("error" to cause.message))
         }
 
-        exception<AdvertisementAlreadyExistsForCarException> { call, cause ->
+        exception<AdvertisementAlreadyExistsForPeriodException> { call, cause ->
             call.respond(HttpStatusCode.Conflict, mapOf("error" to cause.message))
         }
 
@@ -102,6 +102,34 @@ fun Application.configureStatusPages() {
         exception<Throwable> { call, cause ->
             cause.printStackTrace()
             call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "Internal server error"))
+        }
+
+        exception<UnauthorizedCarAccessException> { call, cause ->
+            call.respond(HttpStatusCode.Forbidden, mapOf("error" to cause.message))
+        }
+
+        exception<RenterRequestNotStatusPendingException> { call, cause ->
+            call.respond(HttpStatusCode.Conflict, mapOf("error" to cause.message))
+        }
+
+        exception<UnauthorizedOnlyRentersException> { call, cause ->
+            call.respond(HttpStatusCode.Forbidden, mapOf("error" to cause.message))
+        }
+
+        exception<UnauthorizedOnlyAdminException> { call, cause ->
+            call.respond(HttpStatusCode.Forbidden, mapOf("error" to cause.message))
+        }
+
+        exception<OnlyCustomersCanRequestException> { call, cause ->
+            call.respond(HttpStatusCode.Forbidden, mapOf("error" to cause.message))
+        }
+
+        exception<AddressNotFoundException> { call, cause ->
+            call.respond(HttpStatusCode.NotFound, mapOf("error" to cause.message))
+        }
+
+        exception<RenterRequestNotFoundException> { call, cause ->
+            call.respond(HttpStatusCode.NotFound, mapOf("error" to cause.message))
         }
     }
 }

@@ -5,14 +5,14 @@ import rmc.presentation.dto.car.CarResponse
 
 fun CarEntity.toResponse() =
     CarResponse(
-        id = id,
+        id = id?.value,
         fuelType = fuelType,
-        userId = userId,
+        userId = owner.userId.value,
         bodyType = bodyType,
         brand = brand,
         model = model,
-        modelYear = modelYear,
-        licensePlate = licensePlate,
+        modelYear = modelYear.value,
+        licensePlate = licensePlate.value,
         mileage = mileage,
         createdStamp = createdStamp,
         carImages = carImages.map { it.toResponse() },

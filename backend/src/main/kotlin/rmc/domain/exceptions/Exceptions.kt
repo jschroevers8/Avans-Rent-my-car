@@ -8,7 +8,7 @@ class UnauthorizedCarAccessException(
     message: String,
 ) : RuntimeException(message)
 
-class AdvertisementAlreadyExistsForCarException(
+class AdvertisementAlreadyExistsForPeriodException(
     message: String,
 ) : RuntimeException(message)
 
@@ -21,5 +21,17 @@ class RentalCannotBeCancelledException(
 ) : RuntimeException(message)
 
 class UserAlreadyExistsException(
+    message: String,
+) : RuntimeException(message)
+
+class RenterRequestNotStatusPendingException(
+    message: String,
+) : RuntimeException(message)
+
+class UnauthorizedOnlyRentersException(
+    message: String,
+) : RuntimeException(message)
+
+class UnauthorizedOnlyAdminException(
     message: String,
 ) : RuntimeException(message)

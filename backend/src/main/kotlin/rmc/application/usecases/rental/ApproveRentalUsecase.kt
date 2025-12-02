@@ -2,19 +2,21 @@ package rmc.application.usecases.rental
 
 import rmc.application.exceptions.RentalNotFoundException
 import rmc.domain.entities.RentalEntity
-import rmc.domain.entities.RentalStatus
 import rmc.domain.repositories.RentalRepositoryInterface
+import rmc.domain.valueobjects.rental.RentalId
 
 class ApproveRentalUsecase(
     private val rentalRepository: RentalRepositoryInterface,
 ) {
     operator fun invoke(rentalId: Int): RentalEntity {
         val rental =
-            rentalRepository.findById(rentalId)
+            rentalRepository.findById(RentalId(rentalId))
                 ?: throw RentalNotFoundException("Rental with id $rentalId not found")
 
         rental.ensureStatusPending()
 
-        return rentalRepository.save(rental.copy(rentalStatus = RentalStatus.ACTIVE))
+        rental.approveRental()
+
+        return rentalRepository.save(rental)
     }
 }

@@ -7,26 +7,50 @@ import org.jetbrains.exposed.sql.selectAll
 import org.jetbrains.exposed.sql.transactions.transaction
 import org.jetbrains.exposed.sql.update
 import rmc.domain.entities.CarEntity
+import rmc.domain.entities.CarImageEntity
 import rmc.domain.repositories.CarRepositoryInterface
-import rmc.infrastructure.mappers.toCarEntity
+import rmc.domain.valueobjects.car.CarId
+import rmc.domain.valueobjects.user.UserId
+import rmc.infrastructure.mappers.hydrateCarEntity
+import rmc.infrastructure.tables.CarImageTable
 import rmc.infrastructure.tables.CarTable
 
 class CarRepository : CarRepositoryInterface {
-    override fun getAllCarsByUserId(userId: Int): List<CarEntity> =
+    override fun getAllCarsByUserId(userId: UserId): List<CarEntity> =
         transaction {
             CarTable
                 .selectAll()
-                .where { CarTable.userId eq userId }
-                .map { it.toCarEntity() }
+                .where { CarTable.userId eq userId.value }
+                .map { it.hydrateCarEntity() }
         }
 
-    override fun findById(id: Int): CarEntity? =
+    override fun findById(id: CarId): CarEntity? =
         transaction {
-            CarTable
-                .selectAll()
-                .where { CarTable.id eq id }
-                .map { it.toCarEntity() }
-                .singleOrNull()
+            val carRow =
+                CarTable
+                    .selectAll()
+                    .where { CarTable.id eq id.value }
+                    .singleOrNull()
+                    ?: return@transaction null
+
+            val car = carRow.hydrateCarEntity()
+
+            val images =
+                CarImageTable
+                    .selectAll()
+                    .where { CarImageTable.carId eq id.value }
+                    .orderBy(CarImageTable.weight)
+                    .map { imgRow ->
+                        CarImageEntity(
+                            id = imgRow[CarImageTable.id],
+                            image = imgRow[CarImageTable.image],
+                            weight = imgRow[CarImageTable.weight],
+                        )
+                    }
+
+            images.forEach { car.addImage(it) }
+
+            car
         }
 
     override fun findByLicensePlate(licensePlate: String): CarEntity? =
@@ -34,51 +58,63 @@ class CarRepository : CarRepositoryInterface {
             CarTable
                 .selectAll()
                 .where { CarTable.licensePlate eq licensePlate }
-                .map { it.toCarEntity() }
+                .map { it.hydrateCarEntity() }
                 .singleOrNull()
         }
 
     override fun save(car: CarEntity): CarEntity =
         transaction {
-            if (car.id == null) {
-                val id =
+            val carId =
+                if (car.id == null) {
                     CarTable.insert {
                         it[fuelType] = car.fuelType
-                        it[CarTable.userId] = car.userId
+                        it[userId] = car.owner.userId.value
                         it[bodyType] = car.bodyType
                         it[brand] = car.brand
                         it[model] = car.model
-                        it[modelYear] = car.modelYear
-                        it[licensePlate] = car.licensePlate
+                        it[modelYear] = car.modelYear.value
+                        it[licensePlate] = car.licensePlate.value
                         it[mileage] = car.mileage
                         it[createdStamp] = car.createdStamp
                     } get CarTable.id
+                } else {
+                    CarTable.update({ CarTable.id eq car.id.value }) {
+                        it[fuelType] = car.fuelType
+                        it[userId] = car.owner.userId.value
+                        it[bodyType] = car.bodyType
+                        it[brand] = car.brand
+                        it[model] = car.model
+                        it[modelYear] = car.modelYear.value
+                        it[licensePlate] = car.licensePlate.value
+                        it[mileage] = car.mileage
+                        it[createdStamp] = car.createdStamp
+                    }
 
-                return@transaction car.copy(id = id)
+                    car.id.value
+                }
+
+            CarImageTable.deleteWhere { CarImageTable.carId eq carId }
+
+            car.carImages.forEach { img ->
+                CarImageTable.insert {
+                    it[CarImageTable.carId] = carId
+                    it[image] = img.image
+                    it[weight] = img.weight
+                }
             }
 
-            CarTable.update({ CarTable.id eq car.id }) {
-                it[fuelType] = car.fuelType
-                it[CarTable.userId] = userId
-                it[bodyType] = car.bodyType
-                it[brand] = car.brand
-                it[model] = car.model
-                it[modelYear] = car.modelYear
-                it[licensePlate] = car.licensePlate
-                it[mileage] = car.mileage
-                it[createdStamp] = car.createdStamp
-            }
-
-            car
+            car.copy(id = CarId(carId))
         }
 
-    override fun delete(id: Int): Boolean =
+    override fun delete(id: CarId): Boolean =
         transaction {
-            CarTable.deleteWhere { CarTable.id eq id } > 0
+            CarImageTable.deleteWhere { CarImageTable.carId eq id.value }
+
+            CarTable.deleteWhere { CarTable.id eq id.value } > 0
         }
 
     override fun getAll(): List<CarEntity> =
         transaction {
-            CarTable.selectAll().map { it.toCarEntity() }
+            CarTable.selectAll().map { it.hydrateCarEntity() }
         }
 }

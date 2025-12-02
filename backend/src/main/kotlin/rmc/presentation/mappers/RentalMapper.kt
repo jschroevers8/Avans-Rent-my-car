@@ -5,9 +5,9 @@ import rmc.presentation.dto.rental.RentalResponse
 
 fun RentalEntity.toResponse() =
     RentalResponse(
-        id = id,
-        userId = userId,
-        advertisementId = advertisementId,
+        id = id?.value,
+        userId = userId.value,
+        advertisementId = advertisementId.value,
         rentalStatus = rentalStatus,
         pickUpDate = pickUpDate,
         returningDate = returningDate,

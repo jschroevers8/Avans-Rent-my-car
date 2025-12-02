@@ -1,50 +1,54 @@
 package rmc.application.usecases.advertisement
 
+import rmc.application.exceptions.AddressNotFoundException
 import rmc.application.exceptions.CarNotFoundException
-import rmc.domain.entities.AddressEntity
 import rmc.domain.entities.AdvertisementEntity
+import rmc.domain.factories.AdvertisementFactory
+import rmc.domain.repositories.AddressRepositoryInterface
 import rmc.domain.repositories.AdvertisementRepositoryInterface
 import rmc.domain.repositories.CarRepositoryInterface
-import rmc.domain.validations.ExistingCarAdvertisementValidator
+import rmc.domain.validations.advertisement.AdvertisementAvailabilityValidator
+import rmc.domain.valueobjects.address.AddressId
+import rmc.domain.valueobjects.car.CarId
+import rmc.domain.valueobjects.user.UserId
 import rmc.presentation.dto.advertisement.CreateAdvertisement
 
 class CreateAdvertisementUsecase(
     private val carRepository: CarRepositoryInterface,
+    private val addressRepository: AddressRepositoryInterface,
     private val advertisementRepository: AdvertisementRepositoryInterface,
-    private val existingCarAdvertisementValidator: ExistingCarAdvertisementValidator,
+    private val advertisementAvailabilityValidator: AdvertisementAvailabilityValidator,
+    private val advertisementFactory: AdvertisementFactory,
 ) {
     operator fun invoke(
-        advertisementRequest: CreateAdvertisement,
+        request: CreateAdvertisement,
         userId: Int,
     ): AdvertisementEntity {
         val car =
-            carRepository.findById(advertisementRequest.carId)
-                ?: throw CarNotFoundException("Car with id ${advertisementRequest.carId} not found")
+            carRepository.findById(CarId(request.carId))
+                ?: throw CarNotFoundException("Car not found")
 
-        requireNotNull(car.id) { "Cannot create advertisement without Car ID" }
+        car.ensureOwnedBy(UserId(userId))
 
-        car.ensureOwnedBy(userId)
+        val address =
+            addressRepository.findById(AddressId(request.addressId))
+                ?: throw AddressNotFoundException("Address with id ${request.addressId} not found")
 
-        existingCarAdvertisementValidator(car.id)
-
-        return advertisementRepository.save(createAdvertisementEntity(advertisementRequest))
-    }
-
-    private fun createAdvertisementEntity(request: CreateAdvertisement) =
-        AdvertisementEntity(
-            carId = request.carId,
-            address =
-                with(request.address) {
-                    AddressEntity(
-                        city = city,
-                        street = street,
-                        houseNumber = houseNumber,
-                        subHouseNumber = subHouseNumber,
-                        postalCode = postalCode,
-                    )
-                },
-            availableFrom = request.availableFrom,
-            availableUntil = request.availableUntil,
-            price = request.price,
+        advertisementAvailabilityValidator.validate(
+            car.id!!,
+            request.availableFrom,
+            request.availableUntil,
         )
+
+        val advertisement =
+            advertisementFactory.create(
+                carId = car.id,
+                addressId = address.id!!,
+                availableFrom = request.availableFrom,
+                availableUntil = request.availableUntil,
+                price = request.price,
+            )
+
+        return advertisementRepository.save(advertisement)
+    }
 }

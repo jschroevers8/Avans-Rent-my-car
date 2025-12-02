@@ -1,15 +1,25 @@
 package rmc.domain.repositories
 
+import kotlinx.datetime.LocalDateTime
 import rmc.domain.entities.AdvertisementEntity
+import rmc.domain.valueobjects.advertisement.AdvertisementId
+import rmc.domain.valueobjects.car.CarId
 
 interface AdvertisementRepositoryInterface {
     fun getAllAvailable(): List<AdvertisementEntity>
 
-    fun findOneByCarId(carId: Int): AdvertisementEntity?
+    fun findOneByCarId(carId: CarId): AdvertisementEntity?
 
-    fun findById(id: Int): AdvertisementEntity?
+    fun findById(id: AdvertisementId): AdvertisementEntity?
+
+    fun findOverlapping(
+        carId: CarId,
+        from: LocalDateTime,
+        until: LocalDateTime,
+        excludeAdvertisementId: AdvertisementId? = null,
+    ): AdvertisementEntity?
 
     fun save(advertisement: AdvertisementEntity): AdvertisementEntity
 
-    fun delete(id: Int): Boolean
+    fun delete(id: AdvertisementId): Boolean
 }

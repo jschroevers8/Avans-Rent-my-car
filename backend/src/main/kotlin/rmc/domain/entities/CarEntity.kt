@@ -2,27 +2,32 @@ package rmc.domain.entities
 
 import kotlinx.datetime.LocalDateTime
 import rmc.domain.exceptions.UnauthorizedCarAccessException
+import rmc.domain.valueobjects.car.CarId
+import rmc.domain.valueobjects.car.LicensePlate
+import rmc.domain.valueobjects.car.ModelYear
+import rmc.domain.valueobjects.user.Owner
+import rmc.domain.valueobjects.user.UserId
 
 data class CarEntity(
-    val id: Int? = null,
+    val id: CarId? = null,
     val fuelType: FuelType,
-    val userId: Int,
+    val owner: Owner,
     val bodyType: BodyType,
     val brand: String,
     val model: String,
-    val modelYear: String,
-    val licensePlate: String,
+    val modelYear: ModelYear,
+    val licensePlate: LicensePlate,
     val mileage: String,
     val createdStamp: LocalDateTime,
-    var carImages: List<CarImageEntity> = emptyList(),
+    var carImages: MutableList<CarImageEntity> = mutableListOf(),
 ) {
-    fun setImages(carImages: List<CarImageEntity>) {
-        this.carImages = carImages
+    fun addImage(image: CarImageEntity) {
+        carImages.add(image)
     }
 
-    fun ensureOwnedBy(userId: Int) {
-        if (this.userId != userId) {
-            throw UnauthorizedCarAccessException("User $userId is not the owner of car $id")
+    fun ensureOwnedBy(user: UserId) {
+        if (!owner.isOwner(user)) {
+            throw UnauthorizedCarAccessException("User ${user.value} is not the owner of car ${id?.value!!}")
         }
     }
 }

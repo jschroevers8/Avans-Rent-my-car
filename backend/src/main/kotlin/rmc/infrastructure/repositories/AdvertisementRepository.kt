@@ -1,20 +1,20 @@
 package rmc.infrastructure.repositories
 
+import kotlinx.datetime.LocalDateTime
 import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.selectAll
 import org.jetbrains.exposed.sql.transactions.transaction
 import rmc.domain.entities.AdvertisementEntity
 import rmc.domain.entities.RentalStatus
-import rmc.domain.repositories.AddressRepositoryInterface
 import rmc.domain.repositories.AdvertisementRepositoryInterface
-import rmc.infrastructure.mappers.toAdvertisementEntity
+import rmc.domain.valueobjects.advertisement.AdvertisementId
+import rmc.domain.valueobjects.car.CarId
+import rmc.infrastructure.mappers.hydrateAdvertisementEntity
 import rmc.infrastructure.tables.AdvertisementTable
 import rmc.infrastructure.tables.RentalTable
 
-class AdvertisementRepository(
-    private val addressRepository: AddressRepositoryInterface,
-) : AdvertisementRepositoryInterface {
+class AdvertisementRepository : AdvertisementRepositoryInterface {
     override fun getAllAvailable(): List<AdvertisementEntity> =
         transaction {
             val activeRentalAds =
@@ -25,47 +25,65 @@ class AdvertisementRepository(
             AdvertisementTable
                 .selectAll()
                 .where { AdvertisementTable.id notInSubQuery activeRentalAds }
-                .map { it.toAdvertisementEntity(addressRepository) }
+                .map { it.hydrateAdvertisementEntity() }
         }
 
-    override fun findOneByCarId(carId: Int): AdvertisementEntity? =
+    override fun findOneByCarId(carId: CarId): AdvertisementEntity? =
         transaction {
             AdvertisementTable
                 .selectAll()
-                .where { AdvertisementTable.carId eq carId }
-                .map { it.toAdvertisementEntity(addressRepository) }
+                .where { AdvertisementTable.carId eq carId.value }
+                .map { it.hydrateAdvertisementEntity() }
                 .singleOrNull()
         }
 
-    override fun findById(id: Int): AdvertisementEntity? =
+    override fun findById(id: AdvertisementId): AdvertisementEntity? =
         transaction {
             AdvertisementTable
                 .selectAll()
-                .where { AdvertisementTable.id eq id }
-                .map { it.toAdvertisementEntity(addressRepository) }
+                .where { AdvertisementTable.id eq id.value }
+                .map { it.hydrateAdvertisementEntity() }
+                .singleOrNull()
+        }
+
+    override fun findOverlapping(
+        carId: CarId,
+        from: LocalDateTime,
+        until: LocalDateTime,
+        excludeAdvertisementId: AdvertisementId?,
+    ): AdvertisementEntity? =
+        transaction {
+            AdvertisementTable
+                .selectAll()
+                .where { AdvertisementTable.carId eq carId.value }
+                .andWhere { AdvertisementTable.availableFrom lessEq from }
+                .andWhere { AdvertisementTable.availableUntil greaterEq until }
+                .apply {
+                    if (excludeAdvertisementId != null) {
+                        andWhere { AdvertisementTable.id neq excludeAdvertisementId.value }
+                    }
+                }.map { it.hydrateAdvertisementEntity() }
                 .singleOrNull()
         }
 
     override fun save(advertisement: AdvertisementEntity): AdvertisementEntity =
         transaction {
-            val addressId = advertisement.address.let { addressRepository.save(it).id!! }
-
             if (advertisement.id == null) {
                 val id =
                     AdvertisementTable.insert {
-                        it[carId] = advertisement.carId
-                        it[AdvertisementTable.addressId] = addressId
+                        it[carId] = advertisement.car.value
+                        it[AdvertisementTable.addressId] = advertisement.address.value
                         it[availableFrom] = advertisement.availableFrom
                         it[availableUntil] = advertisement.availableUntil
                         it[price] = advertisement.price
                     } get AdvertisementTable.id
 
-                return@transaction advertisement.copy(id = id)
+                return@transaction advertisement.copy(id = AdvertisementId(id))
             }
 
-            AdvertisementTable.update({ AdvertisementTable.id eq advertisement.id }) {
-                it[carId] = advertisement.carId
-                it[AdvertisementTable.addressId] = addressId
+            AdvertisementTable.update({ AdvertisementTable.id eq advertisement.id.value }) {
+                it[carId] = advertisement.car.value
+                it[AdvertisementTable.addressId] = advertisement.address.value
                 it[availableFrom] = advertisement.availableFrom
                 it[availableUntil] = advertisement.availableUntil
                 it[price] = advertisement.price
@@ -74,8 +92,8 @@ class AdvertisementRepository(
             advertisement
         }
 
-    override fun delete(id: Int): Boolean =
+    override fun delete(id: AdvertisementId): Boolean =
         transaction {
-            AdvertisementTable.deleteWhere { AdvertisementTable.id eq id } > 0
+            AdvertisementTable.deleteWhere { AdvertisementTable.id eq id.value } > 0
         }
 }
