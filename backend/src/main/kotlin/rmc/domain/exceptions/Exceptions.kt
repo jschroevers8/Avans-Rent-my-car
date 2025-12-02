@@ -12,6 +12,10 @@ class AdvertisementAlreadyExistsForPeriodException(
     message: String,
 ) : RuntimeException(message)
 
+class RentalAlreadyExistsForPeriodException(
+    message: String,
+) : RuntimeException(message)
+
 class RentalNotPendingException(
     message: String,
 ) : RuntimeException(message)

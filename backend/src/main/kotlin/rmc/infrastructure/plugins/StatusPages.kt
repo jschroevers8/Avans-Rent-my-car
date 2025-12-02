@@ -49,6 +49,10 @@ fun Application.configureStatusPages() {
             call.respond(HttpStatusCode.Conflict, mapOf("error" to cause.message))
         }
 
+        exception<RentalAlreadyExistsForPeriodException> { call, cause ->
+            call.respond(HttpStatusCode.Conflict, mapOf("error" to cause.message))
+        }
+
         exception<AdvertisementNotFoundException> { call, cause ->
             call.respond(HttpStatusCode.NotFound, mapOf("error" to cause.message))
         }

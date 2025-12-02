@@ -7,4 +7,6 @@ interface RenterRequestRepositoryInterface {
     fun save(request: RenterRequestEntity): RenterRequestEntity
 
     fun getRequest(userId: UserId): RenterRequestEntity?
+
+    fun getAllOpen(): List<RenterRequestEntity>
 }

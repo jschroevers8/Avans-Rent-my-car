@@ -3,7 +3,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJteUF1ZGllb
 Content-Type: application/json
 
 {
-  "advertisementId": 2,
-  "pickUpDate": "2025-12-12T09:00:00",
+  "advertisementId": 1,
+  "pickUpDate": "2025-12-14T09:00:00",
   "returningDate": "2025-12-15T18:00:00"
 }

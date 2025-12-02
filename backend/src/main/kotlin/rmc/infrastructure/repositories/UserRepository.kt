@@ -12,7 +12,7 @@ import rmc.domain.valueobjects.user.Email
 import rmc.domain.valueobjects.user.Password
 import rmc.domain.valueobjects.user.PhoneNumber
 import rmc.domain.valueobjects.user.UserId
-import rmc.infrastructure.mappers.hydrateUserEntity
+import rmc.infrastructure.hydrators.hydrateUserEntity
 import rmc.infrastructure.tables.AddressTable
 import rmc.infrastructure.tables.UserAddressTable
 import rmc.infrastructure.tables.UserTable

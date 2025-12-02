@@ -8,9 +8,10 @@ import org.jetbrains.exposed.sql.transactions.transaction
 import rmc.domain.entities.AdvertisementEntity
 import rmc.domain.entities.RentalStatus
 import rmc.domain.repositories.AdvertisementRepositoryInterface
+import rmc.domain.valueobjects.address.AddressId
 import rmc.domain.valueobjects.advertisement.AdvertisementId
 import rmc.domain.valueobjects.car.CarId
-import rmc.infrastructure.mappers.hydrateAdvertisementEntity
+import rmc.infrastructure.hydrators.hydrateAdvertisementEntity
 import rmc.infrastructure.tables.AdvertisementTable
 import rmc.infrastructure.tables.RentalTable
 
@@ -48,6 +49,7 @@ class AdvertisementRepository : AdvertisementRepositoryInterface {
 
     override fun findOverlapping(
         carId: CarId,
+        addressId: AddressId,
         from: LocalDateTime,
         until: LocalDateTime,
         excludeAdvertisementId: AdvertisementId?,
@@ -56,9 +58,11 @@ class AdvertisementRepository : AdvertisementRepositoryInterface {
             AdvertisementTable
                 .selectAll()
                 .where { AdvertisementTable.carId eq carId.value }
-                .andWhere { AdvertisementTable.availableFrom lessEq from }
-                .andWhere { AdvertisementTable.availableUntil greaterEq until }
-                .apply {
+                .andWhere { AdvertisementTable.addressId eq addressId.value }
+                .andWhere {
+                    (AdvertisementTable.availableFrom less until) and
+                        (AdvertisementTable.availableUntil greater from)
+                }.apply {
                     if (excludeAdvertisementId != null) {
                         andWhere { AdvertisementTable.id neq excludeAdvertisementId.value }
                     }

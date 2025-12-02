@@ -3,9 +3,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJteUF1ZGllb
 Content-Type: application/json
 
 {
-  "carId": 2,
-  "addressId": 1,
-  "availableFrom": "2025-12-10T10:00:00",
-  "availableUntil": "2025-12-21T18:00:00",
+  "carId": 1,
+  "addressId": 2,
+  "availableFrom": "2025-12-21T19:00:00",
+  "availableUntil": "2025-12-22T18:00:00",
   "price": 75.0
 }

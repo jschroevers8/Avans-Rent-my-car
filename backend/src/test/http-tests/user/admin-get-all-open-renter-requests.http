@@ -1,0 +1,3 @@
+POST http://localhost:8080/admin/renter-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJteUF1ZGllbmNlIiwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3QvIiwidXNlcklkIjoyLCJleHAiOjE3NjQ3OTQwOTh9.w9xbEYTzOZi2w_mWZ05K_SMy9Mz7_aSt7mGEltEoDVo
+Content-Type: application/json

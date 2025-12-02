@@ -1,12 +1,14 @@
 package rmc.infrastructure.repositories
 
+import kotlinx.datetime.LocalDateTime
 import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.transactions.transaction
 import rmc.domain.entities.RentalEntity
+import rmc.domain.entities.RentalStatus
 import rmc.domain.repositories.RentalRepositoryInterface
 import rmc.domain.valueobjects.advertisement.AdvertisementId
 import rmc.domain.valueobjects.rental.RentalId
-import rmc.infrastructure.mappers.hydrateRentalEntity
+import rmc.infrastructure.hydrators.hydrateRentalEntity
 import rmc.infrastructure.tables.RentalTable
 
 class RentalRepository : RentalRepositoryInterface {
@@ -51,5 +53,27 @@ class RentalRepository : RentalRepositoryInterface {
             }
 
             rental
+        }
+
+    override fun findOverlapping(
+        advertisementId: AdvertisementId,
+        pickUpDate: LocalDateTime,
+        returningDate: LocalDateTime,
+        excludeRentalId: RentalId?,
+    ): RentalEntity? =
+        transaction {
+            RentalTable
+                .selectAll()
+                .where { RentalTable.advertisementId eq advertisementId.value }
+                .andWhere { (RentalTable.rentalStatus eq RentalStatus.PENDING) or (RentalTable.rentalStatus eq RentalStatus.ACTIVE) }
+                .andWhere {
+                    (RentalTable.pickUpDate less returningDate) and
+                        (RentalTable.returningDate greater pickUpDate)
+                }.apply {
+                    if (excludeRentalId != null) {
+                        andWhere { RentalTable.id neq excludeRentalId.value }
+                    }
+                }.map { it.hydrateRentalEntity() }
+                .singleOrNull()
         }
 }

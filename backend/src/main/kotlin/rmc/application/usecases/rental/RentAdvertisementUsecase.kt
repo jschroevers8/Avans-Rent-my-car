@@ -7,6 +7,7 @@ import rmc.domain.factories.RentalFactory
 import rmc.domain.repositories.AdvertisementRepositoryInterface
 import rmc.domain.repositories.RentalRepositoryInterface
 import rmc.domain.repositories.UserRepositoryInterface
+import rmc.domain.validations.rental.RentalAvailabilityValidator
 import rmc.domain.valueobjects.advertisement.AdvertisementId
 import rmc.domain.valueobjects.user.UserId
 import rmc.presentation.dto.rental.RentAdvertisement
@@ -15,6 +16,7 @@ class RentAdvertisementUsecase(
     private val rentalRepository: RentalRepositoryInterface,
     private val userRepository: UserRepositoryInterface,
     private val advertisementRepository: AdvertisementRepositoryInterface,
+    private val rentalAvailabilityValidator: RentalAvailabilityValidator,
     private val rentalFactory: RentalFactory,
 ) {
     operator fun invoke(
@@ -29,12 +31,16 @@ class RentAdvertisementUsecase(
             advertisementRepository.findById(AdvertisementId(request.advertisementId))
                 ?: throw AdvertisementNotFoundException("Advertisement with id ${request.advertisementId} not found")
 
-        // TODO voeg validatie toe dat hij niet mag overlappen
+        rentalAvailabilityValidator.validate(
+            advertisementId = advertisement.id!!,
+            pickUpDate = request.pickUpDate,
+            returningDate = request.returningDate,
+        )
 
         val rental =
             rentalFactory.create(
                 user.id!!,
-                advertisement.id!!,
+                advertisement.id,
                 request.pickUpDate,
                 request.returningDate,
             )
