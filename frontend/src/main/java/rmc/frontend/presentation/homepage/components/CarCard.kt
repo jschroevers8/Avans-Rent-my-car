@@ -1,38 +1,69 @@
 package rmc.frontend.presentation.homepage.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.painterResource
 import rmc.frontend.data.remote.advertisement.AdvertisementResponse
+import rmc.frontend.R
 
 @Composable
 fun CarCard(ad: AdvertisementResponse) {
     Card(
-        modifier =
-            Modifier
-                .width(220.dp)
-                .height(320.dp),
-        shape = CardDefaults.shape,
+        modifier = Modifier
+            .width(182.dp),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column {
-            Box(
-                Modifier
-                    .height(160.dp)
+            // Auto afbeelding
+            Image(
+                painter = painterResource(id = R.drawable.supra), // tijdelijk placeholder
+                contentDescription = ad.car.model,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .height(100.dp)
                     .fillMaxWidth()
-                    .background(Color.Gray),
+                    .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
             )
 
-            Column(Modifier.padding(12.dp)) {
-                Text("Car ID: ${ad.carId}", fontWeight = FontWeight.Bold)
+            // Tekstgedeelte met achtergrondkleur
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFF2C2C2C))
+                    .padding(8.dp)
+            ) {
+                // Brand + bouwjaar
+                Text(
+                    text = "${ad.car.brand} ${ad.car.model} ${ad.car.modelYear}",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    color = Color.White
+                )
+
                 Spacer(Modifier.height(4.dp))
-                Text("$${ad.price} / day", fontWeight = FontWeight.SemiBold)
+
+                // Prijs per dag
+                Text(
+                    text = "$${ad.price} / day",
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp,
+                    color = Color.White
+                )
             }
         }
     }
