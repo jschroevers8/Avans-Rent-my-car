@@ -9,7 +9,7 @@ import androidx.compose.runtime.setValue
 import rmc.frontend.data.remote.advertisement.AdvertisementResponse
 import rmc.frontend.repositories.AdvertisementRepository
 
-class CarsViewModel(
+class HomepageViewModel(
     private val repo: AdvertisementRepository = AdvertisementRepository()
 ) : ViewModel() {
 

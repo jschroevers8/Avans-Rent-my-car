@@ -1,5 +1,6 @@
 package rmc.frontend.presentation.homepage.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
@@ -10,25 +11,69 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import rmc.frontend.R
 
 @Composable
 fun CategoriesRow() {
-    val categories = listOf("Hatchback", "Coupe", "SUV", "Sedan")
+    val categories = listOf(
+        "Hatchback" to R.drawable.hatchback,
+        "Coupe" to R.drawable.coupe,
+        "SUV" to R.drawable.suv,
+        "Sedan" to R.drawable.sedan
+    )
 
-    LazyRow(
-        horizontalArrangement = Arrangement.spacedBy(24.dp),
-        contentPadding = PaddingValues(horizontal = 16.dp),
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
     ) {
-        items(categories) { cat ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(
-                    Modifier
-                        .size(70.dp)
-                        .background(Color.White, CircleShape),
-                )
-                Spacer(Modifier.height(6.dp))
-                Text(cat, color = Color.White)
+        // Titel links boven
+        Text(
+            text = "Car bodywork",
+            color = Color.White,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(bottom = 8.dp)
+        )
+
+        // Categorieën row
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            contentPadding = PaddingValues(horizontal = 0.dp),
+        ) {
+            items(categories) { (cat, icon) ->
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    // Bolletje met image
+                    Box(
+                        modifier = Modifier
+                            .size(80.dp)
+                            .background(Color.White, CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Image(
+                            painter = painterResource(id = icon),
+                            contentDescription = cat,
+                            modifier = Modifier.size(70.dp)
+                        )
+                    }
+
+                    Spacer(Modifier.height(8.dp))
+
+                    // Categorie-naam netjes eronder
+                    Text(
+                        text = cat,
+                        color = Color.White,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
             }
         }
     }

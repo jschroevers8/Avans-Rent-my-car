@@ -5,7 +5,7 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import rmc.frontend.presentation.createcar.CreateCarScreen
-import rmc.frontend.presentation.homepage.CarsScreen
+import rmc.frontend.presentation.homepage.HomePageScreen
 import rmc.frontend.presentation.login.LoginScreen
 import rmc.frontend.presentation.signup.SignupScreen
 
@@ -28,7 +28,7 @@ fun AppNavigator() {
                             backStack.add(Screen.Cars)
                         }
                     )
-                    is Screen.Cars -> CarsScreen(backStack)
+                    is Screen.Cars -> HomePageScreen(backStack)
                 }
             }
         }
