@@ -25,10 +25,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import coil.compose.AsyncImage
-import rmc.frontend.domain.BodyType
-import rmc.frontend.domain.FuelType
+import rmc.frontend.data.remote.car.BodyType
+import rmc.frontend.data.remote.car.FuelType
 import rmc.frontend.domain.entities.CarImageEntity
+import rmc.frontend.presentation.general.BottomNavigationBar
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
@@ -36,6 +39,7 @@ import java.util.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CreateCarScreen(
+    backStack: NavBackStack<NavKey>,
     viewModel: CreateCarViewModel = viewModel(),
     onCarCreated: () -> Unit
 ) {
@@ -89,80 +93,89 @@ fun CreateCarScreen(
         return FileProvider.getUriForFile(context, context.packageName + ".fileprovider", file)
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xFF1F1F1F))
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Top,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text("Add a New Car", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 24.sp)
-        Spacer(Modifier.height(24.dp))
+    Scaffold(
+        bottomBar = {
+            BottomNavigationBar(backStack = backStack) { selectedScreen ->
+                backStack.add(selectedScreen)
+            }
+        },
+        containerColor = Color(0xFF1F1F1F)
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Top,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text("Add a New Car", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 24.sp)
+            Spacer(Modifier.height(24.dp))
 
-        // --- Inputs ---
-        CarInput(state.brand, "Brand", viewModel::onBrandChanged)
-        Spacer(Modifier.height(16.dp))
-        CarInput(state.model, "Model", viewModel::onModelChanged)
-        Spacer(Modifier.height(16.dp))
-        CarInput(state.modelYear, "Model Year", viewModel::onModelYearChanged)
-        Spacer(Modifier.height(16.dp))
-        CarInput(state.licensePlate, "License Plate", viewModel::onLicensePlateChanged)
-        Spacer(Modifier.height(16.dp))
-        CarInput(state.mileage, "Mileage", viewModel::onMileageChanged)
-        Spacer(Modifier.height(20.dp))
+            // --- Inputs ---
+            CarInput(state.brand, "Brand", viewModel::onBrandChanged)
+            Spacer(Modifier.height(16.dp))
+            CarInput(state.model, "Model", viewModel::onModelChanged)
+            Spacer(Modifier.height(16.dp))
+            CarInput(state.modelYear, "Model Year", viewModel::onModelYearChanged)
+            Spacer(Modifier.height(16.dp))
+            CarInput(state.licensePlate, "License Plate", viewModel::onLicensePlateChanged)
+            Spacer(Modifier.height(16.dp))
+            CarInput(state.mileage, "Mileage", viewModel::onMileageChanged)
+            Spacer(Modifier.height(20.dp))
 
-        // --- Dropdowns ---
-        DropdownSelector("Fuel Type", FuelType.values().toList(), state.fuelType, viewModel::onFuelChanged)
-        Spacer(Modifier.height(16.dp))
-        DropdownSelector("Body Type", BodyType.values().toList(), state.bodyType, viewModel::onBodyChanged)
-        Spacer(Modifier.height(20.dp))
+            // --- Dropdowns ---
+            DropdownSelector("Fuel Type", FuelType.values().toList(), state.fuelType, viewModel::onFuelChanged)
+            Spacer(Modifier.height(16.dp))
+            DropdownSelector("Body Type", BodyType.values().toList(), state.bodyType, viewModel::onBodyChanged)
+            Spacer(Modifier.height(20.dp))
 
-        // --- Photo buttons ---
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Button(onClick = { filePickerLauncher.launch("image/*") }) { Text("Upload Photo") }
-            Button(onClick = {
-                if (hasCameraPermission) {
-                    cameraUri = createImageUri()
-                    cameraUri?.let { cameraLauncher.launch(it) }
-                } else {
-                    permissionLauncher.launch(Manifest.permission.CAMERA)
-                }
-            }) { Text("Take Photo") }
-        }
+            // --- Photo buttons ---
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Button(onClick = { filePickerLauncher.launch("image/*") }) { Text("Upload Photo") }
+                Button(onClick = {
+                    if (hasCameraPermission) {
+                        cameraUri = createImageUri()
+                        cameraUri?.let { cameraLauncher.launch(it) }
+                    } else {
+                        permissionLauncher.launch(Manifest.permission.CAMERA)
+                    }
+                }) { Text("Take Photo") }
+            }
 
-        Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(16.dp))
 
-        // --- Photo preview ---
-        if (viewModel.carImages.isNotEmpty()) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(viewModel.carImages.sortedBy { it.weight }) { image ->
-                    AsyncImage(
-                        model = image.image,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(100.dp)
-                            .background(Color.DarkGray, RoundedCornerShape(8.dp))
-                    )
+            // --- Photo preview ---
+            if (viewModel.carImages.isNotEmpty()) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(viewModel.carImages.sortedBy { it.weight }) { image ->
+                        AsyncImage(
+                            model = image.image,
+                            contentDescription = null,
+                            modifier = Modifier
+                                .size(100.dp)
+                                .background(Color.DarkGray, RoundedCornerShape(8.dp))
+                        )
+                    }
                 }
             }
-        }
 
-        Spacer(Modifier.height(32.dp))
+            Spacer(Modifier.height(32.dp))
 
-        // --- Submit button ---
-        Button(
-            onClick = {
-                viewModel.createCar()
-                onCarCreated()
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(55.dp),
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F))
-        ) {
-            Text("Create Car", color = Color.White, fontSize = 20.sp)
+            // --- Submit button ---
+            Button(
+                onClick = {
+                    viewModel.createCar()
+                    onCarCreated()
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(55.dp),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F))
+            ) {
+                Text("Create Car", color = Color.White, fontSize = 20.sp)
+            }
         }
     }
 }
