@@ -1,0 +1,36 @@
+package rmc.frontend.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.navigation3.runtime.NavEntry
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
+import rmc.frontend.presentation.createcar.CreateCarScreen
+import rmc.frontend.presentation.homepage.CarsScreen
+import rmc.frontend.presentation.login.LoginScreen
+import rmc.frontend.presentation.signup.SignupScreen
+
+@Composable
+fun AppNavigator() {
+    val backStack = rememberNavBackStack(Screen.Cars)
+
+    NavDisplay(
+        backStack = backStack,
+        onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
+        entryProvider = { screen ->
+            NavEntry(screen) {
+                when (screen) {
+                    is Screen.Login -> LoginScreen(backStack)
+                    is Screen.Signup -> SignupScreen(backStack)
+                    is Screen.CreateCar -> CreateCarScreen(
+                        onCarCreated = {
+                            backStack.removeLastOrNull()
+                            backStack.add(Screen.Cars)
+                        }
+                    )
+                    is Screen.Cars -> CarsScreen()
+                }
+            }
+        }
+    )
+}
+
