@@ -1,7 +1,7 @@
 package rmc.frontend.presentation.createcar
 
-import rmc.frontend.domain.BodyType
-import rmc.frontend.domain.FuelType
+import rmc.frontend.data.remote.car.BodyType
+import rmc.frontend.data.remote.car.FuelType
 import rmc.frontend.domain.entities.CarImageEntity
 
 data class CreateCarUiState(

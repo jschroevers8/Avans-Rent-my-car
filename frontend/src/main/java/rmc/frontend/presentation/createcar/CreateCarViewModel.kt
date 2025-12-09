@@ -3,10 +3,9 @@ package rmc.frontend.presentation.createcar
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
 import androidx.compose.runtime.mutableStateOf
-import rmc.frontend.domain.BodyType
-import rmc.frontend.domain.FuelType
+import rmc.frontend.data.remote.car.BodyType
+import rmc.frontend.data.remote.car.FuelType
 import rmc.frontend.domain.entities.CarImageEntity
-import java.util.*
 
 class CreateCarViewModel : ViewModel() {
 

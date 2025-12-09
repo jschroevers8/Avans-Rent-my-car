@@ -1,4 +1,4 @@
-package rmc.frontend.domain
+package rmc.frontend.data.remote.car
 
 enum class BodyType {
     SEDAN,

@@ -22,12 +22,13 @@ fun AppNavigator() {
                     is Screen.Login -> LoginScreen(backStack)
                     is Screen.Signup -> SignupScreen(backStack)
                     is Screen.CreateCar -> CreateCarScreen(
+                        backStack = backStack,
                         onCarCreated = {
                             backStack.removeLastOrNull()
                             backStack.add(Screen.Cars)
                         }
                     )
-                    is Screen.Cars -> CarsScreen()
+                    is Screen.Cars -> CarsScreen(backStack)
                 }
             }
         }
