@@ -70,6 +70,7 @@ dependencies {
     implementation("com.google.android.material:material:1.13.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
+    implementation(libs.androidx.navigation3.runtime.android)
 
     // Testing
     testImplementation("junit:junit:4.13.2")

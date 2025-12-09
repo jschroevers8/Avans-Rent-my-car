@@ -21,7 +21,7 @@ class LoginViewModel(
         uiState = uiState.copy(password = password)
     }
 
-    fun login() {
+    fun login(onSuccess: (authKey: String) -> Unit) {
         viewModelScope.launch {
             if (uiState.email.isBlank() || uiState.password.isBlank()) {
                 uiState = uiState.copy(error = "Fields cannot be empty")
@@ -33,10 +33,13 @@ class LoginViewModel(
             try {
                 val response = userRepository.loginUser(uiState.email, uiState.password)
 
-                uiState = if (response.error != null) {
-                    uiState.copy(loading = false, error = response.error)
+                if (response.error != null) {
+                    uiState = uiState.copy(loading = false, error = response.error)
+                } else if (response.token != null) {
+                    uiState = uiState.copy(loading = false)
+                    onSuccess(response.token)
                 } else {
-                    uiState.copy(loading = false)
+                    uiState = uiState.copy(loading = false, error = "Invalid response from server")
                 }
 
             } catch (e: Exception) {
@@ -44,5 +47,4 @@ class LoginViewModel(
             }
         }
     }
-
 }

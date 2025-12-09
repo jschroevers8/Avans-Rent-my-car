@@ -1,7 +1,7 @@
 package rmc.frontend.presentation.general
 
 import Screen
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,6 +15,23 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 
+// Simulatie van lokale opslag van auth key
+object LocalAuthStorage {
+    private var authKey: String? = null
+
+    fun getAuthKey(): String? = authKey
+    fun saveAuthKey(key: String) {
+        authKey = key
+    }
+    fun clearAuthKey() {
+        authKey = null
+    }
+}
+
+fun isUserAuthenticated(): Boolean {
+    return !LocalAuthStorage.getAuthKey().isNullOrEmpty()
+}
+
 @Composable
 fun BottomNavigationBar(
     backStack: NavBackStack<NavKey>,
@@ -24,6 +41,8 @@ fun BottomNavigationBar(
         Screen.Cars to Icons.Default.Home,
         Screen.CreateCar to Icons.Default.AddCircle,
     )
+
+    var pendingScreen by remember { mutableStateOf<Screen?>(null) }
 
     Row(
         modifier = Modifier
@@ -39,7 +58,15 @@ fun BottomNavigationBar(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .padding(vertical = 8.dp)
-                    .clickable { onItemSelected(screen) }
+                    .clickable {
+                        if (screen == Screen.CreateCar && !isUserAuthenticated()) {
+                            // gebruiker is niet ingelogd, stuur naar login
+                            pendingScreen = screen
+                            onItemSelected(Screen.Login)
+                        } else {
+                            onItemSelected(screen)
+                        }
+                    }
             ) {
                 Icon(
                     imageVector = icon,
@@ -54,6 +81,14 @@ fun BottomNavigationBar(
                         .background(if (currentScreen == screen) Color.Red else Color.Transparent)
                 )
             }
+        }
+    }
+
+    // Deze effect kan worden gebruikt na succesvolle login
+    LaunchedEffect(pendingScreen) {
+        if (pendingScreen == Screen.Cars && pendingScreen != null && isUserAuthenticated()) {
+            onItemSelected(pendingScreen!!)
+            pendingScreen = null
         }
     }
 }

@@ -2,6 +2,9 @@
 ktor = "3.3.2"
 agp = "8.11.2"
 kotlin = "2.2.21"
+navigation3RuntimeAndroid = "1.0.0"
+[libraries]
+androidx-navigation3-runtime-android = { group = "androidx.navigation3", name = "navigation3-runtime-android", version.ref = "navigation3RuntimeAndroid" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
