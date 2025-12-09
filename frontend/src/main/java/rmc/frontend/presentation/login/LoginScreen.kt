@@ -21,11 +21,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavController
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import rmc.frontend.R
 
 @Composable
-fun LoginScreen(navController: NavController, viewModel: LoginViewModel = viewModel()) {
+fun LoginScreen(backStack: NavBackStack<NavKey>, viewModel: LoginViewModel = viewModel()) {
     val state = viewModel.uiState
 
     Column(
@@ -37,7 +38,6 @@ fun LoginScreen(navController: NavController, viewModel: LoginViewModel = viewMo
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        // ---------- LOGO EN TEKST AFBEELDINGEN ----------
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
@@ -196,8 +196,7 @@ fun LoginScreen(navController: NavController, viewModel: LoginViewModel = viewMo
             onClick = { offset ->
                 annotatedSignUp.getStringAnnotations(tag = "SIGN_UP", start = offset, end = offset)
                     .firstOrNull()?.let {
-                        // Navigeren naar SignupScreen
-                        navController.navigate("signup_screen")
+                        backStack.add(Screen.Signup)
                     }
             }
         )
