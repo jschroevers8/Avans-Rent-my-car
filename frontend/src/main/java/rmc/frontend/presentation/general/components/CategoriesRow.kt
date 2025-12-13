@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.homepage.components
+package rmc.frontend.presentation.general.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -23,7 +23,9 @@ fun CategoriesRow() {
         "Hatchback" to R.drawable.hatchback,
         "Coupe" to R.drawable.coupe,
         "SUV" to R.drawable.suv,
-        "Sedan" to R.drawable.sedan
+        "Sedan" to R.drawable.sedan,
+        "Station" to R.drawable.station,
+        "Cabrio" to R.drawable.cabrio
     )
 
     Column(

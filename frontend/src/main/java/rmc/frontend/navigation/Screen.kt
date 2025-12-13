@@ -13,10 +13,31 @@ sealed interface Screen : NavKey {
     object Signup : Screen
 
     @Serializable
-    @SerialName("create_car")
-    object CreateCar : Screen
+    @SerialName("homepage")
+    object Homepage : Screen
 
     @Serializable
     @SerialName("cars")
     object Cars : Screen
+
+    @Serializable
+    @SerialName("notification")
+    object Notification : Screen
+
+    @Serializable
+    @SerialName("account")
+    object Account : Screen
+
+
+    @Serializable
+    @SerialName("create_dashboard")
+    object CreateDashboard : Screen
+
+    @Serializable
+    @SerialName("create_car")
+    object CreateCar : Screen
+
+    @Serializable
+    @SerialName("create_advertisement")
+    object Advertisement : Screen
 }
