@@ -20,15 +20,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import rmc.frontend.presentation.homepage.components.BannerCar
+import rmc.frontend.presentation.general.components.BannerCar
 import rmc.frontend.presentation.general.BottomNavigationBar
-import rmc.frontend.presentation.homepage.components.CarCard
-import rmc.frontend.presentation.homepage.components.CategoriesRow
-import rmc.frontend.presentation.homepage.components.FilterChip
-import rmc.frontend.ui.cars.HomepageViewModel
+import rmc.frontend.presentation.general.components.CarCard
+import rmc.frontend.presentation.general.components.CategoriesRow
+import rmc.frontend.presentation.general.components.FilterChip
+import rmc.frontend.ui.cars.AccountViewModel
 
 @Composable
-fun HomePageScreen(backStack: NavBackStack<NavKey>, viewModel: HomepageViewModel = viewModel()) {
+fun HomePageScreen(backStack: NavBackStack<NavKey>, viewModel: AccountViewModel = viewModel()) {
     val ads = viewModel.ads
     val loading = viewModel.loading
     val error = viewModel.error

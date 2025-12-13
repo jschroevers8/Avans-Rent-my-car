@@ -130,17 +130,36 @@ fun CreateCarScreen(
             DropdownSelector("Body Type", BodyType.values().toList(), state.bodyType, viewModel::onBodyChanged)
             Spacer(Modifier.height(20.dp))
 
-            // --- Photo buttons ---
+            // --- Photo buttons (grijs) ---
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Button(onClick = { filePickerLauncher.launch("image/*") }) { Text("Upload Photo") }
-                Button(onClick = {
-                    if (hasCameraPermission) {
-                        cameraUri = createImageUri()
-                        cameraUri?.let { cameraLauncher.launch(it) }
-                    } else {
-                        permissionLauncher.launch(Manifest.permission.CAMERA)
-                    }
-                }) { Text("Take Photo") }
+                Button(
+                    onClick = { filePickerLauncher.launch("image/*") },
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2C2C2C)),
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(55.dp)
+                ) {
+                    Text("Upload Photo", color = Color.White)
+                }
+
+                Button(
+                    onClick = {
+                        if (hasCameraPermission) {
+                            cameraUri = createImageUri()
+                            cameraUri?.let { cameraLauncher.launch(it) }
+                        } else {
+                            permissionLauncher.launch(Manifest.permission.CAMERA)
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2C2C2C)),
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(55.dp)
+                ) {
+                    Text("Take Photo", color = Color.White)
+                }
             }
 
             Spacer(Modifier.height(16.dp))

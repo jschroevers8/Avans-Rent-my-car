@@ -21,13 +21,17 @@ fun BottomNavigationBar(
     onItemSelected: (Screen) -> Unit
 ) {
     val items = listOf(
-        Screen.Cars to Icons.Default.Home,
-        Screen.CreateCar to Icons.Default.AddCircle,
-    )
+        Screen.Homepage to Icons.Default.Home,
+        Screen.Cars to Icons.Default.DirectionsCar,
+        Screen.CreateDashboard to Icons.Default.AddCircle,
+        Screen.Notification to Icons.Default.Notifications,
+        Screen.Account to Icons.Default.AccountCircle,
+        )
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .height(75.dp)
             .background(Color(0xFF2C2C2C)),
         horizontalArrangement = Arrangement.SpaceAround,
         verticalAlignment = Alignment.CenterVertically
@@ -44,13 +48,14 @@ fun BottomNavigationBar(
                 Icon(
                     imageVector = icon,
                     contentDescription = screen::class.simpleName,
-                    tint = if (currentScreen == screen) Color.White else Color.Gray
+                    tint = if (currentScreen == screen) Color.White else Color.Gray,
+                    modifier = Modifier.size(36.dp)
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Box(
                     modifier = Modifier
-                        .height(2.dp)
-                        .width(24.dp)
+                        .height(3.dp)
+                        .width(30.dp)
                         .background(if (currentScreen == screen) Color.Red else Color.Transparent)
                 )
             }
