@@ -114,7 +114,7 @@ fun CarsScreen(backStack: NavBackStack<NavKey>, viewModel: CarsViewModel = viewM
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         content = {
                             items(ads) { ad ->
-                                CarCard(ad)
+                                CarCard(ad, backStack)
                             }
                         }
                     )

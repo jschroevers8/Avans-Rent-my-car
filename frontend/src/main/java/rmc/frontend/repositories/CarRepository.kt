@@ -17,14 +17,8 @@ class CarRepository(
     private val baseUrl = "http://10.0.2.2:8080"
 
     suspend fun createCar(car: CreateCar): CarResponse {
-        println("test123")
-        println(car)
-
         val response: HttpResponse = api.post("$baseUrl/car/create", car)
-
-        println("Response status: ${response.status}")
         val body: CarResponse = response.body()
-        println("Response body: $body")
         return body
     }
 

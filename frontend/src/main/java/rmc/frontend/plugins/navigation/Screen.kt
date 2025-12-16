@@ -28,7 +28,6 @@ sealed interface Screen : NavKey {
     @SerialName("account")
     object Account : Screen
 
-
     @Serializable
     @SerialName("create_dashboard")
     object CreateDashboard : Screen
@@ -40,4 +39,8 @@ sealed interface Screen : NavKey {
     @Serializable
     @SerialName("create_advertisement")
     object Advertisement : Screen
+
+    @Serializable
+    @SerialName("single_car")
+    data class SingleCar(val carId: Int? = null) : Screen
 }

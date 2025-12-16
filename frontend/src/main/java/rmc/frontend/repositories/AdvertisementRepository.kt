@@ -12,7 +12,12 @@ class AdvertisementRepository(
     private val baseUrl = "http://10.0.2.2:8080"
 
     suspend fun getAllAdvertisements(): List<AdvertisementResponse> {
-        return api.client.get("$baseUrl/advertisement/all")
+        return api.client
+            .get("$baseUrl/advertisement/all")
             .body()
+    }
+
+    suspend fun getAdvertisementById(id: Int): AdvertisementResponse {
+        return api.get("$baseUrl/advertisement/show/$id")
     }
 }
