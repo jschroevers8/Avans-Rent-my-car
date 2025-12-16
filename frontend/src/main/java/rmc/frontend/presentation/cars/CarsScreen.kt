@@ -23,10 +23,9 @@ import androidx.navigation3.runtime.NavKey
 import rmc.frontend.presentation.general.BottomNavigationBar
 import rmc.frontend.presentation.general.components.CarCard
 import rmc.frontend.presentation.general.components.FilterChip
-import rmc.frontend.ui.cars.AccountViewModel
 
 @Composable
-fun CarsScreen(backStack: NavBackStack<NavKey>, viewModel: AccountViewModel = viewModel()) {
+fun CarsScreen(backStack: NavBackStack<NavKey>, viewModel: CarsViewModel = viewModel()) {
     val ads = viewModel.ads
     val loading = viewModel.loading
     val error = viewModel.error

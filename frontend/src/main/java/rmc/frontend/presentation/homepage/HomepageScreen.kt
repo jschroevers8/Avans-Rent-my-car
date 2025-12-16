@@ -25,10 +25,9 @@ import rmc.frontend.presentation.general.BottomNavigationBar
 import rmc.frontend.presentation.general.components.CarCard
 import rmc.frontend.presentation.general.components.CategoriesRow
 import rmc.frontend.presentation.general.components.FilterChip
-import rmc.frontend.ui.cars.AccountViewModel
 
 @Composable
-fun HomePageScreen(backStack: NavBackStack<NavKey>, viewModel: AccountViewModel = viewModel()) {
+fun HomePageScreen(backStack: NavBackStack<NavKey>, viewModel: HomepageViewModel = viewModel()) {
     val ads = viewModel.ads
     val loading = viewModel.loading
     val error = viewModel.error

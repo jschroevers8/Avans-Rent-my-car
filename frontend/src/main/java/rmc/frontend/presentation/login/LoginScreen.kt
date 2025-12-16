@@ -1,6 +1,5 @@
 package rmc.frontend.presentation.login
 
-import LoginViewModel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -26,8 +25,20 @@ import androidx.navigation3.runtime.NavKey
 import rmc.frontend.R
 
 @Composable
-fun LoginScreen(backStack: NavBackStack<NavKey>, viewModel: LoginViewModel = viewModel()) {
+fun LoginScreen(
+    backStack: NavBackStack<NavKey>,
+    previousScreen: NavKey?,
+    viewModel: LoginViewModel = viewModel()
+) {
     val state = viewModel.uiState
+
+    viewModel.onLoginSuccess = {
+        if (previousScreen != null) {
+            backStack.add(previousScreen)
+        } else {
+            backStack.add(Screen.Cars)
+        }
+    }
 
     Column(
         modifier = Modifier

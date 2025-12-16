@@ -1,7 +1,7 @@
 package rmc.frontend.data.remote.car
 
 import kotlinx.serialization.Serializable
-import rmc.frontend.data.remote.image.CarImageResponse
+import rmc.frontend.data.remote.car.CarImageResponse
 
 @Serializable
 data class CarResponse(

@@ -1,4 +1,4 @@
-package rmc.frontend.ui.cars
+package rmc.frontend.presentation.cars
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -10,7 +10,7 @@ import rmc.frontend.data.remote.advertisement.AdvertisementResponse
 import rmc.frontend.repositories.AdvertisementRepository
 
 class CarsViewModel(
-    private val repo: AdvertisementRepository = AdvertisementRepository()
+    private val repo: AdvertisementRepository,
 ) : ViewModel() {
 
     var ads by mutableStateOf<List<AdvertisementResponse>>(emptyList())

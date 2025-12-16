@@ -1,4 +1,4 @@
-package rmc.frontend.data.remote.image
+package rmc.frontend.data.remote.car
 
 import kotlinx.serialization.Serializable
 

@@ -6,7 +6,7 @@ import rmc.frontend.data.remote.KtorApi
 import rmc.frontend.data.remote.advertisement.AdvertisementResponse
 
 class AdvertisementRepository(
-    private val api: KtorApi = KtorApi.instance
+    private val api: KtorApi
 ) {
 
     private val baseUrl = "http://10.0.2.2:8080"

@@ -248,7 +248,7 @@ fun SignupScreen(backStack: NavBackStack<NavKey>, viewModel: SignupViewModel = v
             onClick = { offset ->
                 annotatedSignIn.getStringAnnotations(tag = "LOGIN", start = offset, end = offset)
                     .firstOrNull()?.let {
-                        backStack.add(Screen.Login)
+                        backStack.add(Screen.Login(Screen.Cars))
                     }
             },
             modifier = Modifier.fillMaxWidth()

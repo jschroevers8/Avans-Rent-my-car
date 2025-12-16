@@ -1,17 +1,24 @@
+package rmc.frontend.presentation.login
+
+import LoginUiState
 import androidx.lifecycle.ViewModel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
+import rmc.frontend.data.local.AuthManager
 import rmc.frontend.repositories.UserRepository
 
 class LoginViewModel(
-    private val userRepository: UserRepository = UserRepository()
+    private val userRepository: UserRepository,
+    private val authManager: AuthManager
 ) : ViewModel() {
 
     var uiState by mutableStateOf(LoginUiState())
         private set
+
+    var onLoginSuccess: (() -> Unit)? = null
 
     fun onEmailChanged(email: String) {
         uiState = uiState.copy(email = email)
@@ -33,10 +40,12 @@ class LoginViewModel(
             try {
                 val response = userRepository.loginUser(uiState.email, uiState.password)
 
-                uiState = if (response.error != null) {
-                    uiState.copy(loading = false, error = response.error)
+                if (response.token != null) {
+                    authManager.saveAuthToken(response.token)
+                    uiState = uiState.copy(loading = false)
+                    onLoginSuccess?.invoke()
                 } else {
-                    uiState.copy(loading = false)
+                    uiState = uiState.copy(loading = false, error = response.error ?: "Login failed")
                 }
 
             } catch (e: Exception) {
@@ -44,5 +53,4 @@ class LoginViewModel(
             }
         }
     }
-
 }

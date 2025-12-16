@@ -1,4 +1,4 @@
-package rmc.frontend.ui.cars
+package rmc.frontend.presentation.homepage
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -10,7 +10,7 @@ import rmc.frontend.data.remote.advertisement.AdvertisementResponse
 import rmc.frontend.repositories.AdvertisementRepository
 
 class HomepageViewModel(
-    private val repo: AdvertisementRepository = AdvertisementRepository()
+    private val advertisementRepository: AdvertisementRepository,
 ) : ViewModel() {
 
     var ads by mutableStateOf<List<AdvertisementResponse>>(emptyList())
@@ -30,7 +30,7 @@ class HomepageViewModel(
         viewModelScope.launch {
             try {
                 loading = true
-                ads = repo.getAllAdvertisements()
+                ads = advertisementRepository.getAllAdvertisements()
             } catch (e: Exception) {
                 error = e.localizedMessage
             } finally {

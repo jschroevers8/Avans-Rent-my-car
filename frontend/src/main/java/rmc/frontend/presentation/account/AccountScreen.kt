@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -17,10 +18,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import kotlinx.coroutines.launch
+import rmc.frontend.data.local.AuthManager
 import rmc.frontend.presentation.general.BottomNavigationBar
 
 @Composable
-fun AccountScreen(backStack: NavBackStack<NavKey>) {
+fun AccountScreen(backStack: NavBackStack<NavKey>, authManager: AuthManager) {
+
+    val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
         bottomBar = {
@@ -39,7 +44,6 @@ fun AccountScreen(backStack: NavBackStack<NavKey>) {
         ) {
             Spacer(Modifier.height(24.dp))
 
-            // Profile header
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -76,7 +80,6 @@ fun AccountScreen(backStack: NavBackStack<NavKey>) {
 
             Spacer(Modifier.height(32.dp))
 
-            // Menu items
             listOf(
                 Icons.Default.Edit to "Add adres",
                 Icons.Default.RecordVoiceOver to "Request Renter Roll",
@@ -110,13 +113,18 @@ fun AccountScreen(backStack: NavBackStack<NavKey>) {
 
             Spacer(Modifier.weight(1f))
 
-            // Logout
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp)
                     .background(Color(0xFF2C2C2C), RoundedCornerShape(14.dp))
-                    .clickable { }
+                    .clickable {
+                        coroutineScope.launch {
+                            authManager.clearAuthToken()
+                        }
+
+                        backStack.add(Screen.Homepage)
+                    }
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
