@@ -1,6 +1,5 @@
-package rmc.frontend.presentation.login
+package rmc.frontend.presentation.user.login
 
-import LoginUiState
 import androidx.lifecycle.ViewModel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

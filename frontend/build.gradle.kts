@@ -49,8 +49,9 @@ android {
 }
 
 dependencies {
-    //TODO androidx.navigation3 fixen
-    //TODO io.insert-koin
+    implementation("io.insert-koin:koin-core:4.1.1")
+    implementation("io.insert-koin:koin-android:4.1.1")
+    implementation("io.insert-koin:koin-androidx-compose:4.1.1")
 
     // Frontend
     implementation("androidx.core:core-ktx:1.17.0")

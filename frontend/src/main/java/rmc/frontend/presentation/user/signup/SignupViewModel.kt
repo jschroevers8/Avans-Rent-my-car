@@ -1,6 +1,5 @@
-package rmc.frontend.presentation.signup
+package rmc.frontend.presentation.user.signup
 
-import SignupUiState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
