@@ -1,3 +1,5 @@
+package rmc.frontend.presentation.user.signup
+
 data class SignupUiState(
     val name: String = "",
     val phoneNumber: String = "",

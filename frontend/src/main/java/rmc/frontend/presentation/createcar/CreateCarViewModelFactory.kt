@@ -2,11 +2,7 @@ package rmc.frontend.presentation.createcar
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import rmc.frontend.data.local.AuthManager
-import rmc.frontend.presentation.createcar.CreateCarViewModel
-import rmc.frontend.presentation.login.LoginViewModel
 import rmc.frontend.repositories.CarRepository
-import rmc.frontend.repositories.UserRepository
 
 class CreateCarViewModelFactory(
     private val carRepository: CarRepository,

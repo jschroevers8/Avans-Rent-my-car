@@ -30,7 +30,6 @@ import androidx.navigation3.runtime.NavKey
 import coil.compose.AsyncImage
 import rmc.frontend.data.remote.car.BodyType
 import rmc.frontend.data.remote.car.FuelType
-import rmc.frontend.presentation.createcar.CreateCarViewModel
 import rmc.frontend.presentation.general.BottomNavigationBar
 import java.io.File
 import java.text.SimpleDateFormat

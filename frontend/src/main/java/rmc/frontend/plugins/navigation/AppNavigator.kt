@@ -1,4 +1,4 @@
-package rmc.frontend.navigation
+package rmc.frontend.plugins.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -22,13 +22,9 @@ import rmc.frontend.presentation.createdashboard.CreateDashboardScreen
 import rmc.frontend.presentation.homepage.HomePageScreen
 import rmc.frontend.presentation.homepage.HomepageViewModel
 import rmc.frontend.presentation.homepage.HomepageViewModelFactory
-import rmc.frontend.presentation.login.LoginScreen
-import rmc.frontend.presentation.login.LoginViewModel
-import rmc.frontend.presentation.login.LoginViewModelFactory
+import rmc.frontend.presentation.user.login.LoginScreen
 import rmc.frontend.presentation.notification.NotificationScreen
-import rmc.frontend.presentation.signup.SignupScreen
-import rmc.frontend.presentation.signup.SignupViewModel
-import rmc.frontend.presentation.signup.SignupViewModelFactory
+import rmc.frontend.presentation.user.signup.SignupScreen
 import rmc.frontend.repositories.AdvertisementRepository
 import rmc.frontend.repositories.CarRepository
 import rmc.frontend.repositories.UserRepository
@@ -53,17 +49,11 @@ fun AppNavigator() {
             NavEntry(screen) {
                 when (screen) {
                     is Screen.Login -> {
-                        val loginViewModel: LoginViewModel = viewModel(
-                            factory = LoginViewModelFactory(userRepository, authManager)
-                        )
-                        LoginScreen(backStack, Screen.Cars, viewModel = loginViewModel)
+                        LoginScreen(backStack, Screen.Cars)
                     }
 
                     is Screen.Signup -> {
-                        val signupViewModel: SignupViewModel = viewModel(
-                            factory = SignupViewModelFactory(userRepository)
-                        )
-                        SignupScreen(backStack, viewModel = signupViewModel)
+                        SignupScreen(backStack)
                     }
 
                     is Screen.CreateCar -> {
