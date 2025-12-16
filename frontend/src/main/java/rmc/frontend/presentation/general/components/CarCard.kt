@@ -2,6 +2,7 @@ package rmc.frontend.presentation.general.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -16,14 +17,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.painterResource
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import rmc.frontend.data.remote.advertisement.AdvertisementResponse
 import rmc.frontend.R
 
 @Composable
-fun CarCard(ad: AdvertisementResponse) {
+fun CarCard(ad: AdvertisementResponse, backStack: NavBackStack<NavKey>) {
     Card(
         modifier = Modifier
-            .width(182.dp),
+            .width(182.dp)
+            .clickable {
+                backStack.add(Screen.SingleCar(ad.id))
+            },
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)

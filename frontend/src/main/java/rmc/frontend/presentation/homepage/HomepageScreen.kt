@@ -124,7 +124,7 @@ fun HomePageScreen(backStack: NavBackStack<NavKey>, viewModel: HomepageViewModel
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         content = {
                             items(ads) { ad ->
-                                CarCard(ad)
+                                CarCard(ad, backStack)
                             }
                         }
                     )

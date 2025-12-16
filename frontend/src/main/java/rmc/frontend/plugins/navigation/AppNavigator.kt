@@ -24,6 +24,7 @@ import rmc.frontend.presentation.homepage.HomepageViewModel
 import rmc.frontend.presentation.homepage.HomepageViewModelFactory
 import rmc.frontend.presentation.user.login.LoginScreen
 import rmc.frontend.presentation.notification.NotificationScreen
+import rmc.frontend.presentation.singlecar.SingleCarScreen
 import rmc.frontend.presentation.user.signup.SignupScreen
 import rmc.frontend.repositories.AdvertisementRepository
 import rmc.frontend.repositories.CarRepository
@@ -81,6 +82,7 @@ fun AppNavigator() {
                         )
                         HomePageScreen(backStack, viewModel)
                     }
+                    is Screen.SingleCar -> SingleCarScreen(backStack, screen.carId)
                     is Screen.Cars -> {
                         val viewModel: CarsViewModel = viewModel(
                             factory = CarsViewModelFactory(advertisementRepository)
