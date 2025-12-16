@@ -1,26 +1,37 @@
 package rmc.frontend.presentation.createcar
 
 import androidx.compose.runtime.mutableStateListOf
-import androidx.lifecycle.ViewModel
 import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 import rmc.frontend.data.remote.car.BodyType
+import rmc.frontend.data.remote.car.CreateCar
+import rmc.frontend.data.remote.car.CreateCarImage
 import rmc.frontend.data.remote.car.FuelType
-import rmc.frontend.domain.entities.CarImageEntity
+import rmc.frontend.repositories.CarRepository
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
-class CreateCarViewModel : ViewModel() {
+class CreateCarViewModel(
+    private val repository: CarRepository
+) : ViewModel() {
+
+    var onSuccess: (() -> Unit)? = null
 
     var uiState = mutableStateOf(CreateCarUiState())
         private set
 
-    // Simpele lijst voor foto's, wordt gesorteerd op weight bij UI
-    var carImages = mutableStateListOf<CarImageEntity>()
+    var carImages = mutableStateListOf<CreateCarImage>()
         private set
+
+    var error = mutableStateOf<String?>(null)
+    var loading = mutableStateOf(false)
 
     private fun update(transform: (CreateCarUiState) -> CreateCarUiState) {
         uiState.value = transform(uiState.value)
     }
 
-    // --- Input handlers ---
     fun onBrandChanged(value: String) = update { it.copy(brand = value) }
     fun onModelChanged(value: String) = update { it.copy(model = value) }
     fun onModelYearChanged(value: String) = update { it.copy(modelYear = value) }
@@ -29,15 +40,45 @@ class CreateCarViewModel : ViewModel() {
     fun onFuelChanged(value: FuelType) = update { it.copy(fuelType = value) }
     fun onBodyChanged(value: BodyType) = update { it.copy(bodyType = value) }
 
-    // --- Car creation ---
-    fun createCar() {
-        update { it.copy(carImages = carImages.sortedBy { img -> img.weight }) }
-        println("Car created: ${uiState.value}")
+    fun addCarImage(image: String) {
+        carImages.add(CreateCarImage(image = image))
     }
 
-    // --- Add image ---
-    fun addCarImage(image: CarImageEntity) {
-        val nextWeight = carImages.size + 1
-        carImages.add(image.copy(weight = nextWeight))
+    fun createCar() {
+        viewModelScope.launch {
+            if (uiState.value.brand.isBlank() || uiState.value.model.isBlank() ||
+                uiState.value.modelYear.isBlank() || uiState.value.licensePlate.isBlank() ||
+                uiState.value.mileage.isBlank()
+            ) {
+                error.value = "Please fill in all fields"
+                return@launch
+            }
+
+            loading.value = true
+            error.value = null
+
+            try {
+                val car = CreateCar(
+                    brand = uiState.value.brand,
+                    model = uiState.value.model,
+                    modelYear = uiState.value.modelYear,
+                    licensePlate = uiState.value.licensePlate,
+                    mileage = uiState.value.mileage,
+                    fuelType = uiState.value.fuelType,
+                    bodyType = uiState.value.bodyType,
+                    createdStamp = LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME),
+                    carImages = carImages.toList(),
+                )
+
+                repository.createCar(car)
+
+                loading.value = false
+
+                onSuccess?.invoke()
+            } catch (e: Exception) {
+                loading.value = false
+                error.value = "Car creation failed: ${e.message}"
+            }
+        }
     }
 }

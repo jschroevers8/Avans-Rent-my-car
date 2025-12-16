@@ -6,7 +6,7 @@ import androidx.navigation3.runtime.NavKey
 sealed interface Screen : NavKey {
     @Serializable
     @SerialName("login")
-    object Login : Screen
+    data class Login(val targetScreen: Screen? = null) : Screen
 
     @Serializable
     @SerialName("signup")

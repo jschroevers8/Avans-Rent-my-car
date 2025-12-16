@@ -30,7 +30,7 @@ import androidx.navigation3.runtime.NavKey
 import coil.compose.AsyncImage
 import rmc.frontend.data.remote.car.BodyType
 import rmc.frontend.data.remote.car.FuelType
-import rmc.frontend.domain.entities.CarImageEntity
+import rmc.frontend.presentation.createcar.CreateCarViewModel
 import rmc.frontend.presentation.general.BottomNavigationBar
 import java.io.File
 import java.text.SimpleDateFormat
@@ -46,13 +46,17 @@ fun CreateCarScreen(
     val state = viewModel.uiState.value
     val context = LocalContext.current
 
+    viewModel.onSuccess = {
+        backStack.add(Screen.Cars)
+    }
+
     // --- File picker launcher ---
     val filePickerLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         uri?.let {
             Log.d("CreateCarScreen", "Picked file URI: $it")
-            viewModel.addCarImage(CarImageEntity(carId = 0, image = it.toString(), weight = 0))
+            viewModel.addCarImage(it.toString())
         }
     }
 
@@ -64,7 +68,7 @@ fun CreateCarScreen(
         if (success) {
             cameraUri?.let {
                 Log.d("CreateCarScreen", "Captured camera URI: $it")
-                viewModel.addCarImage(CarImageEntity(carId = 0, image = it.toString(), weight = 0))
+                viewModel.addCarImage(it.toString())
             }
         } else {
             Log.d("CreateCarScreen", "Camera capture canceled or failed")
@@ -167,9 +171,9 @@ fun CreateCarScreen(
             // --- Photo preview ---
             if (viewModel.carImages.isNotEmpty()) {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(viewModel.carImages.sortedBy { it.weight }) { image ->
+                    items(viewModel.carImages.map {  }) { image ->
                         AsyncImage(
-                            model = image.image,
+                            model = image,
                             contentDescription = null,
                             modifier = Modifier
                                 .size(100.dp)
@@ -181,7 +185,6 @@ fun CreateCarScreen(
 
             Spacer(Modifier.height(32.dp))
 
-            // --- Submit button ---
             Button(
                 onClick = {
                     viewModel.createCar()
@@ -199,7 +202,6 @@ fun CreateCarScreen(
     }
 }
 
-// --- TextField helper ---
 @Composable
 private fun CarInput(value: String, placeholder: String, onValueChange: (String) -> Unit) {
     TextField(

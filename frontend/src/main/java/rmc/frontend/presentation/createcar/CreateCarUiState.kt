@@ -2,7 +2,6 @@ package rmc.frontend.presentation.createcar
 
 import rmc.frontend.data.remote.car.BodyType
 import rmc.frontend.data.remote.car.FuelType
-import rmc.frontend.domain.entities.CarImageEntity
 
 data class CreateCarUiState(
     val brand: String = "",
@@ -12,5 +11,5 @@ data class CreateCarUiState(
     val mileage: String = "",
     val fuelType: FuelType = FuelType.ICE,
     val bodyType: BodyType = BodyType.SEDAN,
-    val carImages: List<CarImageEntity> = emptyList()
+    val carImages: List<String> = emptyList()
 )

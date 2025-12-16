@@ -13,7 +13,7 @@ import rmc.frontend.data.remote.user.UserType
 import rmc.frontend.repositories.UserRepository
 
 class SignupViewModel(
-    private val repository: UserRepository = UserRepository()
+    private val repository: UserRepository
 ) : ViewModel() {
 
     var uiState by mutableStateOf(SignupUiState())

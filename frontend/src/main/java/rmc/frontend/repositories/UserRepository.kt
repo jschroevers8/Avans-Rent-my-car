@@ -14,7 +14,7 @@ import rmc.frontend.data.remote.user.LoginResponse
 import rmc.frontend.data.remote.user.UserResponse
 
 class UserRepository(
-    private val api: KtorApi = KtorApi.instance
+    private val api: KtorApi
 ) {
 
     private val baseUrl = "http://10.0.2.2:8080"
