@@ -1,0 +1,143 @@
+package rmc.frontend.presentation.car.create
+
+import android.net.Uri
+import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import coil.compose.AsyncImage
+import org.koin.androidx.compose.koinViewModel
+import rmc.frontend.data.remote.car.BodyType
+import rmc.frontend.data.remote.car.FuelType
+import rmc.frontend.plugins.navigation.Screen
+import rmc.frontend.presentation.framework.camera.rememberCameraController
+import rmc.frontend.presentation.framework.components.RmcPrimaryButton
+import rmc.frontend.presentation.framework.components.RmcScreen
+import rmc.frontend.presentation.framework.components.input.RmcTextField
+import rmc.frontend.presentation.framework.components.input.SelectDropdownField
+import rmc.frontend.presentation.framework.components.text.HeaderText
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CreateCarScreen(backStack: NavBackStack<NavKey>) {
+    val viewModel: CreateCarViewModel = koinViewModel()
+    val state = viewModel.uiState.value
+
+    viewModel.onSuccess = {
+        backStack.add(Screen.AvailableAdvertisements)
+    }
+
+    val filePickerLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        uri?.let {
+            Log.d("CreateCarScreen", "Picked file URI: $it")
+            viewModel.addCarImage(it.toString())
+        }
+    }
+
+    val openCamera = rememberCameraController { uri ->
+        viewModel.addCarImage(uri.toString())
+    }
+
+    RmcScreen(backStack = backStack) {
+        HeaderText("Add a New Car")
+
+        Spacer(Modifier.height(24.dp))
+
+        RmcTextField(state.brand, "Brand", viewModel::onBrandChanged)
+
+        Spacer(Modifier.height(16.dp))
+
+        RmcTextField(state.model, "Model", viewModel::onModelChanged)
+
+        Spacer(Modifier.height(16.dp))
+
+        RmcTextField(state.model, "Model Year", viewModel::onModelYearChanged)
+
+        Spacer(Modifier.height(16.dp))
+
+        RmcTextField(state.licensePlate, "License Plate", viewModel::onLicensePlateChanged)
+
+        Spacer(Modifier.height(16.dp))
+
+        RmcTextField(state.mileage, "Mileage", viewModel::onMileageChanged)
+
+        Spacer(Modifier.height(20.dp))
+
+        SelectDropdownField(
+            value = state.fuelType,
+            placeholder = "Fuel type",
+            options = FuelType.entries,
+            onSelect = viewModel::onFuelChanged
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        SelectDropdownField(
+            value = state.bodyType,
+            placeholder = "Body Type",
+            options = BodyType.entries,
+            onSelect = viewModel::onBodyChanged
+        )
+
+        Spacer(Modifier.height(20.dp))
+
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Button(
+                onClick = { filePickerLauncher.launch("image/*") },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2C2C2C)),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .height(55.dp)
+            ) {
+                Text("Upload Photo", color = Color.White)
+            }
+
+            Button(
+                onClick = openCamera,
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2C2C2C)),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .height(55.dp)
+            ) {
+                Text("Take Photo", color = Color.White)
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+        if (viewModel.carImages.isNotEmpty()) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(viewModel.carImages.map {  }) { image ->
+                    AsyncImage(
+                        model = image,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(100.dp)
+                            .background(Color.DarkGray, RoundedCornerShape(8.dp))
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(32.dp))
+
+        RmcPrimaryButton("Create Car") {
+            viewModel.createCar()
+        }
+    }
+}

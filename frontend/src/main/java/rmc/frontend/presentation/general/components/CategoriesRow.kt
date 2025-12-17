@@ -33,7 +33,6 @@ fun CategoriesRow() {
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
     ) {
-        // Titel links boven
         Text(
             text = "Car bodywork",
             color = Color.White,
@@ -42,7 +41,6 @@ fun CategoriesRow() {
             modifier = Modifier.padding(bottom = 8.dp)
         )
 
-        // Categorieën row
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(24.dp),
             contentPadding = PaddingValues(horizontal = 0.dp),
