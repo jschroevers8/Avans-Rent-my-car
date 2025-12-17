@@ -8,8 +8,6 @@ import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.client.statement.HttpResponse
-import io.ktor.client.utils.EmptyContent.contentType
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.flow.first
@@ -17,7 +15,6 @@ import kotlinx.serialization.json.Json
 import rmc.frontend.data.local.AuthManager
 
 class KtorApi(val authManager: AuthManager) {
-
     val client = HttpClient(CIO) {
         install(ContentNegotiation) {
             json(

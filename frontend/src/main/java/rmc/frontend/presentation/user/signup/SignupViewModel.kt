@@ -12,7 +12,7 @@ import rmc.frontend.data.remote.user.UserType
 import rmc.frontend.repositories.UserRepository
 
 class SignupViewModel(
-    private val repository: UserRepository
+    private val userRepository: UserRepository
 ) : ViewModel() {
 
     var uiState by mutableStateOf(SignupUiState())
@@ -63,7 +63,7 @@ class SignupViewModel(
                     userPoints = 0
                 )
 
-                val response = repository.signupUser(user)
+                val response = userRepository.signupUser(user)
                 uiState = uiState.copy(loading = false, error = null)
             } catch (e: Exception) {
                 uiState = uiState.copy(loading = false, error = "Signup failed: ${e.message}")

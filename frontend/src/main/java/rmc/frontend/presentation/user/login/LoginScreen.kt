@@ -14,11 +14,12 @@ import androidx.compose.ui.text.withStyle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import org.koin.androidx.compose.koinViewModel
-import rmc.frontend.presentation.framework.components.RmcButton
+import rmc.frontend.plugins.navigation.Screen
+import rmc.frontend.presentation.framework.components.RmcPrimaryButton
 import rmc.frontend.presentation.framework.components.RmcClickableText
 import rmc.frontend.presentation.framework.components.RmcLogoHeader
 import rmc.frontend.presentation.framework.components.RmcScreen
-import rmc.frontend.presentation.framework.components.RmcTextField
+import rmc.frontend.presentation.framework.components.input.RmcTextField
 import rmc.frontend.presentation.framework.theme.RmcColors
 import rmc.frontend.presentation.user.components.TermsText
 
@@ -34,7 +35,7 @@ fun LoginScreen(
         if (previousScreen != null) {
             backStack.add(previousScreen)
         } else {
-            backStack.add(Screen.Cars)
+            backStack.add(Screen.AvailableAdvertisements)
         }
     }
 
@@ -54,7 +55,7 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(28.dp))
 
-        RmcButton(
+        RmcPrimaryButton(
             text = "Login",
             loading = state.loading,
             onClick = viewModel::login

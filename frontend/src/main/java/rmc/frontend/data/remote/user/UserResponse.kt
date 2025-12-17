@@ -7,7 +7,7 @@ import rmc.frontend.data.remote.address.AddressResponse
 data class UserResponse(
     val id: Int,
     val userType: UserType,
-    val address: AddressResponse,
+    val addresses: List<AddressResponse> = emptyList(),
     val email: String,
     val password: String,
     val firstName: String,

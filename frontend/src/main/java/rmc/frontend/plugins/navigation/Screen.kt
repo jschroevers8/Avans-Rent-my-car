@@ -1,46 +1,49 @@
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.SerialName
+package rmc.frontend.plugins.navigation
+
 import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
 @Serializable
-sealed interface Screen : NavKey {
+sealed class Screen(val requiresAuth: Boolean = false) : NavKey {
+
     @Serializable
     @SerialName("login")
-    data class Login(val targetScreen: Screen? = null) : Screen
+    data class Login(val targetScreen: Screen? = null) : Screen(requiresAuth = false)
 
     @Serializable
     @SerialName("signup")
-    object Signup : Screen
+    object Signup : Screen()
 
     @Serializable
     @SerialName("homepage")
-    object Homepage : Screen
+    object Homepage : Screen()
 
     @Serializable
-    @SerialName("cars")
-    object Cars : Screen
+    @SerialName("available_advertisement")
+    object AvailableAdvertisements : Screen()
 
     @Serializable
     @SerialName("notification")
-    object Notification : Screen
+    object Notification : Screen(requiresAuth = true)
 
     @Serializable
     @SerialName("account")
-    object Account : Screen
+    object Account : Screen(requiresAuth = true)
 
     @Serializable
     @SerialName("create_dashboard")
-    object CreateDashboard : Screen
+    object CreateDashboard : Screen(requiresAuth = true)
 
     @Serializable
     @SerialName("create_car")
-    object CreateCar : Screen
+    object CreateCar : Screen(requiresAuth = true)
 
     @Serializable
     @SerialName("create_advertisement")
-    object Advertisement : Screen
+    object Advertisement : Screen(requiresAuth = true)
 
     @Serializable
-    @SerialName("single_car")
-    data class SingleCar(val carId: Int? = null) : Screen
+    @SerialName("show_advertisement")
+    data class ShowAdvertisement(val advertisementId: Int) : Screen()
 }

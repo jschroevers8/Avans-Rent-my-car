@@ -10,6 +10,7 @@ import io.ktor.http.contentType
 import rmc.frontend.data.remote.KtorApi
 import rmc.frontend.data.remote.car.CreateCar
 import rmc.frontend.data.remote.car.CarResponse
+import rmc.frontend.data.remote.user.UserResponse
 
 class CarRepository(
     private val api: KtorApi
@@ -17,9 +18,10 @@ class CarRepository(
     private val baseUrl = "http://10.0.2.2:8080"
 
     suspend fun createCar(car: CreateCar): CarResponse {
-        val response: HttpResponse = api.post("$baseUrl/car/create", car)
-        val body: CarResponse = response.body()
-        return body
+       return api.post("$baseUrl/car/create", car)
     }
 
+    suspend fun getPersonalCars(): List<CarResponse> {
+        return api.get("$baseUrl/personal/cars")
+    }
 }

@@ -1,6 +1,7 @@
 package rmc.frontend.presentation.framework.components
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -9,13 +10,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import rmc.frontend.presentation.framework.theme.RmcColors
-import rmc.frontend.presentation.general.BottomNavigationBar
+import rmc.frontend.presentation.framework.BottomNavigationBar
 
 @Composable
 fun RmcScreen(
     modifier: Modifier = Modifier,
     backStack: NavBackStack<NavKey>,
-    content: @Composable ColumnScope.() -> Unit
+    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     Scaffold(
         bottomBar = {
@@ -31,7 +33,9 @@ fun RmcScreen(
                 .padding(innerPadding)
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = verticalArrangement,
             content = content
+
         )
     }
 }
