@@ -1,6 +1,5 @@
 package rmc.frontend.presentation.user.notification
 
-import NotificationItem
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -16,17 +15,17 @@ import rmc.frontend.presentation.framework.components.text.HeaderText
 fun NotificationScreen(backStack: NavBackStack<NavKey>) {
 
     val notifications = listOf(
-        NotificationItem(
+        NotificationUiState(
             title = "New favorite",
             message = "Someone added your car to favorites.",
             time = "2 min ago"
         ),
-        NotificationItem(
+        NotificationUiState(
             title = "New order",
             message = "Your car has been booked successfully.",
             time = "1 hour ago"
         ),
-        NotificationItem(
+        NotificationUiState(
             title = "Reminder",
             message = "Your rental ends tomorrow.",
             time = "Yesterday"

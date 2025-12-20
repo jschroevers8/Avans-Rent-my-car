@@ -51,7 +51,7 @@ fun AppNavigator() {
 
                 when (screen) {
                     is Screen.Login -> LoginScreen(backStack,screen.targetScreen)
-                    is Screen.Signup -> SignupScreen(backStack)
+                    is Screen.Signup -> SignupScreen(backStack, screen.targetScreen)
                     is Screen.Homepage -> HomePageScreen(backStack)
                     is Screen.AvailableAdvertisements -> AvailableAdvertisementsScreen(backStack)
                     is Screen.ShowAdvertisement -> ShowAdvertisementScreen(backStack, screen.advertisementId)

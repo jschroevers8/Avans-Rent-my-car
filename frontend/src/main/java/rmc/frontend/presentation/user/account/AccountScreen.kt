@@ -9,8 +9,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,16 +24,10 @@ import rmc.frontend.presentation.framework.components.RmcScreen
 @Composable
 fun AccountScreen(backStack: NavBackStack<NavKey>) {
     val viewModel: AccountViewModel = koinViewModel()
-    val user = viewModel.user.collectAsState().value
+    val state = viewModel.uiState
 
-    LaunchedEffect(Unit) {
-        viewModel.events.collect { event ->
-            when (event) {
-                AccountViewModel.AccountEvent.LogoutSuccess -> {
-                    backStack.add(Screen.Homepage)
-                }
-            }
-        }
+    viewModel.onLogoutSuccess = {
+        backStack.add(Screen.Homepage)
     }
 
     RmcScreen(backStack = backStack) {
@@ -62,14 +54,16 @@ fun AccountScreen(backStack: NavBackStack<NavKey>) {
             Spacer(Modifier.height(12.dp))
 
             Text(
-                text = "${user?.firstName ?: ""} ${user?.lastName ?: ""}".trim().ifEmpty { "Loading..." },
+                text = "${state.firstName} ${state.lastName}"
+                    .trim()
+                    .ifEmpty { "Loading..." },
                 color = Color.White,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
             )
 
             Text(
-                text = user?.email ?: "",
+                text = state.email,
                 color = Color.Gray,
                 fontSize = 14.sp
             )
@@ -78,7 +72,7 @@ fun AccountScreen(backStack: NavBackStack<NavKey>) {
         Spacer(Modifier.height(32.dp))
 
         val menuItems = listOf(
-            Icons.Default.Edit to "Add adres",
+            Icons.Default.Edit to "Add address",
             Icons.Default.RecordVoiceOver to "Request Renter Roll",
             Icons.Default.DirectionsCar to "My cars",
             Icons.Default.Favorite to "Favorites",
@@ -96,17 +90,9 @@ fun AccountScreen(backStack: NavBackStack<NavKey>) {
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = Color.White
-                )
+                Icon(imageVector = icon, contentDescription = null, tint = Color.White)
                 Spacer(Modifier.width(16.dp))
-                Text(
-                    text = title,
-                    color = Color.White,
-                    fontSize = 15.sp
-                )
+                Text(title, color = Color.White, fontSize = 15.sp)
             }
         }
 
@@ -117,23 +103,18 @@ fun AccountScreen(backStack: NavBackStack<NavKey>) {
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 6.dp)
                 .background(Color(0xFF2C2C2C), RoundedCornerShape(14.dp))
-                .clickable {
-                    viewModel.logout()
-                }
+                .clickable { viewModel.logout() }
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Default.Logout,
-                contentDescription = null,
-                tint = Color.Red
-            )
+            Icon(Icons.Default.Logout, contentDescription = null, tint = Color.Red)
             Spacer(Modifier.width(16.dp))
-            Text(
-                text = "Log out",
-                color = Color.Red,
-                fontSize = 15.sp
-            )
+            Text("Log out", color = Color.Red, fontSize = 15.sp)
+        }
+
+        state.error?.let {
+            Spacer(Modifier.height(16.dp))
+            Text(it, color = Color.Red)
         }
 
         Spacer(Modifier.height(16.dp))

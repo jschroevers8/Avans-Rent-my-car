@@ -42,14 +42,15 @@ fun LoginScreen(
     RmcScreen (backStack = backStack) {
         RmcLogoHeader()
 
-        RmcTextField(state.email, "Email", viewModel::onEmailChanged)
+        RmcTextField(state.email, "Email", viewModel.updateState { value -> copy(email = value) },
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         RmcTextField(
             state.password,
             "Password",
-            viewModel::onPasswordChanged,
+            viewModel.updateState { value -> copy(password = value) },
             PasswordVisualTransformation()
         )
 
@@ -88,7 +89,7 @@ fun LoginScreen(
                     .getStringAnnotations(tag = "SIGN_UP", start = offset, end = offset)
                     .firstOrNull()
                     ?.let {
-                        backStack.add(Screen.Signup)
+                        backStack.add(Screen.Signup(previousScreen as Screen?))
                     }
             }
         )
