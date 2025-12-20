@@ -13,7 +13,7 @@ sealed class Screen(val requiresAuth: Boolean = false) : NavKey {
 
     @Serializable
     @SerialName("signup")
-    object Signup : Screen()
+    data class Signup(val targetScreen: Screen? = null) : Screen(requiresAuth = false)
 
     @Serializable
     @SerialName("homepage")

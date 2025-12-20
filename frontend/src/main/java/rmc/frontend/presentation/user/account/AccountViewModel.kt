@@ -1,46 +1,45 @@
 package rmc.frontend.presentation.user.account
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.launch
 import rmc.frontend.data.local.AuthManager
-import rmc.frontend.data.remote.user.UserResponse
+import rmc.frontend.presentation.framework.viewmodel.BaseViewModel
 import rmc.frontend.repositories.UserRepository
 
 class AccountViewModel(
     private val userRepository: UserRepository,
     private val authManager: AuthManager,
-) : ViewModel() {
+) : BaseViewModel<AccountUiState>(AccountUiState()) {
 
-    private val _user = MutableStateFlow<UserResponse?>(null)
-    val user: StateFlow<UserResponse?> = _user
-
-    private val _events = MutableSharedFlow<AccountEvent>()
-    val events = _events.asSharedFlow()
+    var onLogoutSuccess: (() -> Unit)? = null
 
     init {
         loadUser()
     }
 
-    private fun loadUser() {
-        viewModelScope.launch {
+    fun loadUser() {
+        launchWithErrorHandling {
             val fetchedUser = userRepository.getUser()
-            _user.value = fetchedUser
+            _uiState = uiState.copy(
+                firstName = fetchedUser.firstName,
+                lastName = fetchedUser.lastName,
+                email = fetchedUser.email,
+                phone = fetchedUser.phone,
+                userPoints = fetchedUser.userPoints
+            )
         }
     }
 
     fun logout() {
-        viewModelScope.launch {
+        launchWithErrorHandling {
             authManager.clearAuthToken()
-            _events.emit(AccountEvent.LogoutSuccess)
+            onLogoutSuccess?.invoke()
         }
     }
 
-    sealed class AccountEvent {
-        object LogoutSuccess : AccountEvent()
+    override fun setLoading(value: Boolean) {
+        _uiState = uiState.copy(loading = value)
+    }
+
+    override fun setError(message: String?) {
+        _uiState = uiState.copy(error = message)
     }
 }

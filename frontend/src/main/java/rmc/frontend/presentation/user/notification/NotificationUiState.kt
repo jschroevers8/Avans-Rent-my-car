@@ -1,4 +1,6 @@
-data class NotificationItem(
+package rmc.frontend.presentation.user.notification
+
+data class NotificationUiState(
     val title: String,
     val message: String,
     val time: String

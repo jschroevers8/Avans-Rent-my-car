@@ -24,26 +24,37 @@ import org.koin.androidx.compose.koinViewModel
 import rmc.frontend.plugins.navigation.Screen
 
 @Composable
-fun SignupScreen(backStack: NavBackStack<NavKey>) {
+fun SignupScreen(backStack: NavBackStack<NavKey>, previousScreen: NavKey?) {
     val viewModel: SignupViewModel = koinViewModel()
     val state = viewModel.uiState
+
+    viewModel.onSuccess = {
+        if (previousScreen != null) {
+            backStack.add(previousScreen)
+        } else {
+            backStack.add(Screen.AvailableAdvertisements)
+        }
+    }
 
     RmcScreen (backStack = backStack) {
         RmcLogoHeader()
 
-        RmcTextField(state.name, "Full Name", viewModel::onNameChanged)
+        RmcTextField(state.firstName, "First Name", viewModel.updateState { value -> copy(firstName = value) })
         Spacer(Modifier.height(16.dp))
 
-        RmcTextField(state.phoneNumber, "Phone Number", viewModel::onPhoneNumberChanged)
+        RmcTextField(state.lastName, "Last Name", viewModel.updateState { value -> copy(lastName = value) })
         Spacer(Modifier.height(16.dp))
 
-        RmcTextField(state.email, "Email", viewModel::onEmailChanged)
+        RmcTextField(state.email, "Email", viewModel.updateState { value -> copy(email = value) })
+        Spacer(Modifier.height(16.dp))
+
+        RmcTextField(state.phoneNumber, "Phone Number", viewModel.updateState { value -> copy(phoneNumber = value) })
         Spacer(Modifier.height(16.dp))
 
         RmcTextField(
             state.password,
             "Password",
-            viewModel::onPasswordChanged,
+            viewModel.updateState { value -> copy(password = value) },
             PasswordVisualTransformation()
         )
 
@@ -82,7 +93,7 @@ fun SignupScreen(backStack: NavBackStack<NavKey>) {
                     .getStringAnnotations(tag = "LOGIN", start = offset, end = offset)
                     .firstOrNull()
                     ?.let {
-                        backStack.add(Screen.Login(Screen.AvailableAdvertisements))
+                        backStack.add(Screen.Login(previousScreen as Screen?))
                     }
             }
         )

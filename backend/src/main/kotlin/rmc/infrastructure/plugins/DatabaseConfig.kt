@@ -52,7 +52,7 @@ fun initDatabase() {
         )
     }
 
-    createDefaultAdminIfMissing()
+//    createDefaultAdminIfMissing()
 }
 
 fun createDefaultAdminIfMissing() {
