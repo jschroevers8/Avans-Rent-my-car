@@ -5,6 +5,7 @@ import io.ktor.client.request.get
 import rmc.frontend.data.remote.KtorApi
 import rmc.frontend.data.remote.advertisement.AdvertisementResponse
 import rmc.frontend.data.remote.advertisement.CreateAdvertisement
+import rmc.frontend.data.remote.advertisement.CreateAdvertisementResponse
 
 class AdvertisementRepository(
     private val api: KtorApi
@@ -22,7 +23,7 @@ class AdvertisementRepository(
         return api.get("$baseUrl/advertisement/show/$id")
     }
 
-    suspend fun createAdvertisement(advertisement: CreateAdvertisement): AdvertisementResponse {
+    suspend fun createAdvertisement(advertisement: CreateAdvertisement): CreateAdvertisementResponse {
         return api.post("$baseUrl/advertisement/create", advertisement)
     }
 }

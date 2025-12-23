@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.general.components
+package rmc.frontend.presentation.advertisement.overview.homepage.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -50,7 +50,6 @@ fun CategoriesRow() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    // Bolletje met image
                     Box(
                         modifier = Modifier
                             .size(80.dp)
@@ -66,7 +65,6 @@ fun CategoriesRow() {
 
                     Spacer(Modifier.height(8.dp))
 
-                    // Categorie-naam netjes eronder
                     Text(
                         text = cat,
                         color = Color.White,

@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.framework.components
+package rmc.frontend.presentation.framework.components.button
 
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth

@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.framework.components
+package rmc.frontend.presentation.user.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*

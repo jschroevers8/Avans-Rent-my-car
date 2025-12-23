@@ -1,41 +1,40 @@
 package rmc.frontend.presentation.advertisement.overview
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import rmc.frontend.data.remote.advertisement.AdvertisementResponse
+import rmc.frontend.presentation.advertisement.overview.general.uistates.AdvertisementUiState
+import rmc.frontend.presentation.framework.viewmodel.BaseViewModel
 import rmc.frontend.repositories.AdvertisementRepository
 
 class AvailableAdvertisementsViewModel(
     private val advertisementRepository: AdvertisementRepository,
-) : ViewModel() {
-
-    var ads by mutableStateOf<List<AdvertisementResponse>>(emptyList())
-        private set
-
-    var loading by mutableStateOf(true)
-        private set
-
-    var error by mutableStateOf<String?>(null)
-        private set
+) : BaseViewModel<AvailableAdvertisementsUiState>(AvailableAdvertisementsUiState()) {
 
     init {
-        loadCars()
+        loadAdvertisements()
     }
 
-    fun loadCars() {
-        viewModelScope.launch {
-            try {
-                loading = true
-                ads = advertisementRepository.getAllAdvertisements()
-            } catch (e: Exception) {
-                error = e.localizedMessage
-            } finally {
-                loading = false
+    fun loadAdvertisements() {
+        launchWithErrorHandling {
+            val fetchedAds: List<AdvertisementResponse> = advertisementRepository.getAllAdvertisements()
+            val adsUiState = fetchedAds.map { ad ->
+                AdvertisementUiState(
+                    id = ad.id,
+                    availableFrom = ad.availableFrom,
+                    availableUntil = ad.availableUntil,
+                    price = ad.price.toString(),
+                    address = ad.address,
+                    car = ad.car
+                )
             }
+            _uiState = uiState.copy(advertisements = adsUiState)
         }
+    }
+
+    override fun setLoading(value: Boolean) {
+        _uiState = uiState.copy(loading = value)
+    }
+
+    override fun setError(message: String?) {
+        _uiState = uiState.copy(error = message)
     }
 }

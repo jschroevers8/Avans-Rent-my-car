@@ -13,9 +13,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.withStyle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import rmc.frontend.presentation.framework.components.RmcPrimaryButton
-import rmc.frontend.presentation.framework.components.RmcClickableText
-import rmc.frontend.presentation.framework.components.RmcLogoHeader
+import rmc.frontend.presentation.framework.components.button.RmcPrimaryButton
+import rmc.frontend.presentation.framework.components.text.RmcClickableText
+import rmc.frontend.presentation.user.components.RmcLogoHeader
 import rmc.frontend.presentation.framework.components.RmcScreen
 import rmc.frontend.presentation.framework.components.input.RmcTextField
 import rmc.frontend.presentation.framework.theme.RmcColors

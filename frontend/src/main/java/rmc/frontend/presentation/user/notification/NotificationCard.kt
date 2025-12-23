@@ -14,8 +14,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import rmc.frontend.presentation.framework.components.RmcPrimaryText
-import rmc.frontend.presentation.framework.components.RmcSecondaryText
+import rmc.frontend.presentation.framework.components.text.RmcPrimaryText
+import rmc.frontend.presentation.framework.components.text.RmcSecondaryText
 
 @Composable
 fun NotificationCard(notification: NotificationUiState) {

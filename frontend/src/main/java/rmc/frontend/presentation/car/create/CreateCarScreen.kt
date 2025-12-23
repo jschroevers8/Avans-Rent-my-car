@@ -1,7 +1,6 @@
 package rmc.frontend.presentation.car.create
 
 import android.net.Uri
-import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -22,17 +21,18 @@ import rmc.frontend.data.remote.car.BodyType
 import rmc.frontend.data.remote.car.FuelType
 import rmc.frontend.plugins.navigation.Screen
 import rmc.frontend.presentation.framework.camera.rememberCameraController
-import rmc.frontend.presentation.framework.components.RmcPrimaryButton
+import rmc.frontend.presentation.framework.components.button.RmcPrimaryButton
 import rmc.frontend.presentation.framework.components.RmcScreen
 import rmc.frontend.presentation.framework.components.input.RmcTextField
 import rmc.frontend.presentation.framework.components.input.SelectDropdownField
 import rmc.frontend.presentation.framework.components.text.HeaderText
+import rmc.frontend.presentation.framework.theme.RmcColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CreateCarScreen(backStack: NavBackStack<NavKey>) {
     val viewModel: CreateCarViewModel = koinViewModel()
-    val state = viewModel.uiState.value
+    val state = viewModel.uiState
 
     viewModel.onSuccess = {
         backStack.add(Screen.AvailableAdvertisements)
@@ -42,7 +42,6 @@ fun CreateCarScreen(backStack: NavBackStack<NavKey>) {
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         uri?.let {
-            Log.d("CreateCarScreen", "Picked file URI: $it")
             viewModel.addCarImage(it.toString())
         }
     }
@@ -56,23 +55,23 @@ fun CreateCarScreen(backStack: NavBackStack<NavKey>) {
 
         Spacer(Modifier.height(24.dp))
 
-        RmcTextField(state.brand, "Brand", viewModel::onBrandChanged)
+        RmcTextField(state.brand, "Brand", viewModel.updateState { value -> copy(brand = value) })
 
         Spacer(Modifier.height(16.dp))
 
-        RmcTextField(state.model, "Model", viewModel::onModelChanged)
+        RmcTextField(state.model, "Model", viewModel.updateState { value -> copy(model = value) })
 
         Spacer(Modifier.height(16.dp))
 
-        RmcTextField(state.model, "Model Year", viewModel::onModelYearChanged)
+        RmcTextField(state.modelYear, "Model Year", viewModel.updateState { value -> copy(modelYear = value) })
 
         Spacer(Modifier.height(16.dp))
 
-        RmcTextField(state.licensePlate, "License Plate", viewModel::onLicensePlateChanged)
+        RmcTextField(state.licensePlate, "LicensePlate", viewModel.updateState { value -> copy(licensePlate = value) })
 
         Spacer(Modifier.height(16.dp))
 
-        RmcTextField(state.mileage, "Mileage", viewModel::onMileageChanged)
+        RmcTextField(state.mileage, "Mileage", viewModel.updateState { value -> copy(mileage = value) })
 
         Spacer(Modifier.height(20.dp))
 
@@ -80,7 +79,7 @@ fun CreateCarScreen(backStack: NavBackStack<NavKey>) {
             value = state.fuelType,
             placeholder = "Fuel type",
             options = FuelType.entries,
-            onSelect = viewModel::onFuelChanged
+            onSelect = viewModel.updateState { value -> copy(fuelType = value) }
         )
 
         Spacer(Modifier.height(16.dp))
@@ -89,7 +88,7 @@ fun CreateCarScreen(backStack: NavBackStack<NavKey>) {
             value = state.bodyType,
             placeholder = "Body Type",
             options = BodyType.entries,
-            onSelect = viewModel::onBodyChanged
+            onSelect = viewModel.updateState { value -> copy(bodyType = value) }
         )
 
         Spacer(Modifier.height(20.dp))
@@ -138,6 +137,11 @@ fun CreateCarScreen(backStack: NavBackStack<NavKey>) {
 
         RmcPrimaryButton("Create Car") {
             viewModel.createCar()
+        }
+
+        state.error?.let {
+            Spacer(Modifier.height(16.dp))
+            Text(it, color = RmcColors.Error)
         }
     }
 }
