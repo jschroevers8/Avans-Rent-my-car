@@ -21,7 +21,7 @@ abstract class BaseViewModel<S : BaseUiState>(
         _uiState = uiState.update(value)
     }
 
-    fun <T : Any> T.validate(setError: (String) -> Unit): Boolean {
+    fun <T : BaseUiState> T.validate(setError: (String) -> Unit): Boolean {
         val kClass = this::class
         for (property in kClass.memberProperties) {
             val value = property.call(this)

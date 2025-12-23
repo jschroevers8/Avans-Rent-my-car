@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.general.components
+package rmc.frontend.presentation.advertisement.overview.homepage.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -22,7 +22,6 @@ fun BannerCar() {
             .fillMaxWidth()
             .background(Color.DarkGray, RoundedCornerShape(16.dp))
     ) {
-        // Banner image
         Image(
             painter = painterResource(id = R.drawable.banner),
             contentDescription = "Banner",

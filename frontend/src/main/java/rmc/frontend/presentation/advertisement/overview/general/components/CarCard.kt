@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.framework.components
+package rmc.frontend.presentation.advertisement.overview.general.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -19,12 +19,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.painterResource
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import rmc.frontend.data.remote.advertisement.AdvertisementResponse
 import rmc.frontend.R
 import rmc.frontend.plugins.navigation.Screen
+import rmc.frontend.presentation.advertisement.overview.general.uistates.AdvertisementUiState
 
 @Composable
-fun CarCard(ad: AdvertisementResponse, backStack: NavBackStack<NavKey>) {
+fun CarCard(ad: AdvertisementUiState, backStack: NavBackStack<NavKey>) {
     Card(
         modifier = Modifier
             .width(182.dp)
@@ -36,7 +36,6 @@ fun CarCard(ad: AdvertisementResponse, backStack: NavBackStack<NavKey>) {
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column {
-            // Auto afbeelding
             Image(
                 painter = painterResource(id = R.drawable.supra), // tijdelijk placeholder
                 contentDescription = ad.car.model,
@@ -47,14 +46,12 @@ fun CarCard(ad: AdvertisementResponse, backStack: NavBackStack<NavKey>) {
                     .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
             )
 
-            // Tekstgedeelte met achtergrondkleur
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Color(0xFF2C2C2C))
                     .padding(8.dp)
             ) {
-                // Brand + bouwjaar
                 Text(
                     text = "${ad.car.brand} ${ad.car.model} ${ad.car.modelYear}",
                     fontWeight = FontWeight.Bold,
@@ -64,7 +61,6 @@ fun CarCard(ad: AdvertisementResponse, backStack: NavBackStack<NavKey>) {
 
                 Spacer(Modifier.height(4.dp))
 
-                // Prijs per dag
                 Text(
                     text = "$${ad.price} / day",
                     fontWeight = FontWeight.SemiBold,

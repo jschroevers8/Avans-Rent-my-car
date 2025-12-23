@@ -20,17 +20,14 @@ fun ShowAdvertisementScreen(
     advertisementId: Int,
 ) {
     val viewModel: ShowAdvertisementViewModel = koinViewModel()
-
-    val advertisement = viewModel.advertisement.collectAsState()
-    val loading = viewModel.loading.collectAsState()
-    val error = viewModel.error.collectAsState()
+    val state = viewModel.uiState
 
     LaunchedEffect(advertisementId) {
         viewModel.loadAdvertisement(advertisementId)
     }
 
     when {
-        loading.value -> {
+        state.loading -> {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
@@ -39,18 +36,18 @@ fun ShowAdvertisementScreen(
             }
         }
 
-        error.value != null -> {
+        state.error != null -> {
             Text(
-                text = error.value!!,
+                text = state.error,
                 color = Color.Red,
                 modifier = Modifier.padding(16.dp)
             )
         }
 
-        advertisement.value != null -> {
+        state.advertisement != null -> {
             ShowAdvertisementContent(
                 backStack = backStack,
-                advertisement = advertisement.value!!
+                advertisement = state.advertisement
             )
         }
     }

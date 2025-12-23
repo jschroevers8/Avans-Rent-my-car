@@ -20,16 +20,14 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import org.koin.androidx.compose.koinViewModel
+import rmc.frontend.presentation.advertisement.overview.general.components.CarCard
+import rmc.frontend.presentation.advertisement.overview.general.components.FilterChip
 import rmc.frontend.presentation.framework.BottomNavigationBar
-import rmc.frontend.presentation.framework.components.CarCard
-import rmc.frontend.presentation.framework.components.FilterChip
 
 @Composable
 fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
     val viewModel: AvailableAdvertisementsViewModel = koinViewModel()
-    val ads = viewModel.ads
-    val loading = viewModel.loading
-    val error = viewModel.error
+    val state = viewModel.uiState
 
     Scaffold(
         bottomBar = {
@@ -88,7 +86,7 @@ fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
             Spacer(Modifier.height(10.dp))
 
             when {
-                loading -> {
+                state.loading -> {
                     Box(
                         Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center
@@ -97,9 +95,9 @@ fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
                     }
                 }
 
-                error != null -> {
+                state.error != null -> {
                     Text(
-                        "Error: $error",
+                        "Error: ${state.error}",
                         color = Color.Red,
                         modifier = Modifier.padding(16.dp)
                     )
@@ -114,8 +112,8 @@ fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         content = {
-                            items(ads) { ad ->
-                                CarCard(ad, backStack)
+                            items(state.advertisements) { advertisement ->
+                                CarCard(advertisement, backStack)
                             }
                         }
                     )

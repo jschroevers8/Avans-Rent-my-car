@@ -9,7 +9,7 @@ import rmc.frontend.presentation.advertisement.overview.show.ShowAdvertisementVi
 import rmc.frontend.presentation.advertisement.overview.AvailableAdvertisementsViewModel
 import rmc.frontend.presentation.car.create.CreateCarViewModel
 import rmc.frontend.presentation.framework.camera.CameraService
-import rmc.frontend.presentation.general.homepage.HomepageViewModel
+import rmc.frontend.presentation.advertisement.overview.homepage.HomepageViewModel
 import rmc.frontend.presentation.user.account.AccountViewModel
 import rmc.frontend.presentation.user.login.LoginViewModel
 import rmc.frontend.presentation.user.signup.SignupViewModel

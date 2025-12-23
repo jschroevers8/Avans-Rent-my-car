@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.framework.components
+package rmc.frontend.presentation.framework.components.text
 
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.runtime.Composable

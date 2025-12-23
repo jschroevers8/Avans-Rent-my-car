@@ -18,15 +18,15 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import rmc.frontend.R
-import rmc.frontend.data.remote.advertisement.AdvertisementResponse
-import rmc.frontend.presentation.framework.components.RmcPrimaryButton
+import rmc.frontend.presentation.advertisement.overview.general.uistates.AdvertisementUiState
+import rmc.frontend.presentation.framework.components.button.RmcPrimaryButton
 import rmc.frontend.presentation.framework.components.RmcScreen
 import rmc.frontend.presentation.framework.datetime.formatDate
 
 @Composable
 fun ShowAdvertisementContent(
     backStack: NavBackStack<NavKey>,
-    advertisement: AdvertisementResponse
+    advertisement: AdvertisementUiState
 ) {
     RmcScreen(backStack = backStack) {
         Image(

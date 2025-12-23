@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.general.homepage
+package rmc.frontend.presentation.advertisement.overview.homepage
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -20,19 +20,16 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import org.koin.androidx.compose.koinViewModel
-import rmc.frontend.presentation.general.components.BannerCar
+import rmc.frontend.presentation.advertisement.overview.homepage.components.BannerCar
 import rmc.frontend.presentation.framework.BottomNavigationBar
-import rmc.frontend.presentation.framework.components.CarCard
-import rmc.frontend.presentation.general.components.CategoriesRow
-import rmc.frontend.presentation.framework.components.FilterChip
+import rmc.frontend.presentation.advertisement.overview.general.components.CarCard
+import rmc.frontend.presentation.advertisement.overview.homepage.components.CategoriesRow
+import rmc.frontend.presentation.advertisement.overview.general.components.FilterChip
 
 @Composable
 fun HomePageScreen(backStack: NavBackStack<NavKey>) {
     val viewModel: HomepageViewModel = koinViewModel()
-
-    val ads = viewModel.ads
-    val loading = viewModel.loading
-    val error = viewModel.error
+    val state = viewModel.uiState
 
     Scaffold(
         bottomBar = {
@@ -49,7 +46,6 @@ fun HomePageScreen(backStack: NavBackStack<NavKey>) {
         ) {
             Spacer(Modifier.height(20.dp))
 
-            // Search bar
             TextField(
                 value = "",
                 onValueChange = {},
@@ -68,7 +64,6 @@ fun HomePageScreen(backStack: NavBackStack<NavKey>) {
                 shape = RoundedCornerShape(14.dp)
             )
 
-            // Filters
             Row(
                 Modifier.padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -79,13 +74,9 @@ fun HomePageScreen(backStack: NavBackStack<NavKey>) {
             }
 
             Spacer(Modifier.height(10.dp))
-
             BannerCar()
-
             Spacer(Modifier.height(10.dp))
-
             CategoriesRow()
-
             Spacer(Modifier.height(30.dp))
 
             Text(
@@ -99,7 +90,7 @@ fun HomePageScreen(backStack: NavBackStack<NavKey>) {
             Spacer(Modifier.height(10.dp))
 
             when {
-                loading -> {
+                state.loading -> {
                     Box(
                         Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center
@@ -108,9 +99,9 @@ fun HomePageScreen(backStack: NavBackStack<NavKey>) {
                     }
                 }
 
-                error != null -> {
+                state.error != null -> {
                     Text(
-                        "Error: $error",
+                        "Error: ${state.error}",
                         color = Color.Red,
                         modifier = Modifier.padding(16.dp)
                     )
@@ -118,15 +109,15 @@ fun HomePageScreen(backStack: NavBackStack<NavKey>) {
 
                 else -> {
                     LazyVerticalGrid(
-                        columns = GridCells.Fixed(2), // 2 auto’s per rij
+                        columns = GridCells.Fixed(2),
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(horizontal = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         content = {
-                            items(ads) { ad ->
-                                CarCard(ad, backStack)
+                            items(state.advertisements) { advertisement ->
+                                CarCard(advertisement, backStack)
                             }
                         }
                     )
