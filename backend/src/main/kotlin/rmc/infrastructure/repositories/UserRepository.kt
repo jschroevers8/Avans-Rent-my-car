@@ -14,6 +14,7 @@ import rmc.domain.valueobjects.user.PhoneNumber
 import rmc.domain.valueobjects.user.UserId
 import rmc.infrastructure.hydrators.hydrateUserEntity
 import rmc.infrastructure.tables.AddressTable
+import rmc.infrastructure.tables.RenterRequestTable
 import rmc.infrastructure.tables.UserAddressTable
 import rmc.infrastructure.tables.UserTable
 
@@ -42,6 +43,12 @@ class UserRepository : UserRepositoryInterface {
                         )
                     }
 
+            val existing =
+                RenterRequestTable
+                    .selectAll()
+                    .where { RenterRequestTable.userId eq userId.value }
+                    .singleOrNull()
+
             UserEntity(
                 id = UserId(userRow[UserTable.id]),
                 userType = userRow[UserTable.userType],
@@ -52,6 +59,7 @@ class UserRepository : UserRepositoryInterface {
                 phone = PhoneNumber(userRow[UserTable.phone]),
                 userPoints = userRow[UserTable.userPoints],
                 addresses = addresses,
+                renterRightsRequested = existing != null,
             )
         }
 

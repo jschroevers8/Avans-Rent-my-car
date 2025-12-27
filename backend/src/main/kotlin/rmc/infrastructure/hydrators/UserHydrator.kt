@@ -18,4 +18,5 @@ fun ResultRow.hydrateUserEntity(): UserEntity =
         lastName = this[UserTable.lastName],
         phone = PhoneNumber(this[UserTable.phone]),
         userPoints = this[UserTable.userPoints],
+        renterRightsRequested = false,
     )

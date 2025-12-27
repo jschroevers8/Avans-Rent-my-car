@@ -1,5 +1,7 @@
 package rmc.frontend.presentation.user.address
 
+import rmc.frontend.data.remote.user.CreateAddressRequest
+import rmc.frontend.data.remote.user.CreateUser
 import rmc.frontend.presentation.framework.viewmodel.BaseViewModel
 import rmc.frontend.repositories.UserRepository
 
@@ -19,13 +21,15 @@ class AddressViewModel(
                     return@launchWithErrorHandling
                 }
 
-//                userRepository.saveAddress(
-//                    city = uiState.city,
-//                    street = uiState.street,
-//                    houseNumber = houseNumberInt,
-//                    subHouseNumber = uiState.subHouseNumber,
-//                    postalCode = uiState.postalCode
-//                )
+                val address = CreateAddressRequest(
+                    city = uiState.city,
+                    street = uiState.street,
+                    houseNumber = houseNumberInt,
+                    subHouseNumber = uiState.subHouseNumber,
+                    postalCode = uiState.postalCode
+                )
+
+                userRepository.createAddress(address = address)
 
                 onAddressSaved?.invoke()
             }

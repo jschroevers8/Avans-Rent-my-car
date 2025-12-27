@@ -14,4 +14,5 @@ data class UserResponse(
     val lastName: String,
     val phone: String,
     val userPoints: Int,
+    val renterRightsRequested: Boolean,
 )

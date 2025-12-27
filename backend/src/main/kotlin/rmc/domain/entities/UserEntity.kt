@@ -17,6 +17,7 @@ data class UserEntity(
     val phone: PhoneNumber,
     val userPoints: Int,
     val addresses: List<AddressEntity> = emptyList(),
+    val renterRightsRequested: Boolean,
 ) {
     fun ensureRenter() {
         if (this.userType != UserType.RENTER) {

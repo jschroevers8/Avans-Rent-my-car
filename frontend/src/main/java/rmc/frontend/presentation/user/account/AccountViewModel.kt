@@ -18,11 +18,14 @@ class AccountViewModel(
     fun loadUser() {
         launchWithErrorHandling {
             val fetchedUser = userRepository.getUser()
+
             _uiState = uiState.copy(
                 firstName = fetchedUser.firstName,
                 lastName = fetchedUser.lastName,
                 email = fetchedUser.email,
                 phone = fetchedUser.phone,
+                userType = fetchedUser.userType,
+                renterRightsRequested = fetchedUser.renterRightsRequested,
                 userPoints = fetchedUser.userPoints
             )
         }
@@ -32,6 +35,14 @@ class AccountViewModel(
         launchWithErrorHandling {
             authManager.clearAuthToken()
             onLogoutSuccess?.invoke()
+        }
+    }
+
+    fun requestRenterRoll() {
+        launchWithErrorHandling {
+            userRepository.requestRenter()
+
+            loadUser()
         }
     }
 

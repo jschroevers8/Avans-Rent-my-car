@@ -22,5 +22,6 @@ class UserFactory {
             lastName = lastName,
             phone = PhoneNumber(phone),
             userPoints = 0,
+            renterRightsRequested = false,
         )
 }
