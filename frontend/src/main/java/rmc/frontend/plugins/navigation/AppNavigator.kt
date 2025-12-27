@@ -19,6 +19,7 @@ import rmc.frontend.presentation.advertisement.overview.homepage.HomePageScreen
 import rmc.frontend.presentation.user.notification.NotificationScreen
 import rmc.frontend.presentation.user.login.LoginScreen
 import rmc.frontend.presentation.advertisement.overview.show.ShowAdvertisementScreen
+import rmc.frontend.presentation.user.address.AddressScreen
 import rmc.frontend.presentation.user.signup.SignupScreen
 
 @Composable
@@ -57,6 +58,7 @@ fun AppNavigator() {
                     is Screen.ShowAdvertisement -> ShowAdvertisementScreen(backStack, screen.advertisementId)
                     is Screen.CreateCar -> CreateCarScreen(backStack)
                     is Screen.Account -> AccountScreen(backStack)
+                    is Screen.Address -> AddressScreen(backStack)
                     is Screen.Notification -> NotificationScreen(backStack)
                     is Screen.CreateDashboard -> CreateDashboardScreen(backStack)
                     is Screen.Advertisement -> CreateAdvertisementScreen(backStack)
