@@ -40,6 +40,10 @@ sealed class Screen(val requiresAuth: Boolean = false) : NavKey {
     object CreateDashboard : Screen(requiresAuth = true)
 
     @Serializable
+    @SerialName("personalCars")
+    object PersonalCars : Screen(requiresAuth = true)
+
+    @Serializable
     @SerialName("create_car")
     object CreateCar : Screen(requiresAuth = true)
 
