@@ -4,6 +4,7 @@ import org.koin.core.module.dsl.*
 import org.koin.dsl.module
 import rmc.frontend.data.local.AuthManager
 import rmc.frontend.data.remote.KtorApi
+import rmc.frontend.presentation.admin.renterrequests.AdminRenterRequestsViewModel
 import rmc.frontend.presentation.advertisement.create.CreateAdvertisementViewModel
 import rmc.frontend.presentation.advertisement.overview.show.ShowAdvertisementViewModel
 import rmc.frontend.presentation.advertisement.overview.AvailableAdvertisementsViewModel
@@ -35,4 +36,5 @@ val appModule = module {
     viewModel { AddressViewModel(get()) }
     viewModel { LoginViewModel(get(), get()) }
     viewModel { ShowAdvertisementViewModel(get()) }
+    viewModel { AdminRenterRequestsViewModel(get()) }
 }

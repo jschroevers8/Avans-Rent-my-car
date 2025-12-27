@@ -14,4 +14,5 @@ fun UserEntity.toResponse() =
         lastName = lastName,
         phone = phone.toString(),
         userPoints = userPoints,
+        renterRightsRequested = renterRightsRequested,
     )
