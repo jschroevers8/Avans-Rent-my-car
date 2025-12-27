@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.dashboard.create.personalcars
+package rmc.frontend.presentation.car.personal
 
 import rmc.frontend.data.remote.car.CarResponse
 import rmc.frontend.presentation.framework.viewmodel.BaseViewModel

@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.car.create
+package rmc.frontend.presentation.car.personal.edit
 
 import rmc.frontend.data.remote.car.BodyType
 import rmc.frontend.data.remote.car.FuelType

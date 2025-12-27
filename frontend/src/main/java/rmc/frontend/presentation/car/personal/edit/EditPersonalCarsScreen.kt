@@ -20,6 +20,7 @@ import org.koin.androidx.compose.koinViewModel
 import rmc.frontend.data.remote.car.BodyType
 import rmc.frontend.data.remote.car.FuelType
 import rmc.frontend.plugins.navigation.Screen
+import rmc.frontend.presentation.car.personal.edit.EditPersonalCarsViewModel
 import rmc.frontend.presentation.framework.camera.rememberCameraController
 import rmc.frontend.presentation.framework.components.button.RmcPrimaryButton
 import rmc.frontend.presentation.framework.components.RmcScreen

@@ -1,6 +1,7 @@
-package rmc.frontend.presentation.dashboard.create.personalcars
+package rmc.frontend.presentation.car.personal
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -11,11 +12,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import org.koin.androidx.compose.koinViewModel
+import rmc.frontend.plugins.navigation.Screen
 import rmc.frontend.presentation.framework.BottomNavigationBar
 
 @Composable
@@ -44,7 +47,7 @@ fun PersonalCarsScreen(backStack: NavBackStack<NavKey>) {
                 color = Color.White,
                 fontSize = 16.sp,
                 modifier = Modifier.padding(start = 16.dp),
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                fontWeight = FontWeight.Bold
             )
 
             Spacer(Modifier.height(10.dp))
@@ -80,6 +83,7 @@ fun PersonalCarsScreen(backStack: NavBackStack<NavKey>) {
                                 Card(
                                     modifier = Modifier
                                         .fillMaxWidth()
+                                        .clickable{ backStack.add(Screen.EditPersonalCar(car.id!!)) }
                                         .background(Color(0xFF2C2C2C), RoundedCornerShape(14.dp)),
                                     colors = CardDefaults.cardColors(containerColor = Color(0xFF2C2C2C)),
                                     shape = RoundedCornerShape(14.dp)
