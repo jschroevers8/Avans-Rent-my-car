@@ -11,6 +11,8 @@ import rmc.frontend.presentation.advertisement.overview.AvailableAdvertisementsV
 import rmc.frontend.presentation.car.create.CreateCarViewModel
 import rmc.frontend.presentation.framework.camera.CameraService
 import rmc.frontend.presentation.advertisement.overview.homepage.HomepageViewModel
+import rmc.frontend.presentation.car.personal.PersonalCarsViewModel
+import rmc.frontend.presentation.car.personal.edit.EditPersonalCarsViewModel
 import rmc.frontend.presentation.user.account.AccountViewModel
 import rmc.frontend.presentation.user.address.AddressViewModel
 import rmc.frontend.presentation.user.login.LoginViewModel
@@ -30,11 +32,13 @@ val appModule = module {
     viewModel { CreateAdvertisementViewModel(get(), get(), get()) }
     viewModel { AvailableAdvertisementsViewModel(get()) }
     viewModel { CreateCarViewModel(get()) }
+    viewModel { PersonalCarsViewModel(get()) }
     viewModel { AccountViewModel(get(), get()) }
     viewModel { HomepageViewModel(get()) }
     viewModel { SignupViewModel(get()) }
     viewModel { AddressViewModel(get()) }
     viewModel { LoginViewModel(get(), get()) }
     viewModel { ShowAdvertisementViewModel(get()) }
+    viewModel { EditPersonalCarsViewModel(get()) }
     viewModel { AdminRenterRequestsViewModel(get()) }
 }

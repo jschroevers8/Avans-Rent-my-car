@@ -6,9 +6,9 @@ import rmc.frontend.data.remote.car.CarImageResponse
 @Serializable
 data class CarResponse(
     val id: Int? = null,
-    val fuelType: String,
+    val fuelType: FuelType,
     val userId: Int,
-    val bodyType: String,
+    val bodyType: BodyType,
     val brand: String,
     val model: String,
     val modelYear: String,
