@@ -1,11 +1,7 @@
 package rmc.frontend.repositories
 
-import io.ktor.client.call.body
-import io.ktor.client.request.post
-import io.ktor.client.request.setBody
-import io.ktor.http.ContentType.Application.Json
-import io.ktor.http.contentType
 import rmc.frontend.data.remote.KtorApi
+import rmc.frontend.data.remote.user.CreateAddressRequest
 import rmc.frontend.data.remote.user.CreateUser
 import rmc.frontend.data.remote.user.LoginRequest
 import rmc.frontend.data.remote.user.LoginResponse
@@ -26,7 +22,23 @@ class UserRepository(
         return api.post("$baseUrl/signup", user)
     }
 
+    suspend fun requestRenter() {
+        return api.postWithoutBody("$baseUrl/user/request-renter")
+    }
+
     suspend fun getUser(): UserResponse {
         return api.get("$baseUrl/user")
+    }
+
+    suspend fun createAddress(address: CreateAddressRequest) {
+        return api.post("$baseUrl/user/address/create", address)
+    }
+
+    suspend fun getRenterRequests(): List<UserResponse> {
+        return api.get("$baseUrl/admin/renter-requests")
+    }
+
+    suspend fun acceptRenterRequest(id: Int) {
+        return api.postWithoutBody("$baseUrl/admin/renter-requests/$id/approve")
     }
 }

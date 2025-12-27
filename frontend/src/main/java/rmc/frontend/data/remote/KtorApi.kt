@@ -56,6 +56,22 @@ class KtorApi(val authManager: AuthManager) {
         return response.body()
     }
 
+    suspend inline fun <reified T> postWithoutBody(url: String): T {
+        val token = authManager.authTokenFlow.first()
+
+        val response = client.post(url) {
+            if (token != null) {
+                header("Authorization", "Bearer $token")
+            }
+        }
+
+        if (response.status == HttpStatusCode.Unauthorized) {
+            throw CancellationException()
+        }
+
+        return response.body()
+    }
+
     suspend inline fun <reified T, reified R> post(url: String, body: R): T {
         val token = authManager.authTokenFlow.first()
 

@@ -10,6 +10,7 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import rmc.frontend.data.local.AuthManager
+import rmc.frontend.presentation.admin.renterrequests.AdminRenterRequestsScreen
 import rmc.frontend.presentation.user.account.AccountScreen
 import rmc.frontend.presentation.advertisement.overview.AvailableAdvertisementsScreen
 import rmc.frontend.presentation.advertisement.create.CreateAdvertisementScreen
@@ -66,6 +67,7 @@ fun AppNavigator() {
                     is Screen.CreateDashboard -> CreateDashboardScreen(backStack)
                     is Screen.Advertisement -> CreateAdvertisementScreen(backStack)
                     is Screen.EditPersonalCar -> EditPersonalCarScreen(backStack, screen.carId)
+                    is Screen.AdminRenterRequests -> AdminRenterRequestsScreen(backStack)
                 }
             }
         }
