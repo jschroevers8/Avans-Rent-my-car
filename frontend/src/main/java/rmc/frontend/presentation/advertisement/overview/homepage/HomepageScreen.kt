@@ -47,8 +47,8 @@ fun HomePageScreen(backStack: NavBackStack<NavKey>) {
             Spacer(Modifier.height(20.dp))
 
             TextField(
-                value = "",
-                onValueChange = {},
+                value = state.searchQuery,
+                onValueChange = { viewModel.onSearchQueryChanged(it) },
                 placeholder = { Text("Search") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 colors = TextFieldDefaults.colors(
@@ -76,7 +76,7 @@ fun HomePageScreen(backStack: NavBackStack<NavKey>) {
             Spacer(Modifier.height(10.dp))
             BannerCar()
             Spacer(Modifier.height(10.dp))
-            CategoriesRow()
+            CategoriesRow(onCategoryClick = { category -> viewModel.onSearchQueryChanged(category) })
             Spacer(Modifier.height(30.dp))
 
             Text(

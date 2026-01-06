@@ -2,6 +2,7 @@ package rmc.frontend.presentation.advertisement.overview.homepage.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -18,7 +19,7 @@ import androidx.compose.ui.unit.sp
 import rmc.frontend.R
 
 @Composable
-fun CategoriesRow() {
+fun CategoriesRow(onCategoryClick: (String) -> Unit) {
     val categories = listOf(
         "Hatchback" to R.drawable.hatchback,
         "Coupe" to R.drawable.coupe,
@@ -48,7 +49,8 @@ fun CategoriesRow() {
             items(categories) { (cat, icon) ->
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier.clickable { onCategoryClick(cat) }
                 ) {
                     Box(
                         modifier = Modifier
