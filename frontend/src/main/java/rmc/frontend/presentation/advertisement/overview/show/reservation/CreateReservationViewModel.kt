@@ -1,6 +1,6 @@
 package rmc.frontend.presentation.advertisement.reserve
 
-import rmc.frontend.data.remote.reservation.CreateReservation
+import rmc.frontend.data.remote.rental.CreateReservation
 import rmc.frontend.presentation.framework.viewmodel.BaseViewModel
 import rmc.frontend.repositories.ReservationRepository
 
@@ -25,8 +25,8 @@ class CreateReservationViewModel(
             try {
                 val reservation = CreateReservation(
                     advertisementId = uiState.advertisementId.toInt(),
-                    startDate = uiState.pickUpDate,
-                    endDate = uiState.returningDate
+                    pickUpDate = uiState.pickUpDate,
+                    returningDate = uiState.returningDate
                 )
 
                 reservationRepository.createReservation(reservation)
