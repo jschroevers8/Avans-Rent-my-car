@@ -2,6 +2,9 @@
 ktor = "3.3.2"
 agp = "8.11.2"
 kotlin = "2.2.21"
+animationCore = "1.10.0"
+[libraries]
+androidx-compose-animation-core = { group = "androidx.compose.animation", name = "animation-core", version.ref = "animationCore" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

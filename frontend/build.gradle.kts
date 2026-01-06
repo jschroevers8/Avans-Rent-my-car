@@ -69,10 +69,14 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation("org.jetbrains.kotlin:kotlin-reflect:2.2.21")
 
+    implementation("org.maplibre.compose:maplibre-compose:0.12.1")
+    implementation("org.maplibre.compose:maplibre-compose-material3:0.12.1")
+
     // Compose / Material
     implementation("com.google.android.material:material:1.13.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
+    implementation(libs.androidx.compose.animation.core)
 
     // Testing
     testImplementation("junit:junit:4.13.2")

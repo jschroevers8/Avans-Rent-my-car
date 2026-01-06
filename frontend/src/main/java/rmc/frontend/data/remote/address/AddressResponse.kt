@@ -11,3 +11,7 @@ data class AddressResponse(
     val subHouseNumber: String?,
     val postalCode: String,
 )
+
+
+fun AddressResponse.toSingleLine(): String =
+    "$street $houseNumber, $postalCode $city Nederland"
