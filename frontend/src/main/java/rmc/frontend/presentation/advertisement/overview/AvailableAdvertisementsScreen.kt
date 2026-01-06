@@ -46,8 +46,8 @@ fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
 
             // Search bar
             TextField(
-                value = "",
-                onValueChange = {},
+                value = state.searchQuery,
+                onValueChange = { viewModel.onSearchQueryChanged(it) },
                 placeholder = { Text("Search") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 colors = TextFieldDefaults.colors(
