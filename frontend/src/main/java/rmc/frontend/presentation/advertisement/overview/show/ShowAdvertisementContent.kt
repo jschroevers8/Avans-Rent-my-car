@@ -18,7 +18,9 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import rmc.frontend.R
+import rmc.frontend.data.remote.address.toSingleLine
 import rmc.frontend.presentation.advertisement.overview.general.uistates.AdvertisementUiState
+import rmc.frontend.presentation.advertisement.overview.show.map.MapScreen
 import rmc.frontend.presentation.framework.components.button.RmcPrimaryButton
 import rmc.frontend.presentation.framework.components.RmcScreen
 import rmc.frontend.presentation.framework.datetime.formatDate
@@ -29,10 +31,8 @@ fun ShowAdvertisementContent(
     advertisement: AdvertisementUiState
 ) {
     RmcScreen(backStack = backStack) {
-        Image(
-            painter = painterResource(id = R.drawable.map), // tijdelijk placeholder
-            contentDescription = "Map placeholder",
-            contentScale = ContentScale.Crop,
+        MapScreen(
+            address = advertisement.address,
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
