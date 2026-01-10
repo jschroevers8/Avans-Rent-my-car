@@ -58,6 +58,11 @@ sealed class Screen(val requiresAuth: Boolean = false) : NavKey {
     @Serializable
     @SerialName("edit_advertisement")
     data class EditPersonalCar(val carId: Int) : Screen()
+
     @SerialName("admin_renter_requests")
     object AdminRenterRequests : Screen(requiresAuth = true)
+
+    @Serializable
+    @SerialName("create_reservation")
+    data class CreateReservation(val advertisementId: Int) : Screen()
 }

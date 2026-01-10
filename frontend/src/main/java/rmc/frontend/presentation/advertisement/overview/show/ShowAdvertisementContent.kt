@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import rmc.frontend.R
+import rmc.frontend.plugins.navigation.Screen
 import rmc.frontend.presentation.advertisement.overview.general.uistates.AdvertisementUiState
 import rmc.frontend.presentation.framework.components.button.RmcPrimaryButton
 import rmc.frontend.presentation.framework.components.RmcScreen
@@ -26,7 +27,8 @@ import rmc.frontend.presentation.framework.datetime.formatDate
 @Composable
 fun ShowAdvertisementContent(
     backStack: NavBackStack<NavKey>,
-    advertisement: AdvertisementUiState
+    advertisement: AdvertisementUiState,
+    isLoggedIn: Boolean
 ) {
     RmcScreen(backStack = backStack) {
         Image(
@@ -88,10 +90,12 @@ fun ShowAdvertisementContent(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                RmcPrimaryButton("Selecteer / Reserveer", onClick = {/* Reserveer actie */  })
+                if (isLoggedIn) {
+                    RmcPrimaryButton("Selecteer / Reserveer", onClick = { backStack.add(Screen.CreateReservation(advertisement.id))  })
+                }
 
                 Spacer(modifier = Modifier.height(24.dp))
             }
         }
     }
-    }
+}

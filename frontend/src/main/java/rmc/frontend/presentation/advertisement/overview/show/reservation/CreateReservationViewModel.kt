@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.advertisement.reserve
+package rmc.frontend.presentation.advertisement.overview.show.reservation
 
 import rmc.frontend.data.remote.rental.CreateReservation
 import rmc.frontend.presentation.framework.viewmodel.BaseViewModel
@@ -10,23 +10,13 @@ class CreateReservationViewModel(
 
     var onSuccess: (() -> Unit)? = null
 
-    fun createReservation() {
-        if (uiState.pickUpDate.isBlank() || uiState.returningDate.isBlank()) {
-            setError("Pick-up and returning dates are required")
-            return
-        }
-
-        if (uiState.advertisementId.isBlank()) {
-            setError("Advertisement ID is required")
-            return
-        }
-
+    fun createReservation(advertisementId: Int) {
         launchWithErrorHandling {
             try {
                 val reservation = CreateReservation(
-                    advertisementId = uiState.advertisementId.toInt(),
-                    pickUpDate = uiState.pickUpDate,
-                    returningDate = uiState.returningDate
+                    advertisementId = advertisementId,
+                    pickUpDate = "${uiState.pickUpDate}T00:00:00",
+                    returningDate = "${uiState.returningDate}T00:00:00",
                 )
 
                 reservationRepository.createReservation(reservation)
@@ -36,18 +26,6 @@ class CreateReservationViewModel(
                 setError(e.message ?: "Reservation creation failed")
             }
         }
-    }
-
-    fun updateAdvertisement(adId: String) {
-        _uiState = uiState.copy(advertisementId = adId)
-    }
-
-    fun updatePickUpDate(date: String) {
-        _uiState = uiState.copy(pickUpDate = date)
-    }
-
-    fun updateReturningDate(date: String) {
-        _uiState = uiState.copy(returningDate = date)
     }
 
     override fun setLoading(value: Boolean) {

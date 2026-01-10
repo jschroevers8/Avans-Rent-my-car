@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.advertisement.reserve
+package rmc.frontend.presentation.advertisement.overview.show.reservation
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -12,15 +12,13 @@ import rmc.frontend.plugins.navigation.Screen
 import rmc.frontend.presentation.framework.components.button.RmcPrimaryButton
 import rmc.frontend.presentation.framework.components.RmcScreen
 import rmc.frontend.presentation.framework.components.input.DatePickerField
-import rmc.frontend.presentation.framework.components.input.RmcTextField
 import rmc.frontend.presentation.framework.components.text.HeaderText
 import rmc.frontend.presentation.framework.theme.RmcColors
 import java.text.SimpleDateFormat
 import java.util.*
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CreateReservationScreen(backStack: NavBackStack<NavKey>) {
+fun CreateReservationScreen(backStack: NavBackStack<NavKey>, advertisementId: Int) {
     val viewModel: CreateReservationViewModel = koinViewModel()
     val state = viewModel.uiState
 
@@ -33,18 +31,12 @@ fun CreateReservationScreen(backStack: NavBackStack<NavKey>) {
 
         Spacer(Modifier.height(24.dp))
 
-        RmcTextField(
-            value = state.advertisementId,
-            label = "Advertisement ID",
-            onValueChange = viewModel.updateAdvertisement
-        )
-
         Spacer(Modifier.height(16.dp))
 
         DatePickerField(
             text = state.pickUpDate,
-            placeholder = "Select Pick-up Date",
-            onDateSelected = viewModel.updatePickUpDate,
+            placeholder = "Select Available From",
+            onDateSelected = viewModel.updateState { value -> copy(pickUpDate = value) },
             dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
         )
 
@@ -53,14 +45,14 @@ fun CreateReservationScreen(backStack: NavBackStack<NavKey>) {
         DatePickerField(
             text = state.returningDate,
             placeholder = "Select Returning Date",
-            onDateSelected = viewModel.updateReturningDate,
+            onDateSelected = viewModel.updateState { value -> copy(returningDate = value) },
             dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
         )
 
         Spacer(Modifier.height(32.dp))
 
         RmcPrimaryButton("Create Reservation") {
-            viewModel.createReservation()
+            viewModel.createReservation(advertisementId)
         }
 
         state.error?.let {
