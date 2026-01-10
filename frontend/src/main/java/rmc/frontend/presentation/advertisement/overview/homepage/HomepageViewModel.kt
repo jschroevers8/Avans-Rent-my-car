@@ -9,8 +9,23 @@ class HomepageViewModel(
     private val advertisementRepository: AdvertisementRepository,
 ) : BaseViewModel<HomepageUiState>(HomepageUiState()) {
 
+    private var allAdvertisements: List<AdvertisementUiState> = emptyList()
+
     init {
         loadAdvertisements()
+    }
+
+    fun onSearchQueryChanged(query: String) {
+        val filteredList = if (query.isBlank()) {
+            allAdvertisements
+        } else {
+            allAdvertisements.filter {
+                it.car.brand.contains(query, ignoreCase = true) ||
+                it.car.model.contains(query, ignoreCase = true) ||
+                it.car.bodyType.toString().contains(query, ignoreCase = true)
+            }
+        }
+        _uiState = uiState.copy(searchQuery = query, advertisements = filteredList)
     }
 
     fun loadAdvertisements() {
@@ -26,6 +41,7 @@ class HomepageViewModel(
                     car = ad.car
                 )
             }
+            allAdvertisements = adsUiState
             _uiState = uiState.copy(advertisements = adsUiState)
         }
     }
