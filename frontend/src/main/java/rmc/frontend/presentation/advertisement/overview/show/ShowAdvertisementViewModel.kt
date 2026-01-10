@@ -1,5 +1,9 @@
 package rmc.frontend.presentation.advertisement.overview.show
 
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import rmc.frontend.data.local.AuthManager
 import rmc.frontend.data.remote.advertisement.AdvertisementResponse
 import rmc.frontend.presentation.advertisement.overview.general.uistates.AdvertisementUiState
 import rmc.frontend.presentation.framework.viewmodel.BaseViewModel
@@ -7,7 +11,14 @@ import rmc.frontend.repositories.AdvertisementRepository
 
 class ShowAdvertisementViewModel(
     private val advertisementRepository: AdvertisementRepository,
+    private val authManager: AuthManager
 ) : BaseViewModel<ShowAdvertisementUiState>(ShowAdvertisementUiState()) {
+
+    init {
+        authManager.authTokenFlow.onEach { token ->
+            _uiState = uiState.copy(isLoggedIn = token != null)
+        }.launchIn(viewModelScope)
+    }
 
     fun loadAdvertisement(advertisementId: Int) {
         launchWithErrorHandling {
