@@ -1,9 +1,9 @@
-package rmc.frontend.presentation.advertisement.overview.show.reservation
+package rmc.frontend.presentation.rental.create
 
 import rmc.frontend.presentation.framework.annotations.Required
 import rmc.frontend.presentation.framework.viewmodel.BaseUiState
 
-data class CreateReservationUiState(
+data class CreateRentalUiState(
     @Required("Pick up date must be selected")
     val pickUpDate: String = "",
 

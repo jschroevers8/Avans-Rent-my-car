@@ -87,6 +87,9 @@ class KtorApi(val authManager: AuthManager) {
             throw CancellationException()
         }
 
+        println("test")
+        println(response.toString())
+
         return response.body()
     }
 

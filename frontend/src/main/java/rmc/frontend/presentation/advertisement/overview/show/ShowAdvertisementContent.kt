@@ -11,12 +11,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import rmc.frontend.R
 import rmc.frontend.plugins.navigation.Screen
 import rmc.frontend.data.remote.address.toSingleLine
@@ -32,6 +36,8 @@ fun ShowAdvertisementContent(
     advertisement: AdvertisementUiState,
     isLoggedIn: Boolean
 ) {
+    val context = LocalContext.current;
+
     RmcScreen(backStack = backStack) {
         MapScreen(
             address = advertisement.address,
@@ -46,20 +52,42 @@ fun ShowAdvertisementContent(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.supra), // tijdelijk placeholder
-                contentDescription = "Auto afbeelding",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(200.dp)
-                    .padding(8.dp)
-                    .border(
-                        width = 2.dp,
-                        color = Color.Black,
-                        shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp)
-                    )
-            )
+            if (! advertisement.car.carImages.isEmpty()) {
+                AsyncImage(
+                    model = ImageRequest.Builder(context)
+                        .data(advertisement.car.carImages[0].image.toUri())
+                        .crossfade(true)
+                        .build(),
+                    contentDescription = "Car image",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(200.dp)
+                        .padding(8.dp)
+                        .border(
+                            width = 2.dp,
+                            color = Color.Black,
+                            shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp)
+                        ),
+                    placeholder = painterResource(R.drawable.no_car_image),
+                    error = painterResource(R.drawable.no_car_image),
+                )
+            } else {
+                Image(
+                    painter = painterResource(R.drawable.no_car_image),
+                    contentDescription = "No image",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(200.dp)
+                        .padding(8.dp)
+                        .border(
+                            width = 2.dp,
+                            color = Color.Black,
+                            shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp)
+                        )
+                )
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 

@@ -1,25 +1,25 @@
-package rmc.frontend.presentation.advertisement.overview.show.reservation
+package rmc.frontend.presentation.rental.create
 
-import rmc.frontend.data.remote.rental.CreateReservation
+import rmc.frontend.data.remote.rental.CreateRental
 import rmc.frontend.presentation.framework.viewmodel.BaseViewModel
-import rmc.frontend.repositories.ReservationRepository
+import rmc.frontend.repositories.RentalRepository
 
-class CreateReservationViewModel(
-    private val reservationRepository: ReservationRepository
-) : BaseViewModel<CreateReservationUiState>(CreateReservationUiState()) {
+class CreateRentalViewModel(
+    private val reservationRepository: RentalRepository
+) : BaseViewModel<CreateRentalUiState>(CreateRentalUiState()) {
 
     var onSuccess: (() -> Unit)? = null
 
     fun createReservation(advertisementId: Int) {
         launchWithErrorHandling {
             try {
-                val reservation = CreateReservation(
+                val reservation = CreateRental(
                     advertisementId = advertisementId,
                     pickUpDate = "${uiState.pickUpDate}T00:00:00",
                     returningDate = "${uiState.returningDate}T00:00:00",
                 )
 
-                reservationRepository.createReservation(reservation)
+                reservationRepository.createRental(reservation)
                 onSuccess?.invoke()
 
             } catch (e: Exception) {

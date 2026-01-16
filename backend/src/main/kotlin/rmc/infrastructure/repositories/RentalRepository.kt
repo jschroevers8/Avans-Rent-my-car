@@ -8,6 +8,7 @@ import rmc.domain.entities.RentalStatus
 import rmc.domain.repositories.RentalRepositoryInterface
 import rmc.domain.valueobjects.advertisement.AdvertisementId
 import rmc.domain.valueobjects.rental.RentalId
+import rmc.domain.valueobjects.user.UserId
 import rmc.infrastructure.hydrators.hydrateRentalEntity
 import rmc.infrastructure.tables.RentalTable
 
@@ -26,6 +27,14 @@ class RentalRepository : RentalRepositoryInterface {
             RentalTable
                 .selectAll()
                 .where { RentalTable.advertisementId eq advertisementId.value }
+                .map { it.hydrateRentalEntity() }
+        }
+
+    override fun findAllByUserId(userId: UserId): List<RentalEntity> =
+        transaction {
+            RentalTable
+                .selectAll()
+                .where { RentalTable.userId eq userId.value }
                 .map { it.hydrateRentalEntity() }
         }
 

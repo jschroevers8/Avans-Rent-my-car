@@ -11,23 +11,26 @@ import rmc.frontend.presentation.advertisement.overview.AvailableAdvertisementsV
 import rmc.frontend.presentation.car.create.CreateCarViewModel
 import rmc.frontend.presentation.framework.camera.CameraService
 import rmc.frontend.presentation.advertisement.overview.homepage.HomepageViewModel
-import rmc.frontend.presentation.advertisement.overview.show.reservation.CreateReservationViewModel
+import rmc.frontend.presentation.rental.create.CreateRentalViewModel
 import rmc.frontend.presentation.car.personal.PersonalCarsViewModel
 import rmc.frontend.presentation.car.personal.edit.EditPersonalCarsViewModel
+import rmc.frontend.presentation.rental.myrentals.MyRentalsViewModel
+import rmc.frontend.presentation.rentaltrip.register.RegisterTripUiState
+import rmc.frontend.presentation.rentaltrip.register.RegisterTripViewModel
 import rmc.frontend.presentation.user.account.AccountViewModel
 import rmc.frontend.presentation.user.address.AddressViewModel
 import rmc.frontend.presentation.user.login.LoginViewModel
 import rmc.frontend.presentation.user.signup.SignupViewModel
 import rmc.frontend.repositories.AdvertisementRepository
 import rmc.frontend.repositories.CarRepository
-import rmc.frontend.repositories.ReservationRepository
+import rmc.frontend.repositories.RentalRepository
 import rmc.frontend.repositories.UserRepository
 
 val appModule = module {
     single { UserRepository(get()) }
     single { AdvertisementRepository(get()) }
     single { CarRepository(get()) }
-    single { ReservationRepository(get()) }
+    single { RentalRepository(get()) }
     single { KtorApi(get()) }
     single { AuthManager(get ()) }
     single { CameraService(get()) }
@@ -44,5 +47,7 @@ val appModule = module {
     viewModel { ShowAdvertisementViewModel(get(), get()) }
     viewModel { EditPersonalCarsViewModel(get()) }
     viewModel { AdminRenterRequestsViewModel(get()) }
-    viewModel { CreateReservationViewModel(get()) }
+    viewModel { CreateRentalViewModel(get()) }
+    viewModel { MyRentalsViewModel(get()) }
+    viewModel { RegisterTripViewModel(get()) }
 }

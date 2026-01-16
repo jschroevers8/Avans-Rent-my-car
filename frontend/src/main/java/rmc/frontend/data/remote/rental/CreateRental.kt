@@ -3,7 +3,7 @@ package rmc.frontend.data.remote.rental
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class CreateReservation(
+data class CreateRental(
     val advertisementId: Int,
     val pickUpDate: String,
     val returningDate: String,

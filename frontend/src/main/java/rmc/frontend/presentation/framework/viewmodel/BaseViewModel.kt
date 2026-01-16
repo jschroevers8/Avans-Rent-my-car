@@ -51,8 +51,6 @@ abstract class BaseViewModel<S : BaseUiState>(
                 setLoading(true)
                 block()
             } catch (e: Exception) {
-                println("test")
-                println(e)
                 setError("Something went wrong")
             } finally {
                 setLoading(false)

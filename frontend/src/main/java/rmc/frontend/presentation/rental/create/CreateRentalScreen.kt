@@ -1,4 +1,4 @@
-package rmc.frontend.presentation.advertisement.overview.show.reservation
+package rmc.frontend.presentation.rental.create
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -19,7 +19,7 @@ import java.util.*
 
 @Composable
 fun CreateReservationScreen(backStack: NavBackStack<NavKey>, advertisementId: Int) {
-    val viewModel: CreateReservationViewModel = koinViewModel()
+    val viewModel: CreateRentalViewModel = koinViewModel()
     val state = viewModel.uiState
 
     viewModel.onSuccess = {
