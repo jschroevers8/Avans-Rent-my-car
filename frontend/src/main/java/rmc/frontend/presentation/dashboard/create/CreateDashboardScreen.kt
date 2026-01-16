@@ -27,9 +27,5 @@ fun CreateDashboardScreen(backStack: NavBackStack<NavKey>) {
         Spacer(Modifier.height(16.dp))
 
         RmcSecondaryButton("Create a Advertisement") { backStack.add(Screen.Advertisement) }
-
-        Spacer(Modifier.height(16.dp))
-
-        RmcSecondaryButton("Show all Cars") { backStack.add(Screen.PersonalCars) }
     }
 }

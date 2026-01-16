@@ -151,6 +151,20 @@ fun AccountScreen(backStack: NavBackStack<NavKey>) {
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 6.dp)
                 .background(Color(0xFF2C2C2C), RoundedCornerShape(14.dp))
+                .clickable { backStack.add(Screen.MyRentals) }
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(imageVector = Icons.Default.Receipt, contentDescription = null, tint = Color.White)
+            Spacer(Modifier.width(16.dp))
+            Text("My rentals", color = Color.White, fontSize = 15.sp)
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .background(Color(0xFF2C2C2C), RoundedCornerShape(14.dp))
                 .clickable { }
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically

@@ -10,21 +10,26 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.res.painterResource
+import androidx.core.net.toUri
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import rmc.frontend.R
 import rmc.frontend.plugins.navigation.Screen
 import rmc.frontend.presentation.advertisement.overview.general.uistates.AdvertisementUiState
 
 @Composable
 fun CarCard(ad: AdvertisementUiState, backStack: NavBackStack<NavKey>) {
+    val context = LocalContext.current;
+
     Card(
         modifier = Modifier
             .width(182.dp)
@@ -36,15 +41,30 @@ fun CarCard(ad: AdvertisementUiState, backStack: NavBackStack<NavKey>) {
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column {
-            Image(
-                painter = painterResource(id = R.drawable.supra), // tijdelijk placeholder
-                contentDescription = ad.car.model,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .height(100.dp)
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
-            )
+            if (! ad.car.carImages.isEmpty()) {
+                AsyncImage(
+                    model = ImageRequest.Builder(context)
+                        .data(ad.car.carImages[0].image.toUri())
+                        .crossfade(true)
+                        .build(),
+                    contentDescription = "Car image",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .height(100.dp)
+                        .fillMaxWidth(),
+                    placeholder = painterResource(R.drawable.no_car_image),
+                    error = painterResource(R.drawable.no_car_image)
+                )
+            } else {
+                Image(
+                    painter = painterResource(R.drawable.no_car_image),
+                    contentDescription = "No image",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .height(100.dp)
+                        .fillMaxWidth()
+                )
+            }
 
             Column(
                 modifier = Modifier
@@ -71,3 +91,4 @@ fun CarCard(ad: AdvertisementUiState, backStack: NavBackStack<NavKey>) {
         }
     }
 }
+

@@ -22,6 +22,7 @@ import rmc.application.usecases.car.UpdateCarUsecase
 import rmc.application.usecases.rental.ApproveRentalUsecase
 import rmc.application.usecases.rental.CancelRentalUsecase
 import rmc.application.usecases.rental.GetRentalUsecase
+import rmc.application.usecases.rental.GetUserRentalsUsecase
 import rmc.application.usecases.rental.RentAdvertisementUsecase
 import rmc.application.usecases.rentaltrip.RegisterRentalTripUsecase
 import rmc.application.usecases.user.ApproveRenterRightsUsecase
@@ -72,6 +73,7 @@ import rmc.presentation.routes.car.updateCarRoute
 import rmc.presentation.routes.rental.approveRentalRoute
 import rmc.presentation.routes.rental.cancelRentalRoute
 import rmc.presentation.routes.rental.getRentalRoute
+import rmc.presentation.routes.rental.getUserRentalsRoute
 import rmc.presentation.routes.rental.rentAdvertisementRoute
 import rmc.presentation.routes.rentaltrip.registerRentalTripRoute
 import rmc.presentation.routes.user.approveRenterRoute
@@ -145,6 +147,7 @@ fun Application.configureRouting() {
         RentAdvertisementUsecase(rentalRepository, userRepository, advertisementRepository, rentalAvailabilityValidator, rentalFactory)
     val registerRentalTripUsecase = RegisterRentalTripUsecase(rentalTripRepository, rentalRepository, rentalTripFactory)
     val getRentalUsecase = GetRentalUsecase(rentalRepository, rentalTripRepository)
+    val getUserRentalsUsecase = GetUserRentalsUsecase(rentalRepository, rentalTripRepository)
     val cancelRentalUsecase = CancelRentalUsecase(rentalRepository)
     val approveRentalUsecase = ApproveRentalUsecase(rentalRepository)
     val deleteAdvertisementUsecase = DeleteAdvertisementUsecase(advertisementRepository, carRepository, rentalRepository)
@@ -181,6 +184,7 @@ fun Application.configureRouting() {
             rentAdvertisementRoute(rentAdvertisementUsecase)
             registerRentalTripRoute(registerRentalTripUsecase)
             getRentalRoute(getRentalUsecase)
+            getUserRentalsRoute(getUserRentalsUsecase)
             cancelRentalRoute(cancelRentalUsecase)
             approveRentalRoute(approveRentalUsecase)
             deleteAdvertisementRoute(deleteAdvertisementUsecase)

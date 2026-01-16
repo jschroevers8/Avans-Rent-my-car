@@ -65,4 +65,8 @@ sealed class Screen(val requiresAuth: Boolean = false) : NavKey {
     @Serializable
     @SerialName("create_reservation")
     data class CreateReservation(val advertisementId: Int) : Screen()
+
+    @Serializable
+    @SerialName("my_rentals")
+    object MyRentals : Screen(requiresAuth = true)
 }

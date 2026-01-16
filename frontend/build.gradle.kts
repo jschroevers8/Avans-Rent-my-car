@@ -68,6 +68,7 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.5.0")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation("org.jetbrains.kotlin:kotlin-reflect:2.2.21")
+    implementation("io.coil-kt:coil-compose:2.5.0")
 
     implementation("org.maplibre.compose:maplibre-compose:0.12.1")
     implementation("org.maplibre.compose:maplibre-compose-material3:0.12.1")
