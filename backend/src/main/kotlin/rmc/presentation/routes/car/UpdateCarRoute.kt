@@ -10,10 +10,10 @@ import rmc.presentation.dto.car.UpdateCar
 import rmc.presentation.mappers.toResponse
 
 fun Route.updateCarRoute(updateCarUsecase: UpdateCarUsecase) {
-    put("/car/update/{id}") {
+    post("/car/update/{id}") {
         val carId =
             call.parameters["id"]?.toIntOrNull()
-                ?: return@put call.respond(HttpStatusCode.BadRequest, "Invalid or missing id parameter")
+                ?: return@post call.respond(HttpStatusCode.BadRequest, "Invalid or missing id parameter")
 
         val carRequest = call.receive<UpdateCar>()
         val requestWithId = carRequest.copy(id = carId)

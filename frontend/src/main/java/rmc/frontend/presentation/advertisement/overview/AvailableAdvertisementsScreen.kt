@@ -50,7 +50,6 @@ fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
         ) {
             Spacer(Modifier.height(20.dp))
 
-            // Search bar
             TextField(
                 value = state.searchQuery,
                 onValueChange = { viewModel.onSearchQueryChanged(it) },
@@ -71,7 +70,6 @@ fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
                 shape = RoundedCornerShape(14.dp)
             )
 
-            // Filters
             Row(
                 Modifier.padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -113,7 +111,7 @@ fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
 
                 else -> {
                     LazyVerticalGrid(
-                        columns = GridCells.Fixed(2), // 2 auto’s per rij
+                        columns = GridCells.Fixed(2),
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(horizontal = 16.dp),

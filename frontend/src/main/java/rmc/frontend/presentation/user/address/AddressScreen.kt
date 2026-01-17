@@ -17,7 +17,7 @@ import rmc.frontend.presentation.user.components.RmcLogoHeader
 @Composable
 fun AddressScreen(
     backStack: NavBackStack<NavKey>,
-    previousScreen: NavKey? = null // default null
+    previousScreen: NavKey? = null
 ) {
     val viewModel: AddressViewModel = koinViewModel()
     val state = viewModel.uiState

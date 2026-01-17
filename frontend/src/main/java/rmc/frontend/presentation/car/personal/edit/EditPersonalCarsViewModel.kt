@@ -1,5 +1,6 @@
 package rmc.frontend.presentation.car.personal.edit
 
+import androidx.compose.runtime.mutableStateListOf
 import rmc.frontend.data.remote.car.CarResponse
 import rmc.frontend.data.remote.car.CreateCarImage
 import rmc.frontend.data.remote.car.UpdateCar
@@ -14,10 +15,15 @@ class EditPersonalCarsViewModel(
 
     var onSuccess: (() -> Unit)? = null
 
+    var carImages = mutableStateListOf<CreateCarImage>()
+        private set
+
     fun addCarImage(image: String) {
         _uiState = uiState.copy(
             carImages = uiState.carImages + image
         )
+
+        carImages.add(CreateCarImage(image = image))
     }
 
     fun loadCar(carId: Int) {
@@ -37,11 +43,12 @@ class EditPersonalCarsViewModel(
         }
     }
 
-    fun updateCar() {
+    fun updateCar(carId: Int) {
         if (uiState.validate(::setError)) {
             launchWithErrorHandling {
                 try {
                     val car = UpdateCar(
+                        id = carId,
                         brand = uiState.brand,
                         model = uiState.model,
                         modelYear = uiState.modelYear,
@@ -50,12 +57,13 @@ class EditPersonalCarsViewModel(
                         fuelType = uiState.fuelType,
                         bodyType = uiState.bodyType,
                         createdStamp = LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME),
-                        carImages = uiState.carImages.map { CreateCarImage(it) },
+                        carImages = carImages.toList(),
                     )
 
 
                     carRepository.updateCar(car)
                     onSuccess?.invoke()
+                    resetState()
                 } catch (e: Exception) {
                     setError(e.message ?: "Updating car failed")
                 }
