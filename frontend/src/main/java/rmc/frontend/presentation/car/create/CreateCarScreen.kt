@@ -12,11 +12,17 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import org.koin.androidx.compose.koinViewModel
+import rmc.frontend.R
 import rmc.frontend.data.remote.car.BodyType
 import rmc.frontend.data.remote.car.FuelType
 import rmc.frontend.plugins.navigation.Screen
@@ -33,17 +39,10 @@ import rmc.frontend.presentation.framework.theme.RmcColors
 fun CreateCarScreen(backStack: NavBackStack<NavKey>) {
     val viewModel: CreateCarViewModel = koinViewModel()
     val state = viewModel.uiState
+    val context = LocalContext.current;
 
     viewModel.onSuccess = {
         backStack.add(Screen.AvailableAdvertisements)
-    }
-
-    val filePickerLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.GetContent()
-    ) { uri: Uri? ->
-        uri?.let {
-            viewModel.addCarImage(it.toString())
-        }
     }
 
     val openCamera = rememberCameraController { uri ->
@@ -75,36 +74,30 @@ fun CreateCarScreen(backStack: NavBackStack<NavKey>) {
 
         Spacer(Modifier.height(20.dp))
 
-        SelectDropdownField(
-            value = state.fuelType,
-            placeholder = "Fuel type",
-            options = FuelType.entries,
-            onSelect = viewModel.updateState { value -> copy(fuelType = value) }
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            SelectDropdownField(
+                value = state.fuelType,
+                placeholder = "Fuel type",
+                options = FuelType.entries,
+                modifier = Modifier.weight(1f),
+                onSelect = viewModel.updateState { value -> copy(fuelType = value) }
+            )
 
-        Spacer(Modifier.height(16.dp))
-
-        SelectDropdownField(
-            value = state.bodyType,
-            placeholder = "Body Type",
-            options = BodyType.entries,
-            onSelect = viewModel.updateState { value -> copy(bodyType = value) }
-        )
+            SelectDropdownField(
+                value = state.bodyType,
+                placeholder = "Body Type",
+                options = BodyType.entries,
+                modifier = Modifier.weight(1f),
+                onSelect = viewModel.updateState { value -> copy(bodyType = value) }
+            )
+        }
 
         Spacer(Modifier.height(20.dp))
 
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Button(
-                onClick = { filePickerLauncher.launch("image/*") },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2C2C2C)),
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier
-                    .weight(1f)
-                    .height(55.dp)
-            ) {
-                Text("Upload Photo", color = Color.White)
-            }
-
             Button(
                 onClick = openCamera,
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2C2C2C)),
@@ -121,13 +114,19 @@ fun CreateCarScreen(backStack: NavBackStack<NavKey>) {
 
         if (viewModel.carImages.isNotEmpty()) {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(viewModel.carImages.map {  }) { image ->
+                items(viewModel.carImages) { carImage ->
                     AsyncImage(
-                        model = image,
-                        contentDescription = null,
+                        model = ImageRequest.Builder(context)
+                            .data(carImage.image)
+                            .crossfade(true)
+                            .build(),
+                        contentDescription = "Car image",
+                        contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(100.dp)
-                            .background(Color.DarkGray, RoundedCornerShape(8.dp))
+                            .padding(end = 8.dp),
+                        placeholder = painterResource(R.drawable.no_car_image),
+                        error = painterResource(R.drawable.no_car_image)
                     )
                 }
             }

@@ -3,6 +3,8 @@ package rmc.frontend.presentation.advertisement.overview.show
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -50,28 +52,34 @@ fun ShowAdvertisementContent(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
         ) {
-            if (! advertisement.car.carImages.isEmpty()) {
-                AsyncImage(
-                    model = ImageRequest.Builder(context)
-                        .data(advertisement.car.carImages[0].image.toUri())
-                        .crossfade(true)
-                        .build(),
-                    contentDescription = "Car image",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(200.dp)
-                        .padding(8.dp)
-                        .border(
-                            width = 2.dp,
-                            color = Color.Black,
-                            shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp)
-                        ),
-                    placeholder = painterResource(R.drawable.no_car_image),
-                    error = painterResource(R.drawable.no_car_image),
-                )
+            if (advertisement.car.carImages.isNotEmpty()) {
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(advertisement.car.carImages) { carImage ->
+                        AsyncImage(
+                            model = ImageRequest.Builder(context)
+                                .data(carImage.image)
+                                .crossfade(true)
+                                .build(),
+                            contentDescription = "Car image",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillParentMaxWidth()
+                                .height(200.dp)
+                                .padding(8.dp)
+                                .border(
+                                    width = 2.dp,
+                                    color = Color.Black,
+                                    shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp)
+                                ),
+                            placeholder = painterResource(R.drawable.no_car_image),
+                            error = painterResource(R.drawable.no_car_image),
+                        )
+                    }
+                }
             } else {
                 Image(
                     painter = painterResource(R.drawable.no_car_image),

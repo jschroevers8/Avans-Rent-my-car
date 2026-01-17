@@ -29,6 +29,10 @@ fun CreateAdvertisementScreen(backStack: NavBackStack<NavKey>) {
         backStack.add(Screen.AvailableAdvertisements)
     }
 
+    LaunchedEffect(Unit) {
+        viewModel.loadInitialData()
+    }
+
     RmcScreen(backStack = backStack) {
         HeaderText("Create Advertisement")
 

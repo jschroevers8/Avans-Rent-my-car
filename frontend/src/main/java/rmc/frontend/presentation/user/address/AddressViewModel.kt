@@ -30,8 +30,8 @@ class AddressViewModel(
                 )
 
                 userRepository.createAddress(address = address)
-
                 onAddressSaved?.invoke()
+                resetState()
             }
         }
     }

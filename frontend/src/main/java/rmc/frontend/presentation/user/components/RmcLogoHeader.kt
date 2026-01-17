@@ -10,7 +10,7 @@ import rmc.frontend.R
 
 @Composable
 fun RmcLogoHeader(spacingBottom: Int = 40) {
-    Spacer(Modifier.height(60.dp))
+    Spacer(Modifier.height(30.dp))
 
     Image(
         painter = painterResource(R.drawable.logo),

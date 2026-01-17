@@ -8,10 +8,6 @@ class PersonalCarsViewModel(
     private val carRepository: CarRepository,
 ) : BaseViewModel<PersonalCarsUiState>(PersonalCarsUiState()) {
 
-    init {
-        loadPersonalCars()
-    }
-
     fun loadPersonalCars() {
         launchWithErrorHandling {
             val fetchedCars: List<CarResponse> = carRepository.getPersonalCars()

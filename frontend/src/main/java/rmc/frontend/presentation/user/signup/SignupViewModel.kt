@@ -24,6 +24,7 @@ class SignupViewModel(
 
                     userRepository.signupUser(user)
                     onSuccess?.invoke()
+                    resetState()
                 } catch (e: Exception) {
                     setError(e.message ?: "Signup failed")
                 }

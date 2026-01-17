@@ -11,10 +11,6 @@ class AccountViewModel(
 
     var onLogoutSuccess: (() -> Unit)? = null
 
-    init {
-        loadUser()
-    }
-
     fun loadUser() {
         launchWithErrorHandling {
             val fetchedUser = userRepository.getUser()

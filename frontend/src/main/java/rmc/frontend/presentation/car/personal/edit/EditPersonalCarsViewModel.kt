@@ -1,9 +1,6 @@
 package rmc.frontend.presentation.car.personal.edit
 
-import androidx.compose.runtime.mutableStateListOf
-import rmc.frontend.data.remote.advertisement.CreateAdvertisement
 import rmc.frontend.data.remote.car.CarResponse
-import rmc.frontend.data.remote.car.CreateCar
 import rmc.frontend.data.remote.car.CreateCarImage
 import rmc.frontend.data.remote.car.UpdateCar
 import rmc.frontend.presentation.framework.viewmodel.BaseViewModel
@@ -17,11 +14,10 @@ class EditPersonalCarsViewModel(
 
     var onSuccess: (() -> Unit)? = null
 
-    var carImages = mutableStateListOf<CreateCarImage>()
-        private set
-
     fun addCarImage(image: String) {
-        carImages.add(CreateCarImage(image = image))
+        _uiState = uiState.copy(
+            carImages = uiState.carImages + image
+        )
     }
 
     fun loadCar(carId: Int) {
@@ -38,8 +34,6 @@ class EditPersonalCarsViewModel(
                 bodyType = fetchedCar.bodyType,
                 carImages = fetchedCar.carImages.map { it.image }
             )
-
-            carImages.clear()
         }
     }
 
@@ -56,7 +50,7 @@ class EditPersonalCarsViewModel(
                         fuelType = uiState.fuelType,
                         bodyType = uiState.bodyType,
                         createdStamp = LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME),
-                        carImages = carImages.toList(),
+                        carImages = uiState.carImages.map { CreateCarImage(it) },
                     )
 
 
