@@ -155,7 +155,7 @@ fun EditPersonalCarScreen(
         Spacer(Modifier.height(32.dp))
 
         RmcPrimaryButton("Save Changes") {
-            viewModel.updateCar()
+            viewModel.updateCar(carId)
         }
 
         state.error?.let {

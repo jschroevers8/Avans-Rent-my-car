@@ -24,7 +24,9 @@ class CarRepository(
     }
 
     suspend fun updateCar(car: UpdateCar): CarResponse {
-        return api.post("$baseUrl/car/create", car)
+        val carId = car.id
+
+        return api.post("$baseUrl/car/update/$carId", car)
     }
 
     suspend fun getPersonalCars(): List<CarResponse> {
