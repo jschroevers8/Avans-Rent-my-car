@@ -11,10 +11,6 @@ class AvailableAdvertisementsViewModel(
 
     private var allAdvertisements: List<AdvertisementUiState> = emptyList()
 
-    init {
-        loadAdvertisements()
-    }
-
     fun onSearchQueryChanged(query: String) {
         val filteredList = if (query.isBlank()) {
             allAdvertisements

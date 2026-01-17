@@ -39,6 +39,7 @@ class CreateCarViewModel(
 
                     carRepository.createCar(car)
                     onSuccess?.invoke()
+                    resetState()
                 } catch (e: Exception) {
                     setError(e.message ?: "Create car failed")
                 }

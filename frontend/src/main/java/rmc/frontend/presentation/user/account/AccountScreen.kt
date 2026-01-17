@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +39,10 @@ fun AccountScreen(backStack: NavBackStack<NavKey>) {
 
     viewModel.onLogoutSuccess = {
         backStack.add(Screen.Homepage)
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.loadUser()
     }
 
     RmcScreen(backStack = backStack) {
@@ -137,7 +142,7 @@ fun AccountScreen(backStack: NavBackStack<NavKey>) {
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 6.dp)
                 .background(Color(0xFF2C2C2C), RoundedCornerShape(14.dp))
-                .clickable { }
+                .clickable { backStack.add(Screen.PersonalCars) }
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

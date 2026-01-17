@@ -22,7 +22,7 @@ import rmc.frontend.presentation.user.login.LoginScreen
 import rmc.frontend.presentation.advertisement.overview.show.ShowAdvertisementScreen
 import rmc.frontend.presentation.rental.create.CreateReservationScreen
 import rmc.frontend.presentation.rental.myrentals.MyRentalsScreen
-import rmc.frontend.presentation.car.create.EditPersonalCarScreen
+import rmc.frontend.presentation.car.personal.edit.EditPersonalCarScreen
 import rmc.frontend.presentation.car.personal.PersonalCarsScreen
 import rmc.frontend.presentation.user.address.AddressScreen
 import rmc.frontend.presentation.user.signup.SignupScreen

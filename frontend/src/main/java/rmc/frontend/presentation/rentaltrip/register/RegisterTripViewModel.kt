@@ -22,6 +22,7 @@ class RegisterTripViewModel(
 
             rentalRepository.registerRentalTrip(trip)
             onSuccess?.invoke()
+            resetState()
         }
     }
 

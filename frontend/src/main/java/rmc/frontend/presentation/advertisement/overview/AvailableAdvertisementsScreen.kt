@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,6 +30,10 @@ fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
     val viewModel: AvailableAdvertisementsViewModel = koinViewModel()
     val state = viewModel.uiState
 
+    LaunchedEffect(Unit) {
+        viewModel.loadAdvertisements()
+    }
+
     Scaffold(
         bottomBar = {
             BottomNavigationBar(backStack = backStack) { selectedScreen ->
@@ -40,6 +45,7 @@ fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
         Column(
             Modifier
                 .fillMaxSize()
+                .padding(padding)
                 .background(Color(0xFF1F1F1F))
         ) {
             Spacer(Modifier.height(20.dp))
@@ -54,7 +60,9 @@ fun AvailableAdvertisementsScreen(backStack: NavBackStack<NavKey>) {
                     focusedContainerColor = Color(0xFF2C2C2C),
                     unfocusedContainerColor = Color(0xFF2C2C2C),
                     unfocusedIndicatorColor = Color.Transparent,
-                    focusedIndicatorColor = Color.Transparent
+                    focusedIndicatorColor = Color.Transparent,
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White
                 ),
                 modifier = Modifier
                     .fillMaxWidth()

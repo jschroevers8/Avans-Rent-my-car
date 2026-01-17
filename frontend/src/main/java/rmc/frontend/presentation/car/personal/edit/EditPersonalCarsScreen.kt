@@ -1,9 +1,8 @@
-package rmc.frontend.presentation.car.create
+package rmc.frontend.presentation.car.personal.edit
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -12,15 +11,19 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import org.koin.androidx.compose.koinViewModel
+import rmc.frontend.R
 import rmc.frontend.data.remote.car.BodyType
 import rmc.frontend.data.remote.car.FuelType
 import rmc.frontend.plugins.navigation.Screen
-import rmc.frontend.presentation.car.personal.edit.EditPersonalCarsViewModel
 import rmc.frontend.presentation.framework.camera.rememberCameraController
 import rmc.frontend.presentation.framework.components.button.RmcPrimaryButton
 import rmc.frontend.presentation.framework.components.RmcScreen
@@ -37,6 +40,7 @@ fun EditPersonalCarScreen(
 ) {
     val viewModel: EditPersonalCarsViewModel = koinViewModel()
     val state = viewModel.uiState
+    val context = LocalContext.current;
 
     LaunchedEffect(carId) {
         viewModel.loadCar(carId)
@@ -44,12 +48,6 @@ fun EditPersonalCarScreen(
 
     viewModel.onSuccess = {
         backStack.add(Screen.AvailableAdvertisements)
-    }
-
-    val filePickerLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.GetContent()
-    ) { uri: Uri? ->
-        uri?.let { viewModel.addCarImage(it.toString()) }
     }
 
     val openCamera = rememberCameraController { uri ->
@@ -60,7 +58,6 @@ fun EditPersonalCarScreen(
         HeaderText("Edit your Car")
         Spacer(Modifier.height(24.dp))
 
-        // Brand
         RmcTextField(
             value = state.brand,
             placeholder = "Brand",
@@ -69,7 +66,6 @@ fun EditPersonalCarScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // Model
         RmcTextField(
             value = state.model,
             placeholder = "Model",
@@ -78,7 +74,6 @@ fun EditPersonalCarScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // Model Year
         RmcTextField(
             value = state.modelYear,
             placeholder = "Model Year",
@@ -87,7 +82,6 @@ fun EditPersonalCarScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // License Plate
         RmcTextField(
             value = state.licensePlate,
             placeholder = "License Plate",
@@ -96,7 +90,6 @@ fun EditPersonalCarScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // Mileage
         RmcTextField(
             value = state.mileage,
             placeholder = "Mileage",
@@ -105,35 +98,30 @@ fun EditPersonalCarScreen(
 
         Spacer(Modifier.height(20.dp))
 
-        // Fuel Type
-        SelectDropdownField(
-            value = state.fuelType,
-            placeholder = "Fuel type",
-            options = FuelType.entries,
-            onSelect = viewModel.updateState { copy(fuelType = it) }
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            SelectDropdownField(
+                value = state.fuelType,
+                placeholder = "Fuel type",
+                options = FuelType.entries,
+                modifier = Modifier.weight(1f),
+                onSelect = viewModel.updateState { value -> copy(fuelType = value) }
+            )
 
-        Spacer(Modifier.height(16.dp))
-
-        // Body Type
-        SelectDropdownField(
-            value = state.bodyType,
-            placeholder = "Body Type",
-            options = BodyType.entries,
-            onSelect = viewModel.updateState { copy(bodyType = it) }
-        )
+            SelectDropdownField(
+                value = state.bodyType,
+                placeholder = "Body Type",
+                options = BodyType.entries,
+                modifier = Modifier.weight(1f),
+                onSelect = viewModel.updateState { value -> copy(bodyType = value) }
+            )
+        }
 
         Spacer(Modifier.height(20.dp))
 
-        // Upload / Camera Buttons
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Button(
-                onClick = { filePickerLauncher.launch("image/*") },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2C2C2C)),
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.weight(1f).height(55.dp)
-            ) { Text("Upload Photo", color = Color.White) }
-
             Button(
                 onClick = openCamera,
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2C2C2C)),
@@ -146,13 +134,19 @@ fun EditPersonalCarScreen(
 
         if (state.carImages.isNotEmpty()) {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(state.carImages) { image ->
+                items(state.carImages) { carImage ->
                     AsyncImage(
-                        model = image,
-                        contentDescription = null,
+                        model = ImageRequest.Builder(context)
+                            .data(carImage)
+                            .crossfade(true)
+                            .build(),
+                        contentDescription = "Car image",
+                        contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(100.dp)
-                            .background(Color.DarkGray, RoundedCornerShape(8.dp))
+                            .padding(end = 8.dp),
+                        placeholder = painterResource(R.drawable.no_car_image),
+                        error = painterResource(R.drawable.no_car_image)
                     )
                 }
             }

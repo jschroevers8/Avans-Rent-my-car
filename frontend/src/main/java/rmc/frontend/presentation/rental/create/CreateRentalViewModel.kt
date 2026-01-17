@@ -21,7 +21,7 @@ class CreateRentalViewModel(
 
                 reservationRepository.createRental(reservation)
                 onSuccess?.invoke()
-
+                resetState()
             } catch (e: Exception) {
                 setError(e.message ?: "Reservation creation failed")
             }

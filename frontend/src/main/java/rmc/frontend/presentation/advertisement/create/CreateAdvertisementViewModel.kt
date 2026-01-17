@@ -20,11 +20,7 @@ class CreateAdvertisementViewModel(
 ) : BaseViewModel<CreateAdvertisementUiState>(CreateAdvertisementUiState()) {
     var onSuccess: (() -> Unit)? = null
 
-    init {
-        loadInitialData()
-    }
-
-    private fun loadInitialData() {
+    fun loadInitialData() {
         viewModelScope.launch {
             setLoading(true)
             try {
@@ -57,6 +53,7 @@ class CreateAdvertisementViewModel(
 
                     advertisementRepository.createAdvertisement(advertisement)
                     onSuccess?.invoke()
+                    resetState()
                 } catch (e: Exception) {
                     setError(e.message ?: "Advertisement creation failed")
                 }

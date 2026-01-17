@@ -26,13 +26,17 @@ fun MyRentalsScreen(backStack: NavBackStack<NavKey>) {
     val rentalsViewModel: MyRentalsViewModel = koinViewModel()
     val rentalsState = rentalsViewModel.uiState
 
+    LaunchedEffect(Unit) {
+        rentalsViewModel.loadRentals()
+    }
+
     var selectedRentalId by remember { mutableStateOf<Int?>(null) }
 
     RmcScreen(backStack = backStack) {
         when {
             rentalsState.loading -> CircularProgressIndicator()
-            rentalsState.error != null -> Text(rentalsState.error!!)
-            rentalsState.rentals.isEmpty() -> Text("No rentals found")
+            rentalsState.error != null -> Text(rentalsState.error)
+            rentalsState.rentals.isEmpty() -> Text("No rentals found", color = Color.White)
             else -> {
                 LazyColumn {
                     items(rentalsState.rentals) { rental ->

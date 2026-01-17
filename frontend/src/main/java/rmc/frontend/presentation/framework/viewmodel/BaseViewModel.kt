@@ -11,11 +11,17 @@ import rmc.frontend.presentation.framework.annotations.Required
 import kotlin.reflect.full.memberProperties
 
 abstract class BaseViewModel<S : BaseUiState>(
-    initialState: S
+    private val initialState: S
 ) : ViewModel() {
 
     protected var _uiState by mutableStateOf(initialState)
     val uiState: S get() = _uiState
+
+    protected fun resetState(
+        transform: (S) -> S = { initialState }
+    ) {
+        _uiState = transform(initialState)
+    }
 
     fun <T> updateState(update: S.(T) -> S): (T) -> Unit = { value ->
         _uiState = uiState.update(value)
