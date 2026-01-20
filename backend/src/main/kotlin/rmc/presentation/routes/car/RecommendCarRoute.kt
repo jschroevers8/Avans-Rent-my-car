@@ -14,9 +14,9 @@ fun Route.recommendCarRoute(recommendCarUsecase: RecommendCarUsecase) {
         post("/recommend") {
             val request = call.receive<RecommendCar>()
 
-            val responseText = recommendCarUsecase(request.message)
+            val (responseText, carId) = recommendCarUsecase(request.message)
 
-            call.respond(RecommendCarResponse(message = responseText))
+            call.respond(RecommendCarResponse(message = responseText, carId = carId))
         }
     }
 }

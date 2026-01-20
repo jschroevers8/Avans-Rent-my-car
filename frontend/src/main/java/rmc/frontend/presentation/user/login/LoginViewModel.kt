@@ -22,6 +22,7 @@ class LoginViewModel(
                 if (response.token != null) {
                     authManager.saveAuthToken(response.token)
                     onLoginSuccess?.invoke()
+                    resetState()
                 } else {
                     setError(response.error ?: "Login failed")
                 }

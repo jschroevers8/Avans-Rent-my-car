@@ -1,18 +1,10 @@
 package rmc.frontend.repositories
 
-import android.util.Log
-import io.ktor.client.call.body
-import io.ktor.client.request.post
-import io.ktor.client.request.setBody
-import io.ktor.client.statement.HttpResponse
-import io.ktor.http.ContentType.Application.Json
-import io.ktor.http.contentType
 import rmc.frontend.data.remote.KtorApi
-import rmc.frontend.data.remote.advertisement.AdvertisementResponse
 import rmc.frontend.data.remote.car.CreateCar
 import rmc.frontend.data.remote.car.CarResponse
 import rmc.frontend.data.remote.car.UpdateCar
-import rmc.frontend.data.remote.user.UserResponse
+import rmc.frontend.data.remote.car.RecommendedCarResponse
 
 class CarRepository(
     private val api: KtorApi
@@ -35,5 +27,9 @@ class CarRepository(
 
     suspend fun getCarById(id: Int): CarResponse {
         return api.get("$baseUrl/car/show/$id")
+    }
+
+    suspend fun getRecommendedCar(message: String): RecommendedCarResponse {
+        return api.post("$baseUrl/car/recommend", rmc.frontend.data.remote.car.RecommendedCar(message))
     }
 }
