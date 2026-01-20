@@ -15,6 +15,7 @@ import rmc.frontend.presentation.user.account.AccountScreen
 import rmc.frontend.presentation.advertisement.overview.AvailableAdvertisementsScreen
 import rmc.frontend.presentation.advertisement.create.CreateAdvertisementScreen
 import rmc.frontend.presentation.car.create.CreateCarScreen
+import rmc.frontend.presentation.car.recommended.RecommendedCarScreen
 import rmc.frontend.presentation.dashboard.create.CreateDashboardScreen
 import rmc.frontend.presentation.advertisement.overview.homepage.HomePageScreen
 import rmc.frontend.presentation.user.notification.NotificationScreen
@@ -72,6 +73,7 @@ fun AppNavigator() {
                     is Screen.AdminRenterRequests -> AdminRenterRequestsScreen(backStack)
                     is Screen.CreateReservation -> CreateReservationScreen(backStack, screen.advertisementId)
                     is Screen.MyRentals -> MyRentalsScreen(backStack)
+                    is Screen.RecommendedCar -> RecommendedCarScreen(backStack)
                 }
             }
         }

@@ -14,8 +14,8 @@ import rmc.frontend.presentation.advertisement.overview.homepage.HomepageViewMod
 import rmc.frontend.presentation.rental.create.CreateRentalViewModel
 import rmc.frontend.presentation.car.personal.PersonalCarsViewModel
 import rmc.frontend.presentation.car.personal.edit.EditPersonalCarsViewModel
+import rmc.frontend.presentation.car.recommended.RecommendedCarViewModel
 import rmc.frontend.presentation.rental.myrentals.MyRentalsViewModel
-import rmc.frontend.presentation.rentaltrip.register.RegisterTripUiState
 import rmc.frontend.presentation.rentaltrip.register.RegisterTripViewModel
 import rmc.frontend.presentation.user.account.AccountViewModel
 import rmc.frontend.presentation.user.address.AddressViewModel
@@ -50,4 +50,5 @@ val appModule = module {
     viewModel { CreateRentalViewModel(get()) }
     viewModel { MyRentalsViewModel(get()) }
     viewModel { RegisterTripViewModel(get()) }
+    viewModel { RecommendedCarViewModel(get()) }
 }

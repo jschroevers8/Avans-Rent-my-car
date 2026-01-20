@@ -2,6 +2,9 @@ package rmc.frontend.presentation.framework
 
 import rmc.frontend.plugins.navigation.Screen
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -11,22 +14,49 @@ import androidx.compose.material3.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import org.koin.compose.koinInject
+import rmc.frontend.data.local.AuthManager
+import rmc.frontend.data.remote.user.UserType
+import rmc.frontend.repositories.UserRepository
 
 @Composable
 fun BottomNavigationBar(
     backStack: NavBackStack<NavKey>,
+    authManager: AuthManager = koinInject(),
+    userRepository: UserRepository = koinInject(),
     onItemSelected: (Screen) -> Unit
 ) {
-    val items = listOf(
+    val token by authManager.authTokenFlow.collectAsState(initial = null)
+
+    val userType by produceState<UserType?>(initialValue = null, key1 = token) {
+        value = if (token != null) {
+            try {
+                userRepository.getUser().userType
+            } catch (e: Exception) {
+                null
+            }
+        } else {
+            null
+        }
+    }
+
+    val items = mutableListOf(
         Screen.Homepage to Icons.Default.Home,
         Screen.AvailableAdvertisements to Icons.Default.DirectionsCar,
-        Screen.CreateDashboard to Icons.Default.AddCircle,
-        Screen.Notification to Icons.Default.Notifications,
-        Screen.Account to Icons.Default.AccountCircle,
-        )
+    )
+
+    if (userType == UserType.RENTER) {
+        items.add(Screen.CreateDashboard to Icons.Default.AddCircle)
+    } else {
+        items.add(Screen.RecommendedCar to Icons.Default.Chat)
+    }
+
+    items.add(Screen.Notification to Icons.Default.Notifications)
+    items.add(Screen.Account to Icons.Default.AccountCircle)
 
     Row(
         modifier = Modifier

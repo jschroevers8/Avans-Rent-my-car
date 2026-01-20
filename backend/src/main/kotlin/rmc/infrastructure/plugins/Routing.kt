@@ -153,7 +153,7 @@ fun Application.configureRouting() {
     val deleteAdvertisementUsecase = DeleteAdvertisementUsecase(advertisementRepository, carRepository, rentalRepository)
     val updateAdvertisementUsecase =
         UpdateAdvertisementUsecase(advertisementRepository, addressRepository, advertisementAvailabilityValidator)
-    val recommendCarUsecase = RecommendCarUsecase(carRepository, ollama)
+    val recommendCarUsecase = RecommendCarUsecase(carRepository, advertisementRepository, ollama)
     val createUserAddressUsecase = CreateUserAddressUsecase(userRepository, addressRepository, addressFactory)
     val getUserUsecase = GetUserUsecase(userRepository)
     val requestRenterRightsUsecase = RequestRenterRightsUsecase(renterRequestRepository, userRepository, renterRequestFactory)
