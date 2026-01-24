@@ -6,18 +6,20 @@ import io.mockk.verify
 import rmc.domain.entities.AddressEntity
 import rmc.domain.entities.UserEntity
 import rmc.domain.entities.UserType
+import rmc.domain.valueobjects.address.AddressId
+import rmc.domain.valueobjects.address.PostalCode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class AuthenticatorTest {
     private val sampleAddress =
         AddressEntity(
-            id = 1,
+            id = AddressId(1),
             city = "Amsterdam",
             street = "Damstraat",
             houseNumber = 10,
             subHouseNumber = "A",
-            postalCode = "1012JS",
+            postalCode = PostalCode("1012JS"),
         )
 
     @Test
@@ -27,7 +29,7 @@ class AuthenticatorTest {
         val authenticator = Authenticator(tokenGenerator)
         val user =
             UserEntity(
-                id = 1,
+                id = AddressId(1),
                 userType = UserType.CUSTOMER,
                 address = sampleAddress,
                 email = "test@example.com",

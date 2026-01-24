@@ -1,12 +1,12 @@
 package rmc.frontend.presentation.user.login
 
-import rmc.frontend.data.local.AuthManager
+import rmc.frontend.data.local.AuthManagerInterface
 import rmc.frontend.presentation.framework.viewmodel.BaseViewModel
 import rmc.frontend.repositories.UserRepository
 
 class LoginViewModel(
     private val userRepository: UserRepository,
-    private val authManager: AuthManager
+    private val authManager: AuthManagerInterface
 ) : BaseViewModel<LoginUiState>(LoginUiState()) {
 
     var onLoginSuccess: (() -> Unit)? = null

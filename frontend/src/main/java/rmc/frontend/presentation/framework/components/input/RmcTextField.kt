@@ -16,6 +16,7 @@ fun RmcTextField(
     value: String,
     placeholder: String,
     onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
     visualTransformation: VisualTransformation = VisualTransformation.None
 ) {
     TextField(
@@ -24,7 +25,7 @@ fun RmcTextField(
         placeholder = { Text(placeholder) },
         singleLine = true,
         visualTransformation = visualTransformation,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(55.dp),
         shape = RoundedCornerShape(14.dp),

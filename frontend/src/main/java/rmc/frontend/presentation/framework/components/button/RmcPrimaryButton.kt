@@ -14,13 +14,14 @@ import rmc.frontend.presentation.framework.theme.RmcColors
 @Composable
 fun RmcPrimaryButton(
     text: String,
+    modifier: Modifier = Modifier,
     loading: Boolean = false,
     onClick: () -> Unit
 ) {
     Button(
         onClick = onClick,
         enabled = !loading,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(55.dp),
         shape = RoundedCornerShape(14.dp),

@@ -3,6 +3,8 @@ package rmc.frontend.plugins.koin
 import org.koin.core.module.dsl.*
 import org.koin.dsl.module
 import rmc.frontend.data.local.AuthManager
+import rmc.frontend.data.local.AuthManagerInterface
+import rmc.frontend.data.remote.ApiClient
 import rmc.frontend.data.remote.KtorApi
 import rmc.frontend.presentation.admin.renterrequests.AdminRenterRequestsViewModel
 import rmc.frontend.presentation.advertisement.create.CreateAdvertisementViewModel
@@ -31,8 +33,8 @@ val appModule = module {
     single { AdvertisementRepository(get()) }
     single { CarRepository(get()) }
     single { RentalRepository(get()) }
-    single { KtorApi(get()) }
-    single { AuthManager(get ()) }
+    single<ApiClient> { KtorApi(get()) }
+    single<AuthManagerInterface> { AuthManager(get ()) }
     single { CameraService(get()) }
 
     viewModel { CreateAdvertisementViewModel(get(), get(), get()) }
