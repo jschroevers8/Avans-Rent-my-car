@@ -1,44 +1,51 @@
 package rmc.frontend.repositories
 
-import rmc.frontend.data.remote.KtorApi
+import io.ktor.client.statement.bodyAsText
+import kotlinx.serialization.json.Json
+import rmc.frontend.data.remote.ApiClient
 import rmc.frontend.data.remote.user.CreateAddressRequest
 import rmc.frontend.data.remote.user.CreateUser
 import rmc.frontend.data.remote.user.LoginRequest
 import rmc.frontend.data.remote.user.LoginResponse
 import rmc.frontend.data.remote.user.UserResponse
 
-class UserRepository(
-    private val api: KtorApi
-) {
+class UserRepository(private val api: ApiClient) {
 
     private val baseUrl = "http://10.0.2.2:8080"
+    private val json = Json { ignoreUnknownKeys = true }
 
     suspend fun loginUser(email: String, password: String): LoginResponse {
-        val requestBody = LoginRequest(email, password)
-        return api.post("$baseUrl/login", requestBody)
+        val requestBody = json.encodeToString(LoginRequest(email, password))
+        val response = api.post("$baseUrl/login", requestBody)
+        return json.decodeFromString(response.bodyAsText())
     }
 
     suspend fun signupUser(user: CreateUser): UserResponse {
-        return api.post("$baseUrl/signup", user)
+        val requestBody = json.encodeToString(user)
+        val response = api.post("$baseUrl/signup", requestBody)
+        return json.decodeFromString(response.bodyAsText())
     }
 
     suspend fun requestRenter() {
-        return api.postWithoutBody("$baseUrl/user/request-renter")
+        api.postWithoutBody("$baseUrl/user/request-renter")
     }
 
     suspend fun getUser(): UserResponse {
-        return api.get("$baseUrl/user")
+        val response = api.get("$baseUrl/user")
+        return json.decodeFromString(response.bodyAsText())
     }
 
     suspend fun createAddress(address: CreateAddressRequest) {
-        return api.post("$baseUrl/user/address/create", address)
+        val body = json.encodeToString(address)
+        api.post("$baseUrl/user/address/create", body)
     }
 
     suspend fun getRenterRequests(): List<UserResponse> {
-        return api.get("$baseUrl/admin/renter-requests")
+        val response = api.get("$baseUrl/admin/renter-requests")
+        return json.decodeFromString(response.bodyAsText())
     }
 
     suspend fun acceptRenterRequest(id: Int) {
-        return api.postWithoutBody("$baseUrl/admin/renter-requests/$id/approve")
+        api.postWithoutBody("$baseUrl/admin/renter-requests/$id/approve")
     }
 }

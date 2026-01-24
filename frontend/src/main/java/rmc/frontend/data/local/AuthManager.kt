@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore("auth_prefs")
 
-class AuthManager(context: Context) {
+class AuthManager(context: Context) : AuthManagerInterface {
 
     private val dataStore = context.dataStore
 
@@ -17,17 +17,17 @@ class AuthManager(context: Context) {
         val AUTH_TOKEN = stringPreferencesKey("auth_token")
     }
 
-    val authTokenFlow: Flow<String?> = dataStore.data.map { prefs ->
+    override val authTokenFlow: Flow<String?> = dataStore.data.map { prefs ->
         prefs[AUTH_TOKEN]
     }
 
-    suspend fun saveAuthToken(token: String) {
+    override suspend fun saveAuthToken(token: String) {
         dataStore.edit { prefs ->
             prefs[AUTH_TOKEN] = token
         }
     }
 
-    suspend fun clearAuthToken() {
+    override suspend fun clearAuthToken() {
         dataStore.edit { prefs ->
             prefs.remove(AUTH_TOKEN)
         }

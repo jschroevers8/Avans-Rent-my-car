@@ -14,19 +14,18 @@ import androidx.compose.material3.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import org.koin.compose.koinInject
-import rmc.frontend.data.local.AuthManager
+import rmc.frontend.data.local.AuthManagerInterface
 import rmc.frontend.data.remote.user.UserType
 import rmc.frontend.repositories.UserRepository
 
 @Composable
 fun BottomNavigationBar(
     backStack: NavBackStack<NavKey>,
-    authManager: AuthManager = koinInject(),
+    authManager: AuthManagerInterface = koinInject(),
     userRepository: UserRepository = koinInject(),
     onItemSelected: (Screen) -> Unit
 ) {
